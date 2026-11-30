@@ -537,7 +537,7 @@ const PGP_COL_HELP = {
 	ethnicity: "Self-reported ethnicity from the participant's PGP survey. Blank when not reported. Ancestry matters: PGS models are mostly derived from European-ancestry cohorts and transfer poorly to other groups.",
 	conditions: "Conditions reported in the PGP survey question \"Have you ever been diagnosed with one of the following conditions?\"",
 	valid: "Whether the file's header matches the 23andMe export signature. Files that don't match may fail to parse.",
-	version: "23andMe genotyping chip version (v4, v5, …), read from the filename. The chip determines which variants were measured, so it caps how much of a risk model can be matched. The linked notebook cross-checks filename versions against chip fingerprints.",
+	version: "23andMe genotyping chip version (v4, v5, …): the curated chipVersionResolved value, which cross-checks the filename against chip fingerprints; read from the filename when no resolved value exists. The chip determines which variants were measured, so it caps how much of a risk model can be matched.",
 	build: "Reference genome assembly the variant positions are given in (37 = GRCh37/hg19). Scoring files here are harmonized to GRCh37.",
 	size: "Size of the genome file in megabytes.",
 	filename: "Name of the genome file as published on the PGP data repository.",
@@ -637,6 +637,9 @@ function participantsToCsv(list) {
  * @returns {string|null}
  */
 function extractVersion(item) {
+	// Prefer the curated, fingerprint-checked version (e.g. "v3_v5" -> "v3,v5").
+	const resolved = String(item?.chipVersionResolved ?? '').trim();
+	if (/^v\d+(_v\d+)*$/i.test(resolved)) return resolved.toLowerCase().split('_').join(',');
 	const filename = item.gcsfilename ?? item.innerFilename ?? item.filename ?? item.fileName ?? item.genotypes?.[0]?.filename ?? item.name ?? '';
 	const s = String(filename);
 	// Restrict to the "genome_..._Full" section when present to avoid false matches elsewhere
@@ -1271,6 +1274,7 @@ function applyActiveFile(p, idx) {
 	p.genomeBuild = f.genomeBuild ?? null;
 	p.genomeBuildFiles = f.genomeBuildFiles ?? [];
 	p.gcsfilename = f.genomeBuildFiles?.[0]?.gcsfilename ?? null;
+	p.chipVersionResolved = f.chipVersionResolved ?? null;
 }
 
 /**
@@ -1375,6 +1379,7 @@ function makeFileSelection(p, fi) {
 		genomeBuild: src.genomeBuild ?? src.build ?? null,
 		genomeBuildFiles: src.genomeBuildFiles ?? [],
 		gcsfilename,
+		chipVersionResolved: src.chipVersionResolved ?? null,
 		valid23File: src.valid23File ?? p.valid23File ?? null,
 		genotypes: src.genotypes ?? p.genotypes,
 		// Participant-level demographics (shared across that participant's files)
@@ -2452,4 +2457,4 @@ window.sdk = Object.assign(window.sdk ?? {}, {
 	onParticipantsModeChange: window.onParticipantsModeChange,
 	onPgsSelectionChange: window.onPgsSelectionChange,
 });
-//# sourceMappingURL=displayUsers-BMb_iqNh.mjs.map
+//# sourceMappingURL=displayUsers-CCYiKoPG.mjs.map

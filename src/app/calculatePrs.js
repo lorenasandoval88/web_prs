@@ -1124,7 +1124,10 @@ function renderUsersTable(users, loaded) {
 			const m = String(filename).match(/_v(\d+)_/i);
 			return m ? `v${m[1]}` : "";
 		})();
-		const version = escapeHtml(user?.version ?? genos?.[0]?.version ?? inferredVersion ?? "");
+		const resolvedVersion = /^v\d+(_v\d+)*$/i.test(String(user?.chipVersionResolved ?? ""))
+			? String(user.chipVersionResolved).toLowerCase().split("_").join(",")
+			: null;
+		const version = escapeHtml(user?.version ?? resolvedVersion ?? genos?.[0]?.version ?? inferredVersion ?? "");
 		const build = escapeHtml(user?.build ?? genos?.[0]?.build ?? "");
 		const downloadUrl = resolveUserFilePath(user) ?? user?.finalUrl ?? "";
 		// Uploaded files have no genotypes array; count the file itself.

@@ -665,8 +665,26 @@ const PGS_COL_HELP = {
 	weightType: "How the effect weights were derived, as reported to the PGS Catalog (e.g. beta, log(OR), log(HR)). NR = not reported to the catalog — the weight type may still be found in the score's original publication. Never inferred from the weights themselves.",
 	variants: "Total number of variants in the model according to the PGS Catalog metadata.",
 	...Object.fromEntries(CHIPS.map((c) => [c, `Percent of this model's scoring-file variants whose GRCh37 position is in the 23andMe ${c} core variant manifest — an upper bound on the direct match rate for ${c} genomes (not imputation or PRS accuracy). Hover a value for matched/total variants and weight coverage.`])),
-	date: "Release date of the score in the PGS Catalog."
+	date: "Release date of the score in the PGS Catalog.",
+	publication: "Paper that published the model (first author and year), as recorded in the PGS Catalog. Links to the DOI, or to PubMed when no DOI is listed."
 };
+
+/** Link to the model's source paper: DOI when available, else PubMed, else null. */
+function publicationUrl(score) {
+	const pub = score?.publication;
+	const doi = String(pub?.doi ?? "").trim();
+	if (doi) return `https://doi.org/${doi.replace(/^https?:\/\/(dx\.)?doi\.org\//i, "")}`;
+	if (pub?.PMID) return `https://pubmed.ncbi.nlm.nih.gov/${pub.PMID}/`;
+	return null;
+}
+
+/** Short citation label, e.g. "Mavaddat N (2015)". */
+function publicationLabel(score) {
+	const pub = score?.publication;
+	if (!pub) return "";
+	const year = String(pub.date_publication ?? "").slice(0, 4);
+	return [pub.firstauthor, year && `(${year})`].filter(Boolean).join(" ") || String(pub.id ?? "");
+}
 
 /**
  * Render a paginated PGS table into the DOM.
@@ -758,6 +776,7 @@ function renderPgsTable(scores, targetId, title, key) {
 			},
 			...Object.fromEntries(CHIPS.map((chip) => [`${chip}overlap`, (s) => getOverlapPct(s?.id, chip) ?? -1])),
 			date: (s) => String(s?.date_release ?? ""),
+			publication: (s) => publicationLabel(s).toLowerCase(),
 		};
 		const cmp = (av, bv) => (typeof av === "number" && typeof bv === "number")
 			? (av === bv ? 0 : (av < bv ? -1 : 1))
@@ -800,6 +819,12 @@ function renderPgsTable(scores, targetId, title, key) {
 						(o.weightPct == null ? "" : `; ${o.weightPct.toFixed(1)}% of absolute weight covered`);
 					return `<td class="text-center" title="${escapeHtml(tip)}">${o.pct.toFixed(0)}%</td>`;
 				}).join("");
+				const pubUrl = publicationUrl(score);
+				const pubLabel = escapeHtml(publicationLabel(score));
+				const pubTitle = escapeHtml(score?.publication?.title ?? "");
+				const pubCell = pubUrl
+					? `<a href="${escapeHtml(pubUrl)}" target="_blank" rel="noopener noreferrer" title="${pubTitle}">${pubLabel || "Paper"}</a>`
+					: (pubLabel ? `<span title="${pubTitle}">${pubLabel}</span>` : `<span class="text-muted">–</span>`);
 
 				return `
 					<tr>
@@ -812,6 +837,7 @@ function renderPgsTable(scores, targetId, title, key) {
 						<td>${variants}</td>
 						${chipCells}
 						<td>${date}</td>
+						<td style="white-space:nowrap;">${pubCell}</td>
 					</tr>
 				`;
 			})
@@ -834,6 +860,7 @@ function renderPgsTable(scores, targetId, title, key) {
 						<option value="all">All filtered</option>
 						<option value="selected">Selected</option>
 					</select>
+					${downloadColumnsPickerHtml(key)}
 					<button id="downloadJsonBtn_${key}" class="btn btn-outline-secondary btn-sm" style="font-size:0.7rem;padding:2px 6px;" title="Download the chosen rows (all filtered or selected) as JSON">Download JSON</button>
 					<button id="downloadCsvBtn_${key}" class="btn btn-outline-secondary btn-sm" style="font-size:0.7rem;padding:2px 6px;" title="Download the chosen rows (all filtered or selected) as CSV">Download CSV</button>
 					<span id="pgsCacheSlot_${key}" class="d-inline-flex align-items-center gap-2"></span>
@@ -853,6 +880,7 @@ function renderPgsTable(scores, targetId, title, key) {
 							<th ${sortAttrs('variants')}>Variants #${colHelp(PGS_COL_HELP.variants)}${sortArrow('variants')}</th>
 							${CHIPS.map((chip) => `<th ${sortAttrs(`${chip}overlap`)}>${chip} chip %${colHelp(PGS_COL_HELP[chip], NOTEBOOKS.pgsChipOverlap)}${sortArrow(`${chip}overlap`)}</th>`).join("")}
 							<th ${sortAttrs('date')}>Date${colHelp(PGS_COL_HELP.date)}${sortArrow('date')}</th>
+							<th ${sortAttrs('publication')}>Publication${colHelp(PGS_COL_HELP.publication)}${sortArrow('publication')}</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -904,6 +932,7 @@ function renderPgsTable(scores, targetId, title, key) {
 		const downloadJsonBtn = document.getElementById(`downloadJsonBtn_${key}`);
 		const downloadCsvBtn = document.getElementById(`downloadCsvBtn_${key}`);
 		const downloadScopeSelect = document.getElementById(`downloadScope_${key}`);
+		wireDownloadColumnsPicker(key, [downloadJsonBtn, downloadCsvBtn]);
 
 		if (downloadScopeSelect) {
 			refreshDownloadScope();
@@ -914,7 +943,7 @@ function renderPgsTable(scores, targetId, title, key) {
 		if (downloadJsonBtn) {
 			downloadJsonBtn.addEventListener("click", () => {
 				const { rows, name } = getDownloadRows();
-				downloadAsFile(JSON.stringify(rows, null, 2), name("json"), "application/json");
+				downloadAsFile(JSON.stringify(scoresToJsonRecords(rows), null, 2), name("json"), "application/json");
 			});
 		}
 		if (downloadCsvBtn) {
@@ -1064,12 +1093,178 @@ function csvEscape(value) {
 	return /[",\n\r]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
 }
 
-/** Convert a PGS scores list to CSV using a curated, human-friendly column set. */
+/** Per-chip overlap stats for a PGS ID, keyed by chip (null when not in the overlap report). */
+function chipOverlapFor(pgsId) {
+	return Object.fromEntries(CHIPS.map((chip) => {
+		const o = chipOverlapMaps[chip].get(String(pgsId ?? ""));
+		return [chip, o ? {
+			overlapPercent: o.pct,
+			matched: o.matched,
+			missing: o.missing,
+			weightCoveragePercent: o.weightPct,
+		} : null];
+	}));
+}
+
+/**
+ * Columns offered in the tab-2 downloads. `group` drives the column picker sections;
+ * `get(score, overlap)` reads the value (overlap = chipOverlapFor(score.id)).
+ */
+const PGS_DOWNLOAD_COLUMNS = [
+	{ key: "id", label: "PGS ID", group: "Model", get: (s) => s?.id },
+	{ key: "name", label: "Name", group: "Model", get: (s) => s?.name },
+	{ key: "trait_reported", label: "Trait", group: "Model", get: (s) => s?.trait_reported },
+	{ key: "weight_type", label: "Weight type", group: "Model", get: (s) => s?.weight_type ?? "NR" },
+	{ key: "variants_number", label: "Variants #", group: "Model", get: (s) => s?.variants_number },
+	{ key: "date_release", label: "Release date", group: "Model", get: (s) => s?.date_release },
+	...CHIPS.flatMap((chip) => [
+		{ key: `${chip}_overlap_pct`, label: "Overlap %", field: "overlapPercent" },
+		{ key: `${chip}_matched`, label: "Variants matched", field: "matched" },
+		{ key: `${chip}_missing`, label: "Variants missing", field: "missing" },
+		{ key: `${chip}_weight_coverage_pct`, label: "Weight coverage %", field: "weightCoveragePercent" },
+	].map(({ field, ...c }) => ({ ...c, group: `${chip} chip overlap`, get: (s, overlap) => overlap?.[chip]?.[field] }))),
+	{ key: "first_author", label: "First author", group: "Publication", get: (s) => s?.publication?.firstauthor },
+	{ key: "publication_title", label: "Title", group: "Publication", get: (s) => s?.publication?.title },
+	{ key: "journal", label: "Journal", group: "Publication", get: (s) => s?.publication?.journal },
+	{ key: "publication_date", label: "Publication date", group: "Publication", get: (s) => s?.publication?.date_publication },
+	{ key: "doi", label: "DOI", group: "Publication", get: (s) => s?.publication?.doi },
+	{ key: "pmid", label: "PubMed ID", group: "Publication", get: (s) => s?.publication?.PMID },
+	{ key: "publication_url", label: "Paper link", group: "Publication", get: (s) => publicationUrl(s) },
+];
+
+// User's column choice for tab-2 downloads, remembered across reloads.
+const PGS_DOWNLOAD_PREFS_KEY = "diseasome:pgsDownloadColumns";
+const pgsDownloadPrefs = (() => {
+	const all = PGS_DOWNLOAD_COLUMNS.map((c) => c.key);
+	try {
+		const saved = JSON.parse(localStorage.getItem(PGS_DOWNLOAD_PREFS_KEY) ?? "null");
+		if (saved && Array.isArray(saved.columns)) {
+			return { columns: new Set(saved.columns.filter((k) => all.includes(k))), fullRecord: saved.fullRecord !== false };
+		}
+	} catch { /* ignore corrupt prefs */ }
+	return { columns: new Set(all), fullRecord: true };
+})();
+
+function savePgsDownloadPrefs() {
+	try {
+		localStorage.setItem(PGS_DOWNLOAD_PREFS_KEY, JSON.stringify({
+			columns: Array.from(pgsDownloadPrefs.columns),
+			fullRecord: pgsDownloadPrefs.fullRecord,
+		}));
+	} catch { /* storage unavailable */ }
+}
+
+/** Download columns currently chosen in the picker, in canonical order. */
+function chosenDownloadColumns() {
+	return PGS_DOWNLOAD_COLUMNS.filter((c) => pgsDownloadPrefs.columns.has(c.key));
+}
+
+/**
+ * JSON download records: the chosen columns as flat fields, plus the untouched
+ * PGS Catalog record under `catalog_record` when that option is on.
+ */
+function scoresToJsonRecords(list) {
+	const cols = chosenDownloadColumns();
+	return (list ?? []).map((s) => {
+		const overlap = chipOverlapFor(s?.id);
+		const rec = Object.fromEntries(cols.map((c) => [c.key, c.get(s, overlap) ?? null]));
+		if (pgsDownloadPrefs.fullRecord) rec.catalog_record = s;
+		return rec;
+	});
+}
+
+/** Convert a PGS scores list to CSV using the columns chosen in the picker. */
 function scoresToCsv(list) {
-	const cols = ["id", "name", "trait_reported", "weight_type", "variants_number", "date_release"];
-	const header = cols.join(",");
-	const rows = (list ?? []).map((s) => cols.map((c) => csvEscape(s?.[c])).join(","));
+	const cols = chosenDownloadColumns();
+	const header = cols.map((c) => c.key).join(",");
+	const rows = (list ?? []).map((s) => {
+		const overlap = chipOverlapFor(s?.id);
+		return cols.map((c) => csvEscape(c.get(s, overlap))).join(",");
+	});
 	return [header, ...rows].join("\r\n");
+}
+
+/** HTML for the "Columns" dropdown that picks which fields go into tab-2 downloads. */
+function downloadColumnsPickerHtml(key) {
+	const groups = [...new Set(PGS_DOWNLOAD_COLUMNS.map((c) => c.group))];
+	// Flex rows instead of .form-check: the app's enlarged checkboxes make Bootstrap's floats stack.
+	const row = (inputAttrs, labelHtml, indent = false) => `
+		<label class="d-flex align-items-center gap-2 mb-1${indent ? " ps-4" : " mt-1"}" style="cursor:pointer;">
+			<input type="checkbox" class="form-check-input m-0 flex-shrink-0" ${inputAttrs} />
+			<span>${labelHtml}</span>
+		</label>`;
+	const sections = groups.map((group, gi) => {
+		const items = PGS_DOWNLOAD_COLUMNS.filter((c) => c.group === group).map((c) => row(
+			`data-dl-col value="${c.key}" data-group="${gi}" ${pgsDownloadPrefs.columns.has(c.key) ? "checked" : ""}`,
+			`${escapeHtml(c.label)} <span class="text-muted">(${escapeHtml(c.key)})</span>`,
+			true
+		)).join("");
+		return row(`data-dl-col-group data-group="${gi}"`, `<span class="fw-semibold">${escapeHtml(group)}</span>`) + items;
+	}).join("");
+	return `
+		<div class="dropdown d-inline-block">
+			<button id="downloadColsBtn_${key}" type="button" class="btn btn-outline-secondary btn-sm dropdown-toggle" style="font-size:0.7rem;padding:2px 6px;" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" title="Choose which columns to include in downloads">Columns</button>
+			<div id="downloadColsMenu_${key}" class="dropdown-menu p-2" style="font-size:0.75rem;min-width:260px;max-height:360px;overflow-y:auto;">
+				<div class="d-flex gap-2 mb-1">
+					<button type="button" class="btn btn-link btn-sm p-0 dl-col-all" style="font-size:0.75rem;">Select all</button>
+					<button type="button" class="btn btn-link btn-sm p-0 dl-col-none" style="font-size:0.75rem;">Clear</button>
+				</div>
+				${sections}
+				<hr class="my-2" />
+				${row(`data-dl-col-full ${pgsDownloadPrefs.fullRecord ? "checked" : ""}`, `JSON only: include full PGS Catalog record <span class="text-muted">(catalog_record)</span>`)}
+			</div>
+		</div>`;
+}
+
+/**
+ * Wire the column picker: group/all/none toggles, persistence, the "Columns (n/N)"
+ * label, and disabling the download buttons when nothing would be exported.
+ */
+function wireDownloadColumnsPicker(key, downloadButtons) {
+	const menu = document.getElementById(`downloadColsMenu_${key}`);
+	const btn = document.getElementById(`downloadColsBtn_${key}`);
+	if (!menu || !btn) return;
+	const colBoxes = Array.from(menu.querySelectorAll("[data-dl-col]"));
+	const groupBoxes = Array.from(menu.querySelectorAll("[data-dl-col-group]"));
+	const fullBox = menu.querySelector("[data-dl-col-full]");
+
+	const sync = () => {
+		for (const g of groupBoxes) {
+			const members = colBoxes.filter((cb) => cb.dataset.group === g.dataset.group);
+			const n = members.filter((cb) => cb.checked).length;
+			g.checked = n === members.length;
+			g.indeterminate = n > 0 && n < members.length;
+		}
+		const n = pgsDownloadPrefs.columns.size;
+		btn.textContent = `Columns (${n}/${PGS_DOWNLOAD_COLUMNS.length})`;
+		for (const b of downloadButtons) {
+			if (!b) continue;
+			const isJson = b.id.startsWith("downloadJsonBtn_");
+			b.disabled = n === 0 && !(isJson && pgsDownloadPrefs.fullRecord);
+		}
+	};
+	const setCols = (boxes, on) => {
+		for (const cb of boxes) {
+			cb.checked = on;
+			if (on) pgsDownloadPrefs.columns.add(cb.value);
+			else pgsDownloadPrefs.columns.delete(cb.value);
+		}
+		savePgsDownloadPrefs();
+		sync();
+	};
+
+	colBoxes.forEach((cb) => cb.addEventListener("change", () => setCols([cb], cb.checked)));
+	groupBoxes.forEach((g) => g.addEventListener("change", () => {
+		setCols(colBoxes.filter((cb) => cb.dataset.group === g.dataset.group), g.checked);
+	}));
+	menu.querySelector(".dl-col-all")?.addEventListener("click", () => setCols(colBoxes, true));
+	menu.querySelector(".dl-col-none")?.addEventListener("click", () => setCols(colBoxes, false));
+	fullBox?.addEventListener("change", () => {
+		pgsDownloadPrefs.fullRecord = fullBox.checked;
+		savePgsDownloadPrefs();
+		sync();
+	});
+	sync();
 }
 
 /**

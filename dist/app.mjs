@@ -27,7 +27,7 @@ let localDataModuleLoaded = false;
 // the tab functionality.
 async function ensurePgsModuleLoaded() {
     if (!pgsModuleLoaded) {
-        await import('./chunks/displayScores-Bw9qwo3L.mjs');
+        await import('./chunks/displayScores-C8UX2A-I.mjs');
         pgsModuleLoaded = true;
     }
 }

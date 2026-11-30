@@ -1306,6 +1306,24 @@ function expandParticipantsForDownload(list) {
 }
 
 /**
+ * File-level records for the currently selected files, in the same shape as
+ * expandParticipantsForDownload() so the JSON/CSV serializers treat them alike.
+ * Selections not backed by a curated participant (e.g. uploaded files) are emitted as-is.
+ * @returns {Array<Object>}
+ */
+function selectedFilesForDownload() {
+	const byId = new Map(participants.map((p) => [participantIdOf(p), p]));
+	return Array.from(selectedUsersMap.values()).map((sel) => {
+		const p = byId.get(String(sel.participant_id ?? sel.id ?? ''));
+		if (!p) return sel;
+		if ((Array.isArray(p.files) ? p.files.length : 0) <= 1) return p;
+		const clone = { ...p };
+		applyActiveFile(clone, sel._fileIndex ?? 0);
+		return clone;
+	});
+}
+
+/**
  * Canonical participant id string.
  * @param {Object} p - Participant object.
  * @returns {string}
@@ -1451,6 +1469,7 @@ function renderParticipantsTable(list, targetId, title, key) {
 
 	let currentPage = 1;
 	let searchQuery = '';
+	let downloadScope = 'all'; // 'all' = filtered list, 'selected' = checked files only
 	const selectedIds = selectedUserIds; // Use module-level set
 	const expanded = new Set(); // participant ids whose file child-rows are shown
 
@@ -1707,6 +1726,8 @@ function renderParticipantsTable(list, targetId, title, key) {
 			}
 		}
 		const selectAllChecked = selectedIds.size > 0 && selectedIds.size >= Math.min(totalFilesInList, MAX_SELECTION);
+		if (!selectedUsersMap.size) downloadScope = 'all';
+		const filteredFileCount = expandParticipantsForDownload(displayList).length;
 
 		// Multi-file participants (in the current filtered list) drive the expand/collapse-all control.
 		const multiFileIds = displayList
@@ -1731,8 +1752,12 @@ function renderParticipantsTable(list, targetId, title, key) {
 					<label class="form-check-label me-2" for="selectAllParticipants_${key}">Select all</label>
 					<input class="form-check-input" id="selectAllParticipants_${key}" type="checkbox" ${selectAllChecked ? 'checked' : ''} />
 					<button id="deselectAllParticipants_${key}" class="btn btn-outline-secondary btn-sm" style="font-size:0.7rem;padding:2px 6px;">Deselect all</button>
-					<button id="downloadJsonBtn_${key}" class="btn btn-outline-secondary btn-sm" style="font-size:0.7rem;padding:2px 6px;" title="Download the currently filtered list as JSON">Download JSON</button>
-					<button id="downloadCsvBtn_${key}" class="btn btn-outline-secondary btn-sm" style="font-size:0.7rem;padding:2px 6px;" title="Download the currently filtered list as CSV">Download CSV</button>
+					<select id="downloadScope_${key}" class="form-select form-select-sm" style="width:auto;font-size:0.7rem;padding:2px 24px 2px 6px;" title="Choose which rows to download" aria-label="Rows to download">
+						<option value="all" ${downloadScope === 'all' ? 'selected' : ''}>All filtered (${filteredFileCount})</option>
+						<option value="selected" ${downloadScope === 'selected' ? 'selected' : ''} ${selectedUsersMap.size ? '' : 'disabled'}>Selected (${selectedUsersMap.size})</option>
+					</select>
+					<button id="downloadJsonBtn_${key}" class="btn btn-outline-secondary btn-sm" style="font-size:0.7rem;padding:2px 6px;" title="Download the chosen rows (all filtered or selected) as JSON">Download JSON</button>
+					<button id="downloadCsvBtn_${key}" class="btn btn-outline-secondary btn-sm" style="font-size:0.7rem;padding:2px 6px;" title="Download the chosen rows (all filtered or selected) as CSV">Download CSV</button>
 					<span id="genomicCacheSlot_${key}" class="d-inline-flex align-items-center gap-2"></span>
 				</div>
 				<div id="genomicCacheListSlot_${key}" class="w-100"></div>
@@ -1803,6 +1828,7 @@ function renderParticipantsTable(list, targetId, title, key) {
 		const deselectAllBtn = document.getElementById(`deselectAllParticipants_${key}`);
 		const downloadJsonBtn = document.getElementById(`downloadJsonBtn_${key}`);
 		const downloadCsvBtn = document.getElementById(`downloadCsvBtn_${key}`);
+		const downloadScopeSelect = document.getElementById(`downloadScope_${key}`);
 		const firstPageBtn = document.getElementById(`firstPage_${key}`);
 		const prevPageBtn = document.getElementById(`prevPage_${key}`);
 		const nextPageBtn = document.getElementById(`nextPage_${key}`);
@@ -1853,22 +1879,24 @@ function renderParticipantsTable(list, targetId, title, key) {
 			return `PGP_Participants_${fileCount}of${totalFiles}files_${desc}.${ext}`;
 		};
 
+		// Rows to export for the chosen scope; falls back to the filtered list when nothing is selected.
+		const getDownloadRows = () => (downloadScope === 'selected' && selectedUsersMap.size
+			? { rows: selectedFilesForDownload(), name: (ext) => `PGP_Participants_selected_${selectedUsersMap.size}files.${ext}` }
+			: { rows: expandParticipantsForDownload(displayList), name: participantsDownloadName });
+
+		if (downloadScopeSelect) {
+			downloadScopeSelect.addEventListener('change', () => { downloadScope = downloadScopeSelect.value; });
+		}
 		if (downloadJsonBtn) {
 			downloadJsonBtn.addEventListener('click', () => {
-				downloadAsFile(
-					JSON.stringify(expandParticipantsForDownload(displayList), null, 2),
-					participantsDownloadName('json'),
-					'application/json'
-				);
+				const { rows, name } = getDownloadRows();
+				downloadAsFile(JSON.stringify(rows, null, 2), name('json'), 'application/json');
 			});
 		}
 		if (downloadCsvBtn) {
 			downloadCsvBtn.addEventListener('click', () => {
-				downloadAsFile(
-					participantsToCsv(expandParticipantsForDownload(displayList)),
-					participantsDownloadName('csv'),
-					'text/csv'
-				);
+				const { rows, name } = getDownloadRows();
+				downloadAsFile(participantsToCsv(rows), name('csv'), 'text/csv');
 			});
 		}
 

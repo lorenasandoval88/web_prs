@@ -686,6 +686,7 @@ function renderPgsTable(scores, targetId, title, key) {
 	let currentPage = 1;
 	let searchQuery = "";
 	let sortState = { key: null, dir: "asc" }; // key: id|name|trait|weighttype|variants|date
+	let downloadScope = "all"; // "all" = filtered list, "selected" = checked rows only
 	const selectedIds = selectedPgsIds; // Use module-level set
 
 	// Filter scores by the free-text search box (matches PGS ID, name, or trait)
@@ -724,6 +725,23 @@ function renderPgsTable(scores, targetId, title, key) {
 		if (q) tokens.push(`search-${sanitizeKey(q)}`);
 		const desc = tokens.length ? tokens.join("_") : "all";
 		return `PGS_Models_${count}of${total}_${desc}.${ext}`;
+	};
+
+	// Rows to export for the chosen scope; falls back to the filtered list when nothing is selected.
+	const getDownloadRows = () => (downloadScope === "selected" && selectedScoresMap.size
+		? { rows: Array.from(selectedScoresMap.values()), name: (ext) => `PGS_Models_selected_${selectedScoresMap.size}.${ext}` }
+		: { rows: getFilteredScores(), name: scoresDownloadName });
+
+	// Keep the scope dropdown's counts in sync without re-rendering the table.
+	const refreshDownloadScope = () => {
+		const sel = document.getElementById(`downloadScope_${key}`);
+		if (!sel) return;
+		const n = selectedScoresMap.size;
+		if (!n) downloadScope = "all";
+		sel.options[0].textContent = `All filtered (${getFilteredScores().length})`;
+		sel.options[1].textContent = `Selected (${n})`;
+		sel.options[1].disabled = n === 0;
+		sel.value = downloadScope;
 	};
 
 	const renderPage = () => {
@@ -812,8 +830,12 @@ function renderPgsTable(scores, targetId, title, key) {
 					<label class="form-check-label me-2" for="selectAllPgs_${key}">Select all</label>
 					<input class="form-check-input" id="selectAllPgs_${key}" type="checkbox" ${filtered.length > 0 && selectedIds.size === filtered.length ? "checked" : ""} />
 					<button id="deselectAllPgs_${key}" class="btn btn-outline-secondary btn-sm" style="font-size:0.7rem;padding:2px 6px;">Deselect all</button>
-					<button id="downloadJsonBtn_${key}" class="btn btn-outline-secondary btn-sm" style="font-size:0.7rem;padding:2px 6px;" title="Download the currently filtered list as JSON">Download JSON</button>
-					<button id="downloadCsvBtn_${key}" class="btn btn-outline-secondary btn-sm" style="font-size:0.7rem;padding:2px 6px;" title="Download the currently filtered list as CSV">Download CSV</button>
+					<select id="downloadScope_${key}" class="form-select form-select-sm" style="width:auto;font-size:0.7rem;padding:2px 24px 2px 6px;" title="Choose which rows to download" aria-label="Rows to download">
+						<option value="all">All filtered</option>
+						<option value="selected">Selected</option>
+					</select>
+					<button id="downloadJsonBtn_${key}" class="btn btn-outline-secondary btn-sm" style="font-size:0.7rem;padding:2px 6px;" title="Download the chosen rows (all filtered or selected) as JSON">Download JSON</button>
+					<button id="downloadCsvBtn_${key}" class="btn btn-outline-secondary btn-sm" style="font-size:0.7rem;padding:2px 6px;" title="Download the chosen rows (all filtered or selected) as CSV">Download CSV</button>
 					<span id="pgsCacheSlot_${key}" class="d-inline-flex align-items-center gap-2"></span>
 				</div>
 				<div id="pgsCacheInfoSlot_${key}" class="w-100"></div>
@@ -881,23 +903,24 @@ function renderPgsTable(scores, targetId, title, key) {
 		const lastPageBtn = document.getElementById(`lastPage_${key}`);
 		const downloadJsonBtn = document.getElementById(`downloadJsonBtn_${key}`);
 		const downloadCsvBtn = document.getElementById(`downloadCsvBtn_${key}`);
+		const downloadScopeSelect = document.getElementById(`downloadScope_${key}`);
 
+		if (downloadScopeSelect) {
+			refreshDownloadScope();
+			downloadScopeSelect.addEventListener("change", () => { downloadScope = downloadScopeSelect.value; });
+			// Selection can change outside this table (e.g. "Add by ID"), so refresh counts on open.
+			downloadScopeSelect.addEventListener("focus", refreshDownloadScope);
+		}
 		if (downloadJsonBtn) {
 			downloadJsonBtn.addEventListener("click", () => {
-				downloadAsFile(
-					JSON.stringify(getFilteredScores(), null, 2),
-					scoresDownloadName("json"),
-					"application/json"
-				);
+				const { rows, name } = getDownloadRows();
+				downloadAsFile(JSON.stringify(rows, null, 2), name("json"), "application/json");
 			});
 		}
 		if (downloadCsvBtn) {
 			downloadCsvBtn.addEventListener("click", () => {
-				downloadAsFile(
-					scoresToCsv(getFilteredScores()),
-					scoresDownloadName("csv"),
-					"text/csv"
-				);
+				const { rows, name } = getDownloadRows();
+				downloadAsFile(scoresToCsv(rows), name("csv"), "text/csv");
 			});
 		}
 
@@ -981,6 +1004,7 @@ function renderPgsTable(scores, targetId, title, key) {
 				if (selectAll) {
 					selectAll.checked = filtered.length > 0 && selectedIds.size === Math.min(filtered.length, MAX_SELECTION);
 				}
+				refreshDownloadScope();
 				updateGlobalSelectionCount();
 				// Notify participants table of PGS selection change
 				window.onPgsSelectionChange?.();

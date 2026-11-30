@@ -27,14 +27,14 @@ let localDataModuleLoaded = false;
 // the tab functionality.
 async function ensurePgsModuleLoaded() {
     if (!pgsModuleLoaded) {
-        await import('./chunks/displayScores-DeP8S19l.mjs');
+        await import('./chunks/displayScores-Bw9qwo3L.mjs');
         pgsModuleLoaded = true;
     }
 }
 
 async function ensureLocalDataModuleLoaded() {
     if (!localDataModuleLoaded) {
-        await import('./chunks/displayUsers-Sfs9Gr-Y.mjs');
+        await import('./chunks/displayUsers-BMb_iqNh.mjs');
         localDataModuleLoaded = true;
     }
 }

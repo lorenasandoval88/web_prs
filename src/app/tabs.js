@@ -67,8 +67,8 @@ async function tabFunction(evt, openTab, subTab) {
 function updateTabCompletion() {
     const done = {
         tabCheckGenomic: (window.loadedUsers?.length ?? 0) > 0,
-        tabCheckModels: (window.loadedPgsTxts?.length ?? 0) > 0,
-        tabCheckPrs: (window.prsResults?.length ?? 0) > 0,
+        tabCheckModels: (window.loadedPgsTxts?.length ?? 0) > 0 || window.scoringMethod === 'fastimpute',
+        tabCheckPrs: (window.prsResults?.length ?? 0) > 0 || (window.prsImputedResults?.length ?? 0) > 0,
     };
     for (const [id, isDone] of Object.entries(done)) {
         const el = document.getElementById(id);

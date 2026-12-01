@@ -206,12 +206,26 @@
                     <button class="btn btn-outline-secondary btn-sm ms-2 btn-cache"
                         onclick="clearPGSCache().then(n => alert('Cleared ' + n + ' PGS cache item(s)')).catch(e => alert('Error: ' + e.message))">Clear
                         Cache</button>
+                    <div class="d-flex align-items-center gap-2 flex-wrap my-2">
+                        <span class="ctl-label mb-0">Scoring method</span>
+                        <div class="seg-group" role="group" aria-label="Scoring method">
+                            <button type="button" class="seg-btn active" data-scoring-method="raw" aria-pressed="true">Raw score</button>
+                            <button type="button" class="seg-btn" data-scoring-method="fastimpute" aria-pressed="false">FastImpute PRS313 (imputed)</button>
+                        </div>
+                    </div>
+                    <div data-method-only="raw">
                     <div id=prsScoresDiv>Choose a risk model from the PGS Catalog, or load example models below to get started. <a href="#"
                             onclick="document.querySelector('.tablinks[onclick*=PGSCatalog]').click(); return false;">Go
                             to Select Risk Models →</a></div>
                     <button id="loadExampleScoresBtn" class="btn btn-primary btn-sm mt-2">Load Example
                         Scores</button>
                     <div id="prsScoresAction"></div>
+                    </div>
+                    <div data-method-only="fastimpute" class="wp-method-hidden">
+                        <p class="mb-1">PRS313 (<a href="https://www.pgscatalog.org/score/PGS000004/" target="_blank" rel="noopener">PGS000004</a>, breast cancer, 313 variants), with the variants missing from the chip imputed in this browser. No model needs to be selected.</p>
+                        <p class="small text-muted mb-0">For 23andMe v5 files on GRCh37. <a href="#"
+                                onclick="document.querySelector('.tablinks[onclick*=PGSCatalog]').click(); return false;">How it works →</a></p>
+                    </div>
                     </div>
 
                     <div class="prs-section prs-section-green">
@@ -460,8 +474,34 @@
                 <!-- PGS Catalog: trait selector and actions ---------------------------->
                 <div id="PGSCatalog" class="tabcontent">
 
+                    <!-- Scoring method: direct match of any catalog model, or FastImpute PRS313 -->
+                    <div class="wp-method">
+                        <div class="ctl-label">Scoring method</div>
+                        <div class="seg-group" role="group" aria-label="Scoring method">
+                            <button type="button" class="seg-btn active" data-scoring-method="raw" aria-pressed="true">Raw score</button>
+                            <button type="button" class="seg-btn" data-scoring-method="fastimpute" aria-pressed="false">FastImpute PRS313 (imputed)</button>
+                        </div>
+                        <p class="small text-muted mt-2 mb-0" data-method-only="raw">Score any PGS Catalog model by matching its variants to the genotype calls in each file. Variants the chip does not carry are left out of the sum.</p>
+                        <div class="mt-3 wp-method-hidden" data-method-only="fastimpute">
+                            <h5 class="mb-1">PRS313 with imputed variants</h5>
+                            <p class="mb-2">A 23andMe v5 file carries about 70 of the 313 variants in the PRS313 breast cancer score
+                                (<a href="https://www.pgscatalog.org/score/PGS000004/" target="_blank" rel="noopener">PGS000004</a>).
+                                FastImpute predicts the dosage of the others from nearby variants on the chip, and the score is summed over all 313.
+                                The models run in this browser.</p>
+                            <ul class="small mb-2">
+                                <li>Works on 23andMe v5 files on GRCh37: the public PGP participants, the bundled v5 examples, and your own uploads. Other files are reported as not scored.</li>
+                                <li>Uses the pooled models, trained on 2,003 reference samples from the 1000 Genomes Project.</li>
+                                <li>Scores are raw. Group-specific models and ancestry adjustment are not included yet.</li>
+                                <li>For PGP participants the results also show the score saved by the cloud run and, where one exists, the Michigan Imputation Server score.</li>
+                                <li>This is a research reconstruction of the score, not a clinical risk estimate.</li>
+                            </ul>
+                            <button class="btn btn-outline-primary btn-sm" type="button"
+                                onclick="document.querySelector('.tablinks[onclick*=PRS]').click(); return false;">Next: Calculate PRS →</button>
+                        </div>
+                    </div>
+
                     <!-- Selection options as tabs (mirror the PGP users tab) -->
-                    <div class="my-3">
+                    <div class="my-3" data-method-only="raw">
                         <ul class="nav nav-tabs mt-2" id="pgsSelectTabs" role="tablist">
                             <li class="nav-item" role="presentation">
                                 <button class="nav-link active" id="tab-pgs-trait" data-bs-toggle="tab" data-bs-target="#pane-pgs-trait" type="button" role="tab" aria-controls="pane-pgs-trait" aria-selected="true">
@@ -730,7 +770,7 @@
 
                     <!--target element where renderPgsTable(...) writes the paginated PGS table  ---->
 
-                    <div id="scoresDiv">
+                    <div id="scoresDiv" data-method-only="raw">
                         <div class="d-flex flex-column align-items-center my-4">
                             <div class="spinner-border text-primary my-3" role="status">
                                 <span class="visually-hidden">Loading...</span>

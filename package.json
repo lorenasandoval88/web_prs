@@ -37,6 +37,7 @@
   "scripts": {
     "prebuild": "node -e \"fs.rmSync('dist/chunks',{recursive:true,force:true})\"",
     "build": "rollup -c",
+    "test": "node --test test/",
     "prepublishOnly": "npm run build",
     "pack:check": "npm pack --dry-run"
   }

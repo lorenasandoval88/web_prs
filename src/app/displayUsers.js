@@ -1,6 +1,7 @@
 import { get23Txt, parse23Txt } from "../sdk/pgpSdk.js";
 import localforage from "localforage";
 import { NOTEBOOKS } from "./notebookLinks.js";
+import { loadSavedPrs313, ancestryFor, inferAncestry, ancestryCellHtml, ancestryText, ANCESTRY_HELP } from "./ancestry.js";
 // console.log("displayUsers.js loaded")
 
 // Persistent reference to the selection status bar so it can be relocated below
@@ -287,7 +288,8 @@ setParticipantsLoadingProgress(50);
 let participants = [];
 let participantLoadError = null;
 try {
-	participants = await fetchCuratedParticipants();
+	// Saved ancestry assignments fill the Ancestry column; the table still renders without them.
+	[participants] = await Promise.all([fetchCuratedParticipants(), loadSavedPrs313()]);
 } catch (err) {
 	console.error('Failed to load curated JSON:', err);
 	participantLoadError = err;
@@ -492,6 +494,7 @@ const PGP_COL_HELP = {
 	gender: "Self-reported gender from the participant's PGP survey. Blank when not reported. Some risk scores are sex-specific.",
 	race: "Self-reported race from the participant's PGP survey. Blank when not reported.",
 	ethnicity: "Self-reported ethnicity from the participant's PGP survey. Blank when not reported. Ancestry matters: PGS models are mostly derived from European-ancestry cohorts and transfer poorly to other groups.",
+	ancestry: ANCESTRY_HELP,
 	conditions: "Conditions reported in the PGP survey question \"Have you ever been diagnosed with one of the following conditions?\"",
 	valid: "Whether the file's header matches the 23andMe export signature. Files that don't match may fail to parse.",
 	version: "23andMe genotyping chip version (v4, v5, …): the curated chipVersionResolved value, which cross-checks the filename against chip fingerprints; read from the filename when no resolved value exists. The chip determines which variants were measured, so it caps how much of a risk model can be matched.",
@@ -555,7 +558,7 @@ function csvEscape(value) {
 function participantsToCsv(list) {
 	const cols = [
 		'id', 'name', 'age', 'gender', 'race', 'ethnicity', 'conditions', 'valid23File', 'version', 'build', 'sizeMB', 'filename',
-		'publishedDate', 'profileUrl', 'downloadUrl', 'finalUrl'
+		'publishedDate', 'profileUrl', 'downloadUrl', 'finalUrl', 'ancestryGroup'
 	];
 	const rows = list.map((p) => {
 		const version = extractVersion(p) ?? '';
@@ -580,6 +583,7 @@ function participantsToCsv(list) {
 			p.profileUrl ?? p.profile_url ?? '',
 			p.downloadUrl ?? p.download_url ?? p.url ?? '',
 			p.finalUrl ?? '',
+			ancestryFor(p)?.group ?? '',
 		].map(csvEscape).join(',');
 	});
 	return [cols.join(','), ...rows].join('\r\n');
@@ -1306,6 +1310,7 @@ function renderParticipantsTable(list, targetId, title, key) {
 			gender: (p) => String(p.gender ?? '').toLowerCase(),
 			race: (p) => String((Array.isArray(p.raceCategories) && p.raceCategories.length) ? p.raceCategories.join(', ') : (p.race || '')).toLowerCase(),
 			ethnicity: (p) => String((Array.isArray(p.ethnicityCategories) && p.ethnicityCategories.length) ? p.ethnicityCategories.join(', ') : (p.ethnicity || '')).toLowerCase(),
+			ancestry: (p) => String(ancestryFor(p)?.group ?? '').toLowerCase(),
 			conditions: (p) => (Array.isArray(p.conditions) ? p.conditions.join(', ') : '').toLowerCase(),
 			valid: (p) => {
 				const v = primaryFile(p)?.valid23File ?? p.valid23File;
@@ -1399,6 +1404,7 @@ function renderParticipantsTable(list, targetId, title, key) {
 			const ethnicityHtml = ethnicityCats ? escapeHtml(String(ethnicityCats)) : '-';
 			const raceTitle = p.race ? escapeHtml(String(p.race)) : raceHtml;
 			const ethnicityTitle = p.ethnicity ? escapeHtml(String(p.ethnicity)) : ethnicityHtml;
+			const ancestryHtml = ancestryCellHtml(ancestryFor(p));
 			// Conditions: show the first few, keep the full list in the tooltip.
 			const condList = Array.isArray(p.conditions) ? p.conditions : [];
 			const condTitle = condList.length ? escapeHtml(condList.join(', ')) : 'No conditions reported';
@@ -1430,6 +1436,7 @@ function renderParticipantsTable(list, targetId, title, key) {
 						<td>${genderHtml}</td>
 						<td title="${raceTitle}">${raceHtml}</td>
 						<td title="${ethnicityTitle}">${ethnicityHtml}</td>
+						<td>${ancestryHtml}</td>
 						<td style="max-width:220px;"><div class="text-truncate" style="max-width:210px;" title="${condTitle}">${condHtml}</div></td>
 						<td class="text-center">${c.validHtml}</td>
 						<td>${c.version}</td>
@@ -1473,6 +1480,7 @@ function renderParticipantsTable(list, targetId, title, key) {
 					<td>${genderHtml}</td>
 					<td title="${raceTitle}">${raceHtml}</td>
 					<td title="${ethnicityTitle}">${ethnicityHtml}</td>
+					<td>${ancestryHtml}</td>
 					<td style="max-width:220px;"><div class="text-truncate" style="max-width:210px;" title="${condTitle}">${condHtml}</div></td>
 					<td class="text-center text-muted">—</td>
 					<td class="text-muted">—</td>
@@ -1509,6 +1517,7 @@ function renderParticipantsTable(list, targetId, title, key) {
 							<td><input class="${cbCls}" type="checkbox" data-id="${pidEsc}" data-fi="${fi}" value="${escapeHtml(key)}" ${cbAttrs} /></td>
 							<td class="text-muted small">${fileLabel}</td>
 							<td class="text-muted small" title="${cName}">${cName}</td>
+							<td></td>
 							<td></td>
 							<td></td>
 							<td></td>
@@ -1590,6 +1599,7 @@ function renderParticipantsTable(list, targetId, title, key) {
 							<th ${sortAttrs('gender')}>Gender${colHelp(PGP_COL_HELP.gender)}${sortArrow('gender')}</th>
 							<th ${sortAttrs('race')}>Race${colHelp(PGP_COL_HELP.race)}${sortArrow('race')}</th>
 							<th ${sortAttrs('ethnicity')}>Ethnicity${colHelp(PGP_COL_HELP.ethnicity)}${sortArrow('ethnicity')}</th>
+							<th ${sortAttrs('ancestry')}>Ancestry${colHelp(PGP_COL_HELP.ancestry)}${sortArrow('ancestry')}</th>
 							<th class="sortable" data-sort="conditions" style="cursor:pointer;user-select:none;">Conditions${colHelp(PGP_COL_HELP.conditions)}${sortArrow('conditions')}</th>
 							<th class="sortable" data-sort="valid" style="cursor:pointer;user-select:none;">Valid 23andMe${colHelp(PGP_COL_HELP.valid, NOTEBOOKS.pgpFiles)}${sortArrow('valid')}</th>
 							<th ${sortAttrs('version')}>Version${colHelp(PGP_COL_HELP.version, NOTEBOOKS.chipClassification)}${sortArrow('version')}</th>
@@ -1962,6 +1972,7 @@ if (my23Btn && my23FileInput) {
 		setUploadProgress(0);
 
 		const messages = [];
+		const added = []; // uploads accepted into the selection: { userId, parsed }
 
 		// (Selection table in the PRS tab is populated via renderSelectedUsersTable()
 		//  from updateGlobalSelectionCount(); no need to clear #prsUsersAction here.)
@@ -2034,6 +2045,7 @@ if (my23Btn && my23FileInput) {
 					selectedUsersMap.set(userId, user);
 					updateGlobalSelectionCount();
 					messages.push(`✓ ${file.name}: ${parsed.dt.length.toLocaleString()} variants added.`);
+					added.push({ userId, parsed });
 				} else {
 					messages.push(`⚠ ${file.name}: max selection (${MAX_SELECTION}) reached.`);
 				}
@@ -2057,6 +2069,15 @@ if (my23Btn && my23FileInput) {
 
 		// Reset input so the same file(s) can be re-selected
 		my23FileInput.value = "";
+
+		// Infer the reference ancestry group of each uploaded genome. The files are already
+		// selected and usable; this only fills in the Ancestry column as results arrive.
+		for (const { userId, parsed } of added) {
+			if (my23Status) my23Status.innerHTML = [...messages, `Inferring ancestry for ${escapeHtml(userId)}… (the first run downloads the classifier, about 20 MB)`].join('<br>');
+			const ancestry = await inferAncestry(userId, parsed);
+			messages.push(`${ancestry.status === 'classified' ? '✓' : '⚠'} ${escapeHtml(userId)}: ancestry ${escapeHtml(ancestryText(ancestry))}.`);
+			if (my23Status) my23Status.innerHTML = messages.join('<br>');
+		}
 	});
 }
 

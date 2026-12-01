@@ -15,10 +15,12 @@ webPRS is a research and education tool. It is not for clinical use.
 The app is organized as five numbered steps:
 
 1. **Select/Upload 23andMe Files.** Upload up to 5 of your own raw 23andMe files at a time, browse public Personal Genome Project (PGP) participants, or look participants up by ID. Up to 10 files can be selected.
-2. **Select Risk Models.** Browse the PGS Catalog by trait or category and select up to 10 models.
+2. **Select Risk Models.** Choose the scoring method. For *Raw score*, browse the PGS Catalog by trait or category and select up to 10 models. *FastImpute PRS313* needs no selection.
 3. **Calculate PRS.** Load the selected genomes and models, then calculate one score per genome and model. Bundled examples (7 genomes, 5 models) let you try this step without choosing anything first.
 4. **Inspect Individual PRS Results.** See which variants matched and how much of each model's effect weight they cover.
 5. **Cluster PRS Results.** Compare genomes and models in a clustered heatmap.
+
+Steps 4 and 5 work on raw-score results.
 
 The **Download QR Code** button in the header saves a PNG that links to the live app.
 
@@ -46,7 +48,7 @@ Related Observable notebooks:
 
 ## Scoring model
 
-The app matches PGS variants to genotype calls and sums effect-allele dosages times
+The **Raw score** method matches PGS variants to genotype calls and sums effect-allele dosages times
 the published effect weights:
 
 $$\text{PRS}_i = \sum_{j} G_{ij} \cdot w_j$$
@@ -54,6 +56,21 @@ $$\text{PRS}_i = \sum_{j} G_{ij} \cdot w_j$$
 Weights and `weight_type` are used as reported by the PGS Catalog. Unmatched variants are not imputed. Results include match and weight-coverage statistics; scores should be compared only within the same model.
 
 PRS results are cached in the browser. Use **Clear Cache** in the Calculate PRS step after changing the scoring code.
+
+### FastImpute PRS313
+
+The **FastImpute PRS313** method scores PRS313 ([PGS000004](https://www.pgscatalog.org/score/PGS000004/), breast cancer) over all 313 of its variants. A 23andMe v5 file carries about 70 of them. The dosage of each remaining variant is predicted from nearby variants on the chip by a Lasso model, and the score is the same weighted sum taken over observed calls and predicted dosages.
+
+- The models are the pooled set, trained on 2,003 reference samples from the 1000 Genomes Project. They run in the browser from [`data/fastimpute_prs313_pooled.json`](data/fastimpute_prs313_pooled.json).
+- Files must be 23andMe v5 on GRCh37. A file is not scored when fewer than 90% of the variants the models read have a usable call.
+- Scores are raw. Group-specific models and ancestry adjustment are not included.
+- For PGP participants the results also show the score saved by the cloud run and, for the 63 participants that have one, the score from Michigan Imputation Server dosages. Both come from [`data/pgp_v5_prs313_saved.json`](data/pgp_v5_prs313_saved.json).
+
+Both data files are built from the cloud run outputs by [`scripts/build-prs313-data.mjs`](scripts/build-prs313-data.mjs). `npm test` checks that the scoring code reproduces the saved cloud scores for four bundled genomes and refuses a v4 file.
+
+### Ancestry group
+
+The genome tables show a reference group (AFR, AMR, EAS, EUR or SAS) for each file. PGP participants show the assignment saved by the cloud run. Uploaded files are classified in the browser by the [23andMe v5 ancestry classifier](https://github.com/lorenasandoval88/ancestry_classification_for_v5_23andme_files), which is downloaded from that project's site on first use (about 20 MB). The group is a broad reference-group label, not an ancestry percentage.
 
 ---
 

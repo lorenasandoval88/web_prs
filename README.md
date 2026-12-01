@@ -4,9 +4,9 @@ webPRS is a browser app and JavaScript SDK for calculating polygenic risk scores
 
 **Live app:** https://lorenasandoval88.github.io/web_prs/
 
-webPRS is a research and education tool. It is not for clinical use.
+<img width="401" height="278" alt="image" src="https://github.com/user-attachments/assets/c0807662-a7e7-4dc1-a8e5-1bb241278dca" />
 
-<img width="416" height="580" alt="image" src="https://github.com/user-attachments/assets/181e43f3-e9f2-4146-acbe-2e8f43def16e" />
+webPRS is a research and education tool. It is not for clinical use.
 
 ---
 

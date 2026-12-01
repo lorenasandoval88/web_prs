@@ -10,15 +10,19 @@
                left in the DOM but their inline forwarders were removed.
     -->
     <meta charset="UTF-8">
-    <title>Diseasome — PRS Calculator</title>
+    <title>webPRS — Your Genome, Your Browser</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="src/css/style.css?v=20260807">
+    <link rel="stylesheet" href="src/css/style.css?v=20261201">
     <!-- <link rel="stylesheet" href="lib/css/font-awesome.min.css">
     <link rel="stylesheet" href="lib/css/bootstrap.css">
     <link rel="stylesheet" href="css/custom.css"> -->
 
     <!-- bootstrap CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- webPRS theme: must load after Bootstrap -->
+    <link rel="stylesheet" href="src/css/theme.css?v=20261201b">
+    <!-- QR code generator for the "Download QR Code" button -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
     <!-- <script src='https://cdnjs.cloudflare.com/ajax/libs/pako/2.0.3/pako.min.js'></script>-->
     <!-- font awesome -->
@@ -30,59 +34,31 @@
 </head>
 
 <body>
-    <!-- Top banner / navigation -->
-    <nav class="navbar navbar-expand-sm bg-dark navbar-dark ">
-        <!-- <div id="mySidepanel" class="sidepanel">
-            <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
-            <a class="nav-link" href="#notices">Notices</a>
-        </div> -->
-
-        <!-- 23 and me ------------------------------------------>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" target="_blank" href="https://github.com/episphere/diseasome">Github
-                Code</a>
-        </li>
-        <li class="nav-item"><a class="nav-link" target="_blank"
-                href="https://observablehq.com/@lorenasandoval88/polygenic-risk-scores-sdk-examples">Notebook</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" target="_blank" href="https://gitter.im/episphere/PRS">Discussion</a>
-        </li>
-        <li class="nav-item">
-            <a id="aboutNavLink" class="nav-link" href="#" onclick="document.getElementById('aboutButton')?.click(); return false;">About</a>
-        </li>
+    <!-- Dark banner: project links -->
+    <nav class="wp-banner" aria-label="Project links">
+        <a target="_blank" rel="noopener" href="https://github.com/lorenasandoval88/web_prs"><i class="fa fa-github me-1" aria-hidden="true"></i>GitHub Code</a>
+        <a target="_blank" rel="noopener"
+            href="https://observablehq.com/@lorenasandoval88/polygenic-risk-scores-sdk-examples">Notebook</a>
+        <a target="_blank" rel="noopener" href="https://gitter.im/episphere/PRS">Discussion</a>
+        <a id="aboutNavLink" href="#" onclick="document.getElementById('aboutButton')?.click(); return false;">About</a>
         <!-- Tutorial link hidden until a video is available -->
-        <li class="nav-item" style="display:none">
-            <a class="nav-link" target="_blank" href="">
-                <img style="vertical-align:top" src="youtube_img.png" width="20" height="20" /> Tutorial</a>
-        </li>
-        </ul>
-        </div>
+        <a style="display:none" target="_blank" href="">
+            <img style="vertical-align:top" src="youtube_img.png" width="20" height="20" alt="" /> Tutorial</a>
     </nav>
 
-    <!-- side panel ----------------------------------------------->
-    <section class="bgimage" id="home">
-        <div class="container-fluid">
-            <div class="col-lg-10 col-md-10 col-sm-10 col-xs-10 hero-text">
-                <h6 class="hero_title">Diseasome</h6>
-                <p class="hero_desc">Calculation of multiple <a class="link-unstyled"
-                        href="https://www.nature.com/articles/nrg.2016.27" target="_blank"><u>risk profiles</u></a>
-                    for
-                    <br>23andMe reports, using the <a class="link-unstyled" href='https://www.pgscatalog.org'
-                        target="_blank"><u>PGS Catalog</u></a>.</p>
-                <button class="glow-on-hover"
-                    onclick="document.querySelector('.tab .tablinks').click(); document.querySelector('.tab').scrollIntoView({behavior:'smooth'});"
-                    type="button">
-                    Get Started</button>
-                <button class="glow-on-hover"
-                    onclick="window.open('https://observablehq.com/@lorenasandoval88/polygenic-risk-scores-sdk-examples', '_blank', 'noopener,noreferrer')"
-                    type="button">
-                    Try it in a Notebook</button>
-            </div>
+    <!-- Header: poster-style title block -->
+    <header class="wp-header" id="home">
+        <h1 class="wp-title">webPRS: Your Genome, Your Browser</h1>
+        <p class="wp-subtitle">Polygenic risk scores from 23andMe files and the PGS Catalog</p>
+        <p class="wp-meta">Calculate multiple <a href="https://www.nature.com/articles/nrg.2016.27"
+                target="_blank" rel="noopener">risk profiles</a> for 23andMe reports using
+            <a href="https://www.pgscatalog.org" target="_blank" rel="noopener">PGS Catalog</a> models.
+            Public data: 72 Personal Genome Project participants with 23andMe v5 files.</p>
+        <div class="wp-callout">
+            <span><i class="fa fa-lock me-2" aria-hidden="true"></i>Your genotype files are processed in this browser and are never uploaded.</span>
+            <button id="downloadQrBtn" class="btn btn-outline-primary btn-sm" type="button"><i class="fa fa-qrcode me-1" aria-hidden="true"></i>Download QR Code</button>
         </div>
-
-    </section>
+    </header>
 
     <!-- Tabs: quick switcher for major app sections -->
     <script>
@@ -97,11 +73,11 @@
     </script>
 
     <div class="tab" role="tablist" aria-label="App sections">
-        <button class="tablinks" role="tab" aria-selected="false" onclick="tabFunction(event, 'GenomicData')">1. Select/Upload 23andMe Files<i id="tabCheckGenomic" class="fa fa-check-circle tab-check" style="display:none;" aria-hidden="true"></i></button>
-        <button class="tablinks" role="tab" aria-selected="false" onclick="tabFunction(event, 'PGSCatalog')">2. Select Risk Models<i id="tabCheckModels" class="fa fa-check-circle tab-check" style="display:none;" aria-hidden="true"></i></button>
-        <button id="prsButton" class="tablinks active" role="tab" aria-selected="true" onclick="tabFunction(event, 'PRS')">3. Calculate PRS<i id="tabCheckPrs" class="fa fa-check-circle tab-check" style="display:none;" aria-hidden="true"></i></button>
-        <button id="plotPrsButton" class="tablinks" role="tab" aria-selected="false" onclick="tabFunction(event, 'PlotPRS')">4. Inspect Individual PRS Results</button>
-        <button id="clusterButton" class="tablinks" role="tab" aria-selected="false" onclick="tabFunction(event, 'Cluster')">5. Cluster PRS Results</button>
+        <button class="tablinks" role="tab" aria-selected="false" onclick="tabFunction(event, 'GenomicData')"><span class="wp-step-num" aria-hidden="true">1</span>Select/Upload 23andMe Files<i id="tabCheckGenomic" class="fa fa-check-circle tab-check" style="display:none;" aria-hidden="true"></i></button>
+        <button class="tablinks" role="tab" aria-selected="false" onclick="tabFunction(event, 'PGSCatalog')"><span class="wp-step-num" aria-hidden="true">2</span>Select Risk Models<i id="tabCheckModels" class="fa fa-check-circle tab-check" style="display:none;" aria-hidden="true"></i></button>
+        <button id="prsButton" class="tablinks active" role="tab" aria-selected="true" onclick="tabFunction(event, 'PRS')"><span class="wp-step-num" aria-hidden="true">3</span>Calculate PRS<i id="tabCheckPrs" class="fa fa-check-circle tab-check" style="display:none;" aria-hidden="true"></i></button>
+        <button id="plotPrsButton" class="tablinks" role="tab" aria-selected="false" onclick="tabFunction(event, 'PlotPRS')"><span class="wp-step-num" aria-hidden="true">4</span>Inspect Individual PRS Results</button>
+        <button id="clusterButton" class="tablinks" role="tab" aria-selected="false" onclick="tabFunction(event, 'Cluster')"><span class="wp-step-num" aria-hidden="true">5</span>Cluster PRS Results</button>
         <button id="aboutButton" class="tablinks" role="tab" aria-selected="false" onclick="tabFunction(event, 'About')" style="display:none">About</button>
     </div>
     <div id="selection"></div>
@@ -213,7 +189,7 @@
                     <hr class="my-3" />
 
                     <div class="prs-section prs-section-blue">
-                    <h5 class="prs-step-header d-inline">1.) Select Genomic Data</h5>
+                    <h5 class="prs-step-header"><span class="wp-step-num" aria-hidden="true">1</span>Select Genomic Data</h5>
                     <button class="btn btn-outline-secondary btn-sm ms-2 btn-cache"
                         onclick="clearGenomeCache().then(n => alert('Cleared ' + n + ' genome cache item(s)')).catch(e => alert('Error: ' + e.message))">Clear
                         Cache</button>
@@ -226,7 +202,7 @@
                     </div>
 
                     <div class="prs-section prs-section-gray">
-                    <h5 class="prs-step-header d-inline">2.) Select Risk Models</h5>
+                    <h5 class="prs-step-header"><span class="wp-step-num" aria-hidden="true">2</span>Select Risk Models</h5>
                     <button class="btn btn-outline-secondary btn-sm ms-2 btn-cache"
                         onclick="clearPGSCache().then(n => alert('Cleared ' + n + ' PGS cache item(s)')).catch(e => alert('Error: ' + e.message))">Clear
                         Cache</button>
@@ -240,7 +216,7 @@
 
                     <div class="prs-section prs-section-green">
                     <!-- Calculate PRS Section -->
-                    <h5 class="prs-step-header d-inline">3.) Calculate Polygenic Risk Scores</h5>
+                    <h5 class="prs-step-header"><span class="wp-step-num" aria-hidden="true">3</span>Calculate Polygenic Risk Scores</h5>
                     <button class="btn btn-outline-secondary btn-sm ms-2 btn-cache"
                         onclick="clearPRSCache().then(() => alert('PRS cache cleared')).catch(e => alert('Error: ' + e.message))">Clear
                         Cache</button>
@@ -774,8 +750,8 @@
 
                         <!-- Hero / overview -->
                         <div class="p-4 mb-4 rounded-3 border bg-light">
-                            <h2 class="h3 mb-2"><i class="fa fa-flask text-primary me-2" aria-hidden="true"></i>About this
-                                calculator</h2>
+                            <h2 class="h3 mb-2"><i class="fa fa-flask text-primary me-2" aria-hidden="true"></i>About
+                                webPRS</h2>
                             <p class="lead mb-2">A privacy-preserving <a class="fw-semibold text-decoration-none"
                                     href="https://episphere.github.io/prs" target="_blank" rel="noopener">polygenic risk
                                     score (PRS) calculator</a> that runs entirely in your browser.</p>
@@ -1034,7 +1010,44 @@
                     })();
                 </script>
 
+                <!-- Download a QR code (PNG) that links to wherever this page is hosted -->
+                <script>
+                    (function () {
+                        var btn = document.getElementById('downloadQrBtn');
+                        if (!btn) return;
+                        var siteUrl = (location.origin + location.pathname).replace(/index\.html$/, '');
+                        btn.title = 'Download a QR code (PNG) that links to ' + siteUrl;
+                        btn.addEventListener('click', function () {
+                            if (typeof qrcode !== 'function') {
+                                alert('The QR code library could not be loaded. Check your connection and reload the page.');
+                                return;
+                            }
+                            var qr = qrcode(0, 'M');
+                            qr.addData(siteUrl);
+                            qr.make();
+                            // 20 px modules with the standard 4-module quiet zone: large enough to print.
+                            var cell = 20, margin = 4, n = qr.getModuleCount();
+                            var canvas = document.createElement('canvas');
+                            canvas.width = canvas.height = (n + 2 * margin) * cell;
+                            var ctx = canvas.getContext('2d');
+                            ctx.fillStyle = '#fff';
+                            ctx.fillRect(0, 0, canvas.width, canvas.height);
+                            ctx.fillStyle = '#000';
+                            for (var r = 0; r < n; r++) {
+                                for (var c = 0; c < n; c++) {
+                                    if (qr.isDark(r, c)) ctx.fillRect((c + margin) * cell, (r + margin) * cell, cell, cell);
+                                }
+                            }
+                            var link = document.createElement('a');
+                            link.href = canvas.toDataURL('image/png');
+                            link.download = 'webPRS_qr.png';
+                            link.click();
+                        });
+                    })();
+                </script>
 
-
+    <footer class="wp-footer">
+        webPRS is a research and education tool, not for clinical use. Genotype files are processed in your browser and are never uploaded.
+    </footer>
 
 </body>

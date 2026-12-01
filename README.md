@@ -1,6 +1,6 @@
-# Diseasome SDK
+# webPRS
 
-Diseasome is a browser app and JavaScript SDK for exploring 23andMe genotype data and PGS Catalog models, and calculating polygenic risk scores.
+webPRS is a browser app and JavaScript SDK for exploring 23andMe genotype data and PGS Catalog models, and calculating polygenic risk scores.
 
 **Live app:** https://episphere.github.io/diseasome/
 

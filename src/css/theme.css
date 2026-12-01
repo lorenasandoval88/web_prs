@@ -1,0 +1,298 @@
+/* webPRS theme. Palette and section styling follow the project poster.
+   Loaded after Bootstrap so these rules win without extra specificity. */
+:root {
+    --wp-navy: #1b2f4b;
+    --wp-blue: #1f6aa5;
+    --wp-blue-dark: #185684;
+    --wp-teal: #0e8a7d;
+    --wp-teal-dark: #0b6f65;
+    --wp-slate: #4d6278;
+    --wp-callout: #e6edf3;
+    --wp-surface: #f4f7fa;
+    --wp-teal-tint: #e7f4f2;
+    --wp-rule: #d5dee7;
+}
+
+body {
+    background-color: #fff;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--wp-navy);
+}
+
+a {
+    color: var(--wp-blue);
+}
+a:hover {
+    color: var(--wp-blue-dark);
+}
+
+/* ---- Dark banner with project links ---- */
+.wp-banner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    padding: 0.5rem 1.5rem;
+    background-color: var(--wp-navy);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+.wp-banner a {
+    color: #fff;
+    text-decoration: none;
+}
+.wp-banner a:hover,
+.wp-banner a:focus-visible {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* ---- Header (poster title block) ---- */
+.wp-header {
+    padding: 1rem 1.5rem 0.75rem;
+}
+.wp-title {
+    margin: 0;
+    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+.wp-subtitle {
+    margin: 0.15rem 0 0.3rem;
+    font-size: clamp(1rem, 1.7vw, 1.35rem);
+    font-weight: 700;
+    color: var(--wp-navy);
+}
+.wp-meta {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--wp-slate);
+}
+/* Key-message strip, like the poster's headline finding */
+.wp-callout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-top: 0.85rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: 4px;
+    background-color: var(--wp-callout);
+    color: var(--wp-navy);
+    font-weight: 600;
+}
+
+/* ---- Step tabs (numbered like the poster's sections) ---- */
+.tab {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0 1.5rem;
+    border-bottom: 2px solid var(--wp-rule);
+}
+.tab button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: -2px;
+    padding: 0.7rem 1rem;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background-color: transparent;
+    color: var(--wp-slate);
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.tab button:hover {
+    background-color: var(--wp-surface);
+    color: var(--wp-navy);
+}
+.tab button:focus-visible {
+    outline: 2px solid var(--wp-blue);
+    outline-offset: -2px;
+}
+.tab button.active {
+    border-bottom-color: var(--wp-blue);
+    color: var(--wp-navy);
+}
+.wp-step-num {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background-color: var(--wp-callout);
+    color: var(--wp-navy);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+.tab button.active .wp-step-num,
+.prs-step-header .wp-step-num {
+    background-color: var(--wp-blue);
+    color: #fff;
+}
+.tablinks .tab-check {
+    margin-left: 0;
+    color: var(--wp-teal);
+}
+
+.tabcontent {
+    display: none;
+    padding: 1.25rem 1.5rem;
+}
+
+/* ---- Calculate PRS: three numbered sections ---- */
+.prs-section {
+    margin-bottom: 1rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--wp-rule);
+    border-radius: 6px;
+    background-color: var(--wp-surface);
+}
+.prs-section-green {
+    border-color: #bfe0db;
+    background-color: var(--wp-teal-tint);
+}
+.prs-step-header {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--wp-navy);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+.prs-section-green .prs-step-header {
+    color: var(--wp-teal-dark);
+}
+.prs-section-green .prs-step-header .wp-step-num {
+    background-color: var(--wp-teal);
+}
+
+/* ---- Footer ---- */
+.wp-footer {
+    margin-top: 2rem;
+    padding: 0.9rem 1.5rem 1.25rem;
+    border-top: 1px solid var(--wp-rule);
+    color: var(--wp-slate);
+    font-size: 0.8rem;
+}
+
+/* ---- Bootstrap 5.1 colors mapped onto the palette ---- */
+.btn-primary,
+.btn-primary:disabled,
+.btn-primary.disabled {
+    border-color: var(--wp-blue);
+    background-color: var(--wp-blue);
+    color: #fff;
+}
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active,
+.btn-primary.active,
+.btn-check:checked + .btn-primary {
+    border-color: var(--wp-blue-dark);
+    background-color: var(--wp-blue-dark);
+    color: #fff;
+}
+.btn-outline-primary,
+.btn-outline-primary:disabled,
+.btn-outline-primary.disabled {
+    border-color: var(--wp-blue);
+    color: var(--wp-blue);
+}
+.btn-outline-primary:hover,
+.btn-outline-primary:active,
+.btn-outline-primary.active,
+.btn-check:checked + .btn-outline-primary {
+    border-color: var(--wp-blue);
+    background-color: var(--wp-blue);
+    color: #fff;
+}
+.btn-success,
+.btn-success:disabled,
+.btn-success.disabled {
+    border-color: var(--wp-teal);
+    background-color: var(--wp-teal);
+    color: #fff;
+}
+.btn-success:hover,
+.btn-success:focus,
+.btn-success:active,
+.btn-success.active {
+    border-color: var(--wp-teal-dark);
+    background-color: var(--wp-teal-dark);
+    color: #fff;
+}
+.btn-outline-success {
+    border-color: var(--wp-teal);
+    color: var(--wp-teal-dark);
+}
+.btn-outline-success:hover,
+.btn-outline-success:active,
+.btn-outline-success.active {
+    border-color: var(--wp-teal);
+    background-color: var(--wp-teal);
+    color: #fff;
+}
+.btn-primary:focus,
+.btn-outline-primary:focus,
+.btn-check:focus + .btn-primary,
+.btn-check:focus + .btn-outline-primary {
+    box-shadow: 0 0 0 0.25rem rgba(31, 106, 165, 0.35);
+}
+.btn-success:focus,
+.btn-outline-success:focus {
+    box-shadow: 0 0 0 0.25rem rgba(14, 138, 125, 0.35);
+}
+.btn-link {
+    color: var(--wp-blue);
+}
+.btn-link:hover {
+    color: var(--wp-blue-dark);
+}
+
+.text-primary { color: var(--wp-blue) !important; }
+.bg-primary { background-color: var(--wp-blue) !important; }
+.border-primary { border-color: var(--wp-blue) !important; }
+.text-success { color: var(--wp-teal-dark) !important; }
+.bg-success { background-color: var(--wp-teal) !important; }
+.border-success { border-color: var(--wp-teal) !important; }
+
+.progress-bar {
+    background-color: var(--wp-blue);
+}
+.form-check-input:checked {
+    border-color: var(--wp-blue);
+    background-color: var(--wp-blue);
+}
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: #8fb5d3;
+    box-shadow: 0 0 0 0.25rem rgba(31, 106, 165, 0.25);
+}
+.page-link {
+    color: var(--wp-blue);
+}
+.page-link:hover {
+    color: var(--wp-blue-dark);
+}
+.page-item.active .page-link {
+    border-color: var(--wp-blue);
+    background-color: var(--wp-blue);
+    color: #fff;
+}
+
+/* Table headers: poster navy instead of near-black */
+.table-dark {
+    --bs-table-bg: var(--wp-navy);
+    border-color: #33496a;
+}

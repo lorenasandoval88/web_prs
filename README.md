@@ -1,23 +1,31 @@
-# webPRS
+# webPRS: Your Genome, Your Browser
 
-webPRS is a browser app and JavaScript SDK for exploring 23andMe genotype data and PGS Catalog models, and calculating polygenic risk scores.
+webPRS is a browser app and JavaScript SDK for calculating polygenic risk scores (PRS) from 23andMe genotype files with [PGS Catalog](https://www.pgscatalog.org) models. Genotype files are processed in the browser and are never uploaded.
 
-**Live app:** https://episphere.github.io/diseasome/
+**Live app:** https://lorenasandoval88.github.io/web_prs/
 
-
+webPRS is a research and education tool. It is not for clinical use.
 
 <img width="416" height="580" alt="image" src="https://github.com/user-attachments/assets/181e43f3-e9f2-4146-acbe-2e8f43def16e" />
 
-
 ---
 
-## Overview
+## Using the app
 
-Use the app to load 23andMe files, select PGS models, calculate and inspect scores, and explore score patterns.
+The app is organized as five numbered steps:
 
-The public participant browser uses `data/pgp_v5_participants.json`: 72 participants with 74 valid, resolved v5 files on genome build 37, selected from the curated PGP data. Local uploads and bundled v5 examples remain available.
+1. **Select/Upload 23andMe Files.** Upload up to 5 of your own raw 23andMe files at a time, browse public Personal Genome Project (PGP) participants, or look participants up by ID. Up to 10 files can be selected.
+2. **Select Risk Models.** Browse the PGS Catalog by trait or category and select up to 10 models.
+3. **Calculate PRS.** Load the selected genomes and models, then calculate one score per genome and model. Bundled examples (7 genomes, 5 models) let you try this step without choosing anything first.
+4. **Inspect Individual PRS Results.** See which variants matched and how much of each model's effect weight they cover.
+5. **Cluster PRS Results.** Compare genomes and models in a clustered heatmap.
 
-The SDK supports browser and Node.js/Cloud Run workflows.
+The **Download QR Code** button in the header saves a PNG that links to the live app.
+
+### Public participants
+
+The participant browser reads [`data/pgp_v5_participants.json`](data/pgp_v5_participants.json): 72 PGP participants with 74 valid 23andMe v5 files on genome build 37.
+
 ---
 
 ## 23andMe chip overlap index
@@ -45,17 +53,18 @@ $$\text{PRS}_i = \sum_{j} G_{ij} \cdot w_j$$
 
 Weights and `weight_type` are used as reported by the PGS Catalog. Unmatched variants are not imputed. Results include match and weight-coverage statistics; scores should be compared only within the same model.
 
-PRS results are cached in the browser. Use **Clear PRS Cache** after changing the scoring code.
+PRS results are cached in the browser. Use **Clear Cache** in the Calculate PRS step after changing the scoring code.
 
 ---
 
-## Quick Start
+## SDK quick start
 
+The SDK supports browser and Node.js/Cloud Run workflows. More examples are in the [Observable notebook](https://observablehq.com/@lorenasandoval88/polygenic-risk-scores-sdk-examples).
 
 ### Browser
 
 ```js
-const sdk = await import("https://episphere.github.io/diseasome/dist/sdk.mjs");
+const sdk = await import("https://lorenasandoval88.github.io/web_prs/dist/sdk.mjs");
 const model = await sdk.pgs.getPgsTxt("PGS000001");
 ```
 
@@ -81,13 +90,15 @@ Both dist files are fully self-contained bundles: the sibling SDKs ([pgs_catalog
 Run `npm run build` to generate:
 - `dist/sdk.mjs` (browser SDK)
 - `dist/cloud_sdk.mjs` (Node-safe SDK)
-- `dist/app.mjs` (web app)
+- `dist/app.mjs` and `dist/chunks/` (web app)
+
+`index.html` loads the built app from `dist/`, so rebuild after changing anything under `src/app` or `src/sdk`. Styles are plain CSS and need no build: `src/css/style.css` holds component styles and `src/css/theme.css` holds the color palette and page layout.
 
 ---
 
 ## Run the app
 
-Serve the repository with a local static server and open `index.html`.
+Serve the repository with a local static server and open `index.html`. The page needs an internet connection: Bootstrap, Font Awesome, Plotly, and the QR code library load from CDNs, and genomes and models are fetched from the PGP and the PGS Catalog.
 
 ---
 

@@ -1010,12 +1010,12 @@
                     })();
                 </script>
 
-                <!-- Download a QR code (PNG) that links to wherever this page is hosted -->
+                <!-- Download a QR code (PNG) that links to the live site -->
                 <script>
                     (function () {
                         var btn = document.getElementById('downloadQrBtn');
                         if (!btn) return;
-                        var siteUrl = (location.origin + location.pathname).replace(/index\.html$/, '');
+                        var siteUrl = 'https://lorenasandoval88.github.io/web_prs/';
                         btn.title = 'Download a QR code (PNG) that links to ' + siteUrl;
                         btn.addEventListener('click', function () {
                             if (typeof qrcode !== 'function') {

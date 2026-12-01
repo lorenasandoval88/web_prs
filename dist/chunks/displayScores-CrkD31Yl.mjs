@@ -1,5 +1,4 @@
 import { f as fetchTraits, a as fetchAllScores, g as getScoresPerTrait, b as getScoresPerCategory, l as localforage, c as getPgsTxt, d as fetchSomeScores, N as NOTEBOOKS } from '../app.mjs';
-import 'https://esm.run/@mlc-ai/web-llm';
 
 // Persistent reference to the PGS selection status bar so it can be relocated
 // below the search box on every re-render (innerHTML resets would detach it).
@@ -1925,4 +1924,4 @@ window.sdk = Object.assign(window.sdk ?? {}, {
 	updatePrsScoresDisplay,
 	getPgsBuild,
 });
-//# sourceMappingURL=displayScores-C8UX2A-I.mjs.map
+//# sourceMappingURL=displayScores-CrkD31Yl.mjs.map

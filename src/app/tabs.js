@@ -59,42 +59,6 @@ async function tabFunction(evt, openTab, subTab) {
         if (openTab === 'Cluster' && typeof window.renderCluster === 'function') {
             try { window.renderCluster(); } catch (e) { console.error('renderCluster error', e); }
         }
-        if (openTab === 'AIInterpret') {
-            try { selectAIMode(window.currentAIMode || 'cloud'); } catch (e) { console.error('selectAIMode error', e); }
-        }
-
-}
-
-// Switch between the three AI interpretation modes inside the unified AI Interpret tab.
-// Local model UIs are rendered lazily the first time their mode is shown so the heavy
-// WebLLM / Transformers.js models are not loaded until the user asks for them.
-function selectAIMode(mode) {
-    const panels = { cloud: 'aiModeCloud', webllm: 'aiModeWebLLM', transformers: 'aiModeTransformers' };
-    const buttons = { cloud: 'aiModeCloudBtn', webllm: 'aiModeWebLLMBtn', transformers: 'aiModeTransformersBtn' };
-
-    if (!panels[mode]) mode = 'cloud';
-
-    Object.values(panels).forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.style.display = 'none';
-    });
-    Object.values(buttons).forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.remove('active');
-    });
-
-    const panel = document.getElementById(panels[mode]);
-    const btn = document.getElementById(buttons[mode]);
-    if (panel) panel.style.display = 'block';
-    if (btn) btn.classList.add('active');
-    window.currentAIMode = mode;
-
-    if (mode === 'webllm' && typeof window.renderWebLLM === 'function') {
-        try { window.renderWebLLM(); } catch (e) { console.error('renderWebLLM error', e); }
-    }
-    if (mode === 'transformers' && typeof window.rendertransformersjs === 'function') {
-        try { window.rendertransformersjs(); } catch (e) { console.error('rendertransformersjs error', e); }
-    }
 }
 
 // Show a green checkmark on the step tabs whose data is loaded (genomes, risk
@@ -114,7 +78,6 @@ function updateTabCompletion() {
 setInterval(updateTabCompletion, 2000);
 
 window.tabFunction = tabFunction;
-window.selectAIMode = selectAIMode;
 window.updateTabCompletion = updateTabCompletion;
 
 export {

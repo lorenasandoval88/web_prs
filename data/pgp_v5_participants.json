@@ -1,0 +1,3562 @@
+[
+  {
+    "id": "huA08F4D",
+    "profileUrl": "https://my.pgp-hms.org/profile/huA08F4D",
+    "files": [
+      {
+        "publishedDate": "2026-07-07",
+        "dataType": "23andMe",
+        "name": "lorena1234",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/4218",
+        "finalUrl": "https://9beeffb1f3ae3b4b0290c3a9935fb460-105.collections.ac2it.arvadosapi.com/_/genome_Lorena_Sandoval_v5_Full_20260429131650.txt",
+        "filename": "genome_Lorena_Sandoval_v5_Full_20260429131650.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/4218",
+            "filename": "genome_Lorena_Sandoval_v5_Full_20260429131650.txt",
+            "gcsPath": "geneticFiles/huA08F4D_4218_genome_Lorena_Sandoval_v5_Full_20260429131650.txt",
+            "gcsfilename": "huA08F4D_4218_genome_Lorena_Sandoval_v5_Full_20260429131650.txt",
+            "sizeMB": 15.88,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      },
+      {
+        "publishedDate": "2026-05-14",
+        "dataType": "23andMe",
+        "name": "lorena123",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/4215",
+        "finalUrl": "https://9beeffb1f3ae3b4b0290c3a9935fb460-105.collections.ac2it.arvadosapi.com/_/genome_Lorena_Sandoval_v5_Full_20260429131650.txt",
+        "filename": "genome_Lorena_Sandoval_v5_Full_20260429131650.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/4215",
+            "filename": "genome_Lorena_Sandoval_v5_Full_20260429131650.txt",
+            "gcsPath": "geneticFiles/huA08F4D_4215_genome_Lorena_Sandoval_v5_Full_20260429131650.txt",
+            "gcsfilename": "huA08F4D_4215_genome_Lorena_Sandoval_v5_Full_20260429131650.txt",
+            "sizeMB": 15.88,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "What is your gender?",
+            "Female"
+          ],
+          [
+            "What is your race?  Pick all that apply.",
+            "American Indian or Alaska Native"
+          ],
+          [
+            "What is your ethnicity?",
+            "Hispanic or Latino or Spanish Origin"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "huC8B936",
+    "profileUrl": "https://my.pgp-hms.org/profile/huC8B936",
+    "files": [
+      {
+        "publishedDate": "2026-04-14",
+        "dataType": "23andMe",
+        "name": "James",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/4208",
+        "finalUrl": "https://745d71146d59a622dc9f936edf97db77-99.collections.ac2it.arvadosapi.com/_/genome_James_Jones_v5_Full_20230726173828.zip",
+        "filename": "genome_James_Jones_v5_Full_20230726173828.zip",
+        "innerFilename": "genome_James_Jones_v5_Full_20230726173828.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/4208",
+            "filename": "genome_James_Jones_v5_Full_20230726173828.txt",
+            "gcsPath": "geneticFiles/huC8B936_4208_genome_James_Jones_v5_Full_20230726173828.txt",
+            "gcsfilename": "huC8B936_4208_genome_James_Jones_v5_Full_20230726173828.txt",
+            "sizeMB": 16.17,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "hu416394",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu416394",
+    "files": [
+      {
+        "publishedDate": "2025-09-04",
+        "dataType": "23andMe",
+        "name": "23andMe",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/4187",
+        "finalUrl": "https://a25faf76ee91d8558bae47baf4f3e79e-110.collections.ac2it.arvadosapi.com/_/23andme_genome_kat_suricata_v5_full_20171221130201.txt",
+        "filename": "23andme_genome_kat_suricata_v5_full_20171221130201.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/4187",
+            "filename": "23andme_genome_kat_suricata_v5_full_20171221130201.txt",
+            "gcsPath": "geneticFiles/hu416394_4187_23andme_genome_kat_suricata_v5_full_20171221130201.txt",
+            "gcsfilename": "hu416394_4187_23andme_genome_kat_suricata_v5_full_20171221130201.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "What is your age (in years)?",
+            "31"
+          ],
+          [
+            "What is your gender?",
+            "Female"
+          ],
+          [
+            "What is your race?  Pick all that apply.",
+            "White"
+          ],
+          [
+            "What is your ethnicity?",
+            "Not Hispanic or Latino or Spanish Origin"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu09B28E",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu09B28E",
+    "files": [
+      {
+        "publishedDate": "2025-02-03",
+        "dataType": "23andMe",
+        "name": "23andme data",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/4181",
+        "finalUrl": "https://46de496072e6785dbe2aed5aa92fa119-101.collections.ac2it.arvadosapi.com/_/genome_Joshua_Yoakem_v5_Full_20250127054538.zip",
+        "filename": "genome_Joshua_Yoakem_v5_Full_20250127054538.zip",
+        "innerFilename": "genome_Joshua_Yoakem_v5_Full_20250129211749.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/4181",
+            "filename": "genome_Joshua_Yoakem_v5_Full_20250129211749.txt",
+            "gcsPath": "geneticFiles/hu09B28E_4181_genome_Joshua_Yoakem_v5_Full_20250129211749.txt",
+            "gcsfilename": "hu09B28E_4181_genome_Joshua_Yoakem_v5_Full_20250129211749.txt",
+            "sizeMB": 15.86,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "hu7ECB9C",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu7ECB9C",
+    "files": [
+      {
+        "publishedDate": "2024-08-15",
+        "dataType": "23andMe",
+        "name": "TJ 23andme new",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/4170",
+        "finalUrl": "https://795326a8624303c5de001a1f4dec2ea0-96.collections.ac2it.arvadosapi.com/_/Timothy_Jones_v5_Full_20230525184457.txt",
+        "filename": "Timothy_Jones_v5_Full_20230525184457.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/4170",
+            "filename": "Timothy_Jones_v5_Full_20230525184457.txt",
+            "gcsPath": "geneticFiles/hu7ECB9C_4170_Timothy_Jones_v5_Full_20230525184457.txt",
+            "gcsfilename": "hu7ECB9C_4170_Timothy_Jones_v5_Full_20230525184457.txt",
+            "sizeMB": 15.88,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "1976"
+          ],
+          [
+            "Sex/Gender",
+            "Male"
+          ],
+          [
+            "Race/ethnicity",
+            "Black or African American, White"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Male"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Non-melanoma skin cancer"
+          ]
+        ],
+        [
+          [
+            "What is your age (in years)?",
+            "43"
+          ],
+          [
+            "What is your gender?",
+            "Male"
+          ],
+          [
+            "What is your race?  Pick all that apply.",
+            "Black or African American, White"
+          ],
+          [
+            "What is your ethnicity?",
+            "Not Hispanic or Latino or Spanish Origin"
+          ]
+        ],
+        [
+          [
+            "What is your age (in years)?",
+            "43"
+          ],
+          [
+            "What is your gender?",
+            "Male"
+          ],
+          [
+            "What is your race?  Pick all that apply.",
+            "Mixed, Caribbean, White"
+          ],
+          [
+            "What is your ethnicity?",
+            "Not Hispanic or Latino or Spanish Origin"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu50801B",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu50801B",
+    "files": [
+      {
+        "publishedDate": "2024-08-03",
+        "dataType": "23andMe",
+        "name": "Raw genotyping data",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/4162",
+        "finalUrl": "https://5ab8bd04af1a9b539ddd9900bdc45550-108.collections.ac2it.arvadosapi.com/_/genome_Melinda_Chaperlo_v5_Full_20240728204807_(1).zip",
+        "filename": "genome_Melinda_Chaperlo_v5_Full_20240728204807_(1).zip",
+        "innerFilename": "genome_Melinda_Chaperlo_v5_Full_20240730223601.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/4162",
+            "filename": "genome_Melinda_Chaperlo_v5_Full_20240730223601.txt",
+            "gcsPath": "geneticFiles/hu50801B_4162_genome_Melinda_Chaperlo_v5_Full_20240730223601.txt",
+            "gcsfilename": "hu50801B_4162_genome_Melinda_Chaperlo_v5_Full_20240730223601.txt",
+            "sizeMB": 16.19,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "What is your age (in years)?",
+            "31"
+          ],
+          [
+            "What is your gender?",
+            "Female"
+          ],
+          [
+            "What is your race?  Pick all that apply.",
+            "White"
+          ],
+          [
+            "What is your ethnicity?",
+            "Not Hispanic or Latino or Spanish Origin"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "huBE0518",
+    "profileUrl": "https://my.pgp-hms.org/profile/huBE0518",
+    "files": [
+      {
+        "publishedDate": "2023-12-13",
+        "dataType": "23andMe",
+        "name": "Christopher Smith - 23andMe Data - Sep-26-2023",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/4142",
+        "finalUrl": "https://fecfd2c3c73b365c7331dcedeb7a88fa-105.collections.ac2it.arvadosapi.com/_/genome_Christopher_Smith_v5_Full_20230926164611.zip",
+        "filename": "genome_Christopher_Smith_v5_Full_20230926164611.zip",
+        "innerFilename": "genome_Christopher_Smith_v5_Full_20230926164611.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/4142",
+            "filename": "genome_Christopher_Smith_v5_Full_20230926164611.txt",
+            "gcsPath": "geneticFiles/huBE0518_4142_genome_Christopher_Smith_v5_Full_20230926164611.txt",
+            "gcsfilename": "huBE0518_4142_genome_Christopher_Smith_v5_Full_20230926164611.txt",
+            "sizeMB": 15.88,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "hu0F2E0D",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu0F2E0D",
+    "files": [
+      {
+        "publishedDate": "2023-12-10",
+        "dataType": "23andMe",
+        "name": "Cajun",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/4141",
+        "finalUrl": "https://d0013783c14dc69b8be7872b137b35ce-93.collections.ac2it.arvadosapi.com/_/genome_Cajun_v5_Full_20231121192441.zip",
+        "filename": "genome_Cajun_v5_Full_20231121192441.zip",
+        "innerFilename": "genome_Cajun_v5_Full_20231121192441.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/4141",
+            "filename": "genome_Cajun_v5_Full_20231121192441.txt",
+            "gcsPath": "geneticFiles/hu0F2E0D_4141_genome_Cajun_v5_Full_20231121192441.txt",
+            "gcsfilename": "hu0F2E0D_4141_genome_Cajun_v5_Full_20231121192441.txt",
+            "sizeMB": 15.88,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "hu476C60",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu476C60",
+    "files": [
+      {
+        "publishedDate": "2023-12-06",
+        "dataType": "23andMe",
+        "name": "Genome KM",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/4139",
+        "finalUrl": "https://2cd5d31f88447f1f004e47a90c0b2793-111.collections.ac2it.arvadosapi.com/_/genome_Kristen_Martin_v5_Full_20200910180029_-_Copy.txt",
+        "filename": "genome_Kristen_Martin_v5_Full_20200910180029_-_Copy.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/4139",
+            "filename": "genome_Kristen_Martin_v5_Full_20200910180029_-_Copy.txt",
+            "gcsPath": "geneticFiles/hu476C60_4139_genome_Kristen_Martin_v5_Full_20200910180029_-_Copy.txt",
+            "gcsfilename": "hu476C60_4139_genome_Kristen_Martin_v5_Full_20200910180029_-_Copy.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "What is your age (in years)?",
+            "27"
+          ],
+          [
+            "What is your gender?",
+            "Female"
+          ],
+          [
+            "What is your race?  Pick all that apply.",
+            "White"
+          ],
+          [
+            "What is your ethnicity?",
+            "Not Hispanic or Latino or Spanish Origin"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu2457FA",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu2457FA",
+    "files": [
+      {
+        "publishedDate": "2023-09-05",
+        "dataType": "23andMe",
+        "name": "23andMe genetic data",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/4119",
+        "finalUrl": "https://e65bde7661f4d190dc271c395806f460-102.collections.ac2it.arvadosapi.com/_/genome_Hannah_Goodman_v5_Full_20230823144607.zip",
+        "filename": "genome_Hannah_Goodman_v5_Full_20230823144607.zip",
+        "innerFilename": "genome_Hannah_Goodman_v5_Full_20230823144607.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/4119",
+            "filename": "genome_Hannah_Goodman_v5_Full_20230823144607.txt",
+            "gcsPath": "geneticFiles/hu2457FA_4119_genome_Hannah_Goodman_v5_Full_20230823144607.txt",
+            "gcsfilename": "hu2457FA_4119_genome_Hannah_Goodman_v5_Full_20230823144607.txt",
+            "sizeMB": 16.19,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "hu876E3D",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu876E3D",
+    "files": [
+      {
+        "publishedDate": "2023-07-28",
+        "dataType": "23andMe",
+        "name": "23andme_basic_traits_and_history",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/4117",
+        "finalUrl": "https://744b3adfdb9ea630759d801ea2cac977-105.collections.ac2it.arvadosapi.com/_/23andme_genome_Dan_Elton_v5_Full_20221117115029.zip",
+        "filename": "23andme_genome_Dan_Elton_v5_Full_20221117115029.zip",
+        "innerFilename": "genome_Dan_Elton_v5_Full_20221117115029.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/4117",
+            "filename": "genome_Dan_Elton_v5_Full_20221117115029.txt",
+            "gcsPath": "geneticFiles/hu876E3D_4117_genome_Dan_Elton_v5_Full_20221117115029.txt",
+            "gcsfilename": "hu876E3D_4117_genome_Dan_Elton_v5_Full_20221117115029.txt",
+            "sizeMB": 16.17,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "huFB745D",
+    "profileUrl": "https://my.pgp-hms.org/profile/huFB745D",
+    "files": [
+      {
+        "publishedDate": "2022-12-27",
+        "dataType": "23andMe",
+        "name": "23andMe Genotype Data",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/4092",
+        "finalUrl": "https://318dc70571e2f8fb4aa9ad85e0a9c074-102.collections.ac2it.arvadosapi.com/_/genome_Timothy_Rowe_v5_Full_20221227074804.txt",
+        "filename": "genome_Timothy_Rowe_v5_Full_20221227074804.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/4092",
+            "filename": "genome_Timothy_Rowe_v5_Full_20221227074804.txt",
+            "gcsPath": "geneticFiles/huFB745D_4092_genome_Timothy_Rowe_v5_Full_20221227074804.txt",
+            "gcsfilename": "huFB745D_4092_genome_Timothy_Rowe_v5_Full_20221227074804.txt",
+            "sizeMB": 16.78,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104).\r"
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "huF31554",
+    "profileUrl": "https://my.pgp-hms.org/profile/huF31554",
+    "files": [
+      {
+        "publishedDate": "2022-08-13",
+        "dataType": "23andMe",
+        "name": "Kg",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/4075",
+        "finalUrl": "https://763cd12fc3c88de3c86e0146fa1c3564-103.collections.ac2it.arvadosapi.com/_/genome_Katrina_Gardner_v5_Full_20220813004258.zip",
+        "filename": "genome_Katrina_Gardner_v5_Full_20220813004258.zip",
+        "innerFilename": "genome_Katrina_Gardner_v5_Full_20220813004258.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/4075",
+            "filename": "genome_Katrina_Gardner_v5_Full_20220813004258.txt",
+            "gcsPath": "geneticFiles/huF31554_4075_genome_Katrina_Gardner_v5_Full_20220813004258.txt",
+            "gcsfilename": "huF31554_4075_genome_Katrina_Gardner_v5_Full_20220813004258.txt",
+            "sizeMB": 16.19,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "1987"
+          ],
+          [
+            "Sex/Gender",
+            "Female"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Female"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Myopia (Nearsightedness)"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu278AF5",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu278AF5",
+    "files": [
+      {
+        "publishedDate": "2021-01-24",
+        "dataType": "23andMe",
+        "name": "23andorMe",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3973",
+        "finalUrl": "https://my.pgp-hms.org/user_file/download/3973",
+        "filename": "hu278AF5_20210124151934.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3973",
+            "filename": "hu278AF5_20210124151934.txt",
+            "gcsPath": "geneticFiles/hu278AF5_3973_20210124151934.txt",
+            "gcsfilename": "hu278AF5_3973_20210124151934.txt",
+            "sizeMB": 15.88,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "hu6DB840",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu6DB840",
+    "files": [
+      {
+        "publishedDate": "2020-07-12",
+        "dataType": "23andMe",
+        "name": "Genotyping data",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3934",
+        "finalUrl": "https://bc638d37d91e9bb38cd39616ecd16963-89.collections.ac2it.arvadosapi.com/_/genome_v5_Full_20200711220308.txt",
+        "filename": "genome_v5_Full_20200711220308.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3934",
+            "filename": "genome_v5_Full_20200711220308.txt",
+            "gcsPath": "geneticFiles/hu6DB840_3934_genome_v5_Full_20200711220308.txt",
+            "gcsfilename": "hu6DB840_3934_genome_v5_Full_20200711220308.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "hu28CF73",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu28CF73",
+    "files": [
+      {
+        "publishedDate": "2020-05-27",
+        "dataType": "23andMe",
+        "name": "Jeff_Hsu_23_and_me",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3927",
+        "finalUrl": "https://cddbd61f368e1f64bb6f078c77cb1522-99.collections.ac2it.arvadosapi.com/_/genome_Jeffrey_Hsu_v5_Full_20200526175734.zip",
+        "filename": "genome_Jeffrey_Hsu_v5_Full_20200526175734.zip",
+        "innerFilename": "genome_Jeffrey_Hsu_v5_Full_20200526175734.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3927",
+            "filename": "genome_Jeffrey_Hsu_v5_Full_20200526175734.txt",
+            "gcsPath": "geneticFiles/hu28CF73_3927_genome_Jeffrey_Hsu_v5_Full_20200526175734.txt",
+            "gcsfilename": "hu28CF73_3927_genome_Jeffrey_Hsu_v5_Full_20200526175734.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "huD8A898",
+    "profileUrl": "https://my.pgp-hms.org/profile/huD8A898",
+    "files": [
+      {
+        "publishedDate": "2020-05-24",
+        "dataType": "23andMe",
+        "name": "rtm",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3926",
+        "finalUrl": "https://cdba9ad377474bdf525d52c14c03e71c-98.collections.ac2it.arvadosapi.com/_/genome_huD8A898_v5_Full_20200524092017.txt",
+        "filename": "genome_huD8A898_v5_Full_20200524092017.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3926",
+            "filename": "genome_huD8A898_v5_Full_20200524092017.txt",
+            "gcsPath": "geneticFiles/huD8A898_3926_genome_huD8A898_v5_Full_20200524092017.txt",
+            "gcsfilename": "huD8A898_3926_genome_huD8A898_v5_Full_20200524092017.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "1948"
+          ],
+          [
+            "Sex/Gender",
+            "Male"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Male"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Colon polyps"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Migraine without aura"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Myopia (Nearsightedness), Astigmatism, Presbyopia, Age-related hearing loss, Tinnitus"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Hemorrhoids"
+          ]
+        ],
+        [
+          [
+            "What is your age (in years)?",
+            "74"
+          ],
+          [
+            "What is your gender?",
+            "Male"
+          ],
+          [
+            "What is your race?  Pick all that apply.",
+            "White"
+          ],
+          [
+            "What is your ethnicity?",
+            "Not Hispanic or Latino or Spanish Origin"
+          ]
+        ],
+        [
+          [
+            "What is your age (in years)?",
+            "74"
+          ],
+          [
+            "What is your gender?",
+            "Male"
+          ],
+          [
+            "What is your race?  Pick all that apply.",
+            "White"
+          ],
+          [
+            "What is your ethnicity?",
+            "Not Hispanic or Latino or Spanish Origin"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "huE30B6E",
+    "profileUrl": "https://my.pgp-hms.org/profile/huE30B6E",
+    "files": [
+      {
+        "publishedDate": "2020-04-23",
+        "dataType": "23andMe",
+        "name": "peach",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3921",
+        "finalUrl": "https://1c0f8c9308a24a73a85c296b821ee454-108.collections.ac2it.arvadosapi.com/_/genome_KathleenAlice_Grasso_v5_Full_20200422160930.zip",
+        "filename": "genome_KathleenAlice_Grasso_v5_Full_20200422160930.zip",
+        "innerFilename": "genome_KathleenAlice_Grasso_v5_Full_20200422160930.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3921",
+            "filename": "genome_KathleenAlice_Grasso_v5_Full_20200422160930.txt",
+            "gcsPath": "geneticFiles/huE30B6E_3921_genome_KathleenAlice_Grasso_v5_Full_20200422160930.txt",
+            "gcsfilename": "huE30B6E_3921_genome_KathleenAlice_Grasso_v5_Full_20200422160930.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "huE63257",
+    "profileUrl": "https://my.pgp-hms.org/profile/huE63257",
+    "files": [
+      {
+        "publishedDate": "2020-04-21",
+        "dataType": "23andMe",
+        "name": "23andMe v5",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3918",
+        "finalUrl": "https://87be9778e5f739e46f8c0f7a797e9a07-93.collections.ac2it.arvadosapi.com/_/genome_ARM_v5_Full_20191017170903.txt",
+        "filename": "genome_ARM_v5_Full_20191017170903.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3918",
+            "filename": "genome_ARM_v5_Full_20191017170903.txt",
+            "gcsPath": "geneticFiles/huE63257_3918_genome_ARM_v5_Full_20191017170903.txt",
+            "gcsfilename": "huE63257_3918_genome_ARM_v5_Full_20191017170903.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "hu8209C4",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu8209C4",
+    "files": [
+      {
+        "publishedDate": "2020-04-17",
+        "dataType": "23andMe",
+        "name": "23andMe_GenotypingData",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3916",
+        "finalUrl": "https://d97c81b54bd8e97728e6c204acd679dc-87.collections.ac2it.arvadosapi.com/_/genome_v5_Full_20180602051728.zip",
+        "filename": "genome_v5_Full_20180602051728.zip",
+        "innerFilename": "genome_v5_Full_20180602051728.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3916",
+            "filename": "genome_v5_Full_20180602051728.txt",
+            "gcsPath": "geneticFiles/hu8209C4_3916_genome_v5_Full_20180602051728.txt",
+            "gcsfilename": "hu8209C4_3916_genome_v5_Full_20180602051728.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "1987"
+          ],
+          [
+            "Sex/Gender",
+            "Male"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Male"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu8550FF",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu8550FF",
+    "files": [
+      {
+        "publishedDate": "2020-03-30",
+        "dataType": "23andMe",
+        "name": "rawDNAhu8550FF20190219",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3905",
+        "finalUrl": "https://3d9f3028850454535d3e75ac5191855a-99.collections.ac2it.arvadosapi.com/_/genome_Alice_Allen_v5_Full_20190219090723.zip",
+        "filename": "genome_Alice_Allen_v5_Full_20190219090723.zip",
+        "innerFilename": "genome_Alice_Allen_v5_Full_20190219090723.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3905",
+            "filename": "genome_Alice_Allen_v5_Full_20190219090723.txt",
+            "gcsPath": "geneticFiles/hu8550FF_3905_genome_Alice_Allen_v5_Full_20190219090723.txt",
+            "gcsfilename": "hu8550FF_3905_genome_Alice_Allen_v5_Full_20190219090723.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "What is your age (in years)?",
+            "63"
+          ],
+          [
+            "What is your gender?",
+            "Female"
+          ],
+          [
+            "What is your race?  Pick all that apply.",
+            "White"
+          ],
+          [
+            "What is your ethnicity?",
+            "Not Hispanic or Latino or Spanish Origin"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu1A57E4",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu1A57E4",
+    "files": [
+      {
+        "publishedDate": "2020-03-29",
+        "dataType": "23andMe",
+        "name": "genome_BEA_v5_Full_20190713133017",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3903",
+        "finalUrl": "https://758d6669264cb480c2915b454e94070b-93.collections.ac2it.arvadosapi.com/_/genome_BEA_v5_Full_20190713133017.txt",
+        "filename": "genome_BEA_v5_Full_20190713133017.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3903",
+            "filename": "genome_BEA_v5_Full_20190713133017.txt",
+            "gcsPath": "geneticFiles/hu1A57E4_3903_genome_BEA_v5_Full_20190713133017.txt",
+            "gcsfilename": "hu1A57E4_3903_genome_BEA_v5_Full_20190713133017.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "hu630EAE",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu630EAE",
+    "files": [
+      {
+        "publishedDate": "2020-03-24",
+        "dataType": "23andMe",
+        "name": "hu630EAE23andme",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3897",
+        "finalUrl": "https://48c8ebffbeb25aaa0857ebfd5470519f-96.collections.ac2it.arvadosapi.com/_/genome_hu630EAE_v5_Full_20200323193516.zip",
+        "filename": "genome_hu630EAE_v5_Full_20200323193516.zip",
+        "innerFilename": "genome_Taylor_Giddens_v5_Full_20200323193516.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3897",
+            "filename": "genome_Taylor_Giddens_v5_Full_20200323193516.txt",
+            "gcsPath": "geneticFiles/hu630EAE_3897_genome_Taylor_Giddens_v5_Full_20200323193516.txt",
+            "gcsfilename": "hu630EAE_3897_genome_Taylor_Giddens_v5_Full_20200323193516.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Myopia (Nearsightedness), Astigmatism, Floaters"
+          ]
+        ],
+        [
+          [
+            "Year of birth",
+            "1983"
+          ],
+          [
+            "Sex/Gender",
+            "Male"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Male"
+          ]
+        ],
+        [
+          [
+            "What is your age (in years)?",
+            "36"
+          ],
+          [
+            "What is your gender?",
+            "Male"
+          ],
+          [
+            "What is your race?  Pick all that apply.",
+            "White"
+          ],
+          [
+            "What is your ethnicity?",
+            "Not Hispanic or Latino or Spanish Origin"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "huBC964C",
+    "profileUrl": "https://my.pgp-hms.org/profile/huBC964C",
+    "files": [
+      {
+        "publishedDate": "2019-11-16",
+        "dataType": "23andMe",
+        "name": "23andme VCF",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3870",
+        "finalUrl": "https://848cc4155f21e9a52ac87715b52cfd3d-107.collections.ac2it.arvadosapi.com/_/23andMe-genome_Alan_Hetzel_v5_Full_20191116072511.zip",
+        "filename": "23andMe-genome_Alan_Hetzel_v5_Full_20191116072511.zip",
+        "innerFilename": "genome_Alan_Hetzel_v5_Full_20191116072511.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3870",
+            "filename": "genome_Alan_Hetzel_v5_Full_20191116072511.txt",
+            "gcsPath": "geneticFiles/huBC964C_3870_genome_Alan_Hetzel_v5_Full_20191116072511.txt",
+            "gcsfilename": "huBC964C_3870_genome_Alan_Hetzel_v5_Full_20191116072511.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "40-49 years"
+          ],
+          [
+            "Sex/Gender",
+            "Male"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ]
+        ],
+        [
+          [
+            "Year of birth",
+            "50-59 years"
+          ],
+          [
+            "Sex/Gender",
+            "Male"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Hyperopia (Farsightedness)"
+          ]
+        ],
+        [
+          [
+            "What is your age (in years)?",
+            "59"
+          ],
+          [
+            "What is your gender?",
+            "Male"
+          ],
+          [
+            "What is your race?  Pick all that apply.",
+            "White"
+          ],
+          [
+            "What is your ethnicity?",
+            "Not Hispanic or Latino or Spanish Origin"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu5FC95A",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu5FC95A",
+    "files": [
+      {
+        "publishedDate": "2019-10-28",
+        "dataType": "23andMe",
+        "name": "lmf",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3858",
+        "finalUrl": "https://ca08b1cacd14ec55848809e10d963b5d-103.collections.ac2it.arvadosapi.com/_/genome_Lisa_Feinsilber_v5_Full_20191025134132.zip",
+        "filename": "genome_Lisa_Feinsilber_v5_Full_20191025134132.zip",
+        "innerFilename": "genome_Lisa_Feinsilber_v5_Full_20191025134132.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3858",
+            "filename": "genome_Lisa_Feinsilber_v5_Full_20191025134132.txt",
+            "gcsPath": "geneticFiles/hu5FC95A_3858_genome_Lisa_Feinsilber_v5_Full_20191025134132.txt",
+            "gcsfilename": "hu5FC95A_3858_genome_Lisa_Feinsilber_v5_Full_20191025134132.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "hu2346D6",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu2346D6",
+    "files": [
+      {
+        "publishedDate": "2019-09-24",
+        "dataType": "23andMe",
+        "name": "Misnowolf77",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3846",
+        "finalUrl": "https://2f40a31bc8f695488edf580963e17ed9-102.collections.ac2it.arvadosapi.com/_/genome_Kathryn_Hollis_v5_Full_20190924050218.zip",
+        "filename": "genome_Kathryn_Hollis_v5_Full_20190924050218.zip",
+        "innerFilename": "genome_Kathryn_Hollis_v5_Full_20190924050218.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3846",
+            "filename": "genome_Kathryn_Hollis_v5_Full_20190924050218.txt",
+            "gcsPath": "geneticFiles/hu2346D6_3846_genome_Kathryn_Hollis_v5_Full_20190924050218.txt",
+            "gcsfilename": "hu2346D6_3846_genome_Kathryn_Hollis_v5_Full_20190924050218.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "What is your age (in years)?",
+            "49"
+          ],
+          [
+            "What is your gender?",
+            "Female"
+          ],
+          [
+            "What is your race?  Pick all that apply.",
+            "White"
+          ],
+          [
+            "What is your ethnicity?",
+            "Not Hispanic or Latino or Spanish Origin"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu1C1368",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu1C1368",
+    "files": [
+      {
+        "publishedDate": "2019-08-11",
+        "dataType": "23andMe",
+        "name": "23&me Genotyping",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3816",
+        "finalUrl": "https://my.pgp-hms.org/user_file/download/3816",
+        "filename": "hu1C1368_20190811115618.zip",
+        "innerFilename": "genome_Robert_deCanhaKnight_v5_Full_20190807055206.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3816",
+            "filename": "genome_Robert_deCanhaKnight_v5_Full_20190807055206.txt",
+            "gcsPath": "geneticFiles/hu1C1368_3816_genome_Robert_deCanhaKnight_v5_Full_20190807055206.txt",
+            "gcsfilename": "hu1C1368_3816_genome_Robert_deCanhaKnight_v5_Full_20190807055206.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "huE50E31",
+    "profileUrl": "https://my.pgp-hms.org/profile/huE50E31",
+    "files": [
+      {
+        "publishedDate": "2019-08-09",
+        "dataType": "23andMe",
+        "name": "huE50E31",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3814",
+        "finalUrl": "https://my.pgp-hms.org/user_file/download/3814",
+        "filename": "huE50E31_20190809035031.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3814",
+            "filename": "huE50E31_20190809035031.txt",
+            "gcsPath": "geneticFiles/huE50E31_3814_20190809035031.txt",
+            "gcsfilename": "huE50E31_3814_20190809035031.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "hu785DB2",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu785DB2",
+    "files": [
+      {
+        "publishedDate": "2019-06-06",
+        "dataType": "23andMe",
+        "name": "23andMe",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3763",
+        "finalUrl": "https://my.pgp-hms.org/user_file/download/3763",
+        "filename": "hu785DB2_20190606184050.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3763",
+            "filename": "hu785DB2_20190606184050.txt",
+            "gcsPath": "geneticFiles/hu785DB2_3763_20190606184050.txt",
+            "gcsfilename": "hu785DB2_3763_20190606184050.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "huBEB14E",
+    "profileUrl": "https://my.pgp-hms.org/profile/huBEB14E",
+    "files": [
+      {
+        "publishedDate": "2019-03-28",
+        "dataType": "23andMe",
+        "name": "DG23me",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3705",
+        "finalUrl": "https://2df8bd76617b789834be9a7f50e00477-100.collections.ac2it.arvadosapi.com/_/genome_dennis_gallo_v5_Full_20190327181104.zip",
+        "filename": "genome_dennis_gallo_v5_Full_20190327181104.zip",
+        "innerFilename": "genome_dennis_gallo_v5_Full_20190327181104.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3705",
+            "filename": "genome_dennis_gallo_v5_Full_20190327181104.txt",
+            "gcsPath": "geneticFiles/huBEB14E_3705_genome_dennis_gallo_v5_Full_20190327181104.txt",
+            "gcsfilename": "huBEB14E_3705_genome_dennis_gallo_v5_Full_20190327181104.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "hu34603C",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu34603C",
+    "files": [
+      {
+        "publishedDate": "2019-02-13",
+        "dataType": "23andMe",
+        "name": "23andMe genome",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3671",
+        "finalUrl": "https://ac07513af7d69bf95f3f9b98e7914bed-91.collections.ac2it.arvadosapi.com/_/2019-01-10_23andMe-genome_v5_Full.zip",
+        "filename": "2019-01-10_23andMe-genome_v5_Full.zip",
+        "innerFilename": "genome_Jeffrey_Bloom_v5_Full_20190110052330.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3671",
+            "filename": "genome_Jeffrey_Bloom_v5_Full_20190110052330.txt",
+            "gcsPath": "geneticFiles/hu34603C_3671_genome_Jeffrey_Bloom_v5_Full_20190110052330.txt",
+            "gcsfilename": "hu34603C_3671_genome_Jeffrey_Bloom_v5_Full_20190110052330.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "hu564CDE",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu564CDE",
+    "files": [
+      {
+        "publishedDate": "2019-01-21",
+        "dataType": "23andMe",
+        "name": "kimeragenes",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3656",
+        "finalUrl": "https://2d9c00024400df5adf51488395e86c9f-98.collections.ac2it.arvadosapi.com/_/genome_Noah_Deeds_v5_Full_20190115092202.zip",
+        "filename": "genome_Noah_Deeds_v5_Full_20190115092202.zip",
+        "innerFilename": "genome_Noah_Deeds_v5_Full_20190115092202.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3656",
+            "filename": "genome_Noah_Deeds_v5_Full_20190115092202.txt",
+            "gcsPath": "geneticFiles/hu564CDE_3656_genome_Noah_Deeds_v5_Full_20190115092202.txt",
+            "gcsfilename": "hu564CDE_3656_genome_Noah_Deeds_v5_Full_20190115092202.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "hu5EC009",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu5EC009",
+    "files": [
+      {
+        "publishedDate": "2018-12-20",
+        "dataType": "23andMe",
+        "name": "This Is Me",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3632",
+        "finalUrl": "https://a4a181df2e952175690a71593e82aaff-89.collections.ac2it.arvadosapi.com/_/genome_v5_Full_20181217061845.txt",
+        "filename": "genome_v5_Full_20181217061845.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3632",
+            "filename": "genome_v5_Full_20181217061845.txt",
+            "gcsPath": "geneticFiles/hu5EC009_3632_genome_v5_Full_20181217061845.txt",
+            "gcsfilename": "hu5EC009_3632_genome_v5_Full_20181217061845.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "hu426888",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu426888",
+    "files": [
+      {
+        "publishedDate": "2018-12-01",
+        "dataType": "23andMe",
+        "name": "ALG DNA",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3626",
+        "finalUrl": "https://7c26a0de4484f8de99a34f1d201946e9-101.collections.ac2it.arvadosapi.com/_/genome_Aaron_Gertler_v5_Full_20181130201257.zip",
+        "filename": "genome_Aaron_Gertler_v5_Full_20181130201257.zip",
+        "innerFilename": "genome_Aaron_Gertler_v5_Full_20181130201257.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3626",
+            "filename": "genome_Aaron_Gertler_v5_Full_20181130201257.txt",
+            "gcsPath": "geneticFiles/hu426888_3626_genome_Aaron_Gertler_v5_Full_20181130201257.txt",
+            "gcsfilename": "hu426888_3626_genome_Aaron_Gertler_v5_Full_20181130201257.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "hu1B42D7",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu1B42D7",
+    "files": [
+      {
+        "publishedDate": "2018-11-20",
+        "dataType": "23andMe",
+        "name": "Geran Smith 23andMe Raw",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3610",
+        "finalUrl": "https://cd0ed446fdc10b9dbf3676ddb150d39b-99.collections.ac2it.arvadosapi.com/_/genome_Geran_Smith_v5_Full_20181120095948.zip",
+        "filename": "genome_Geran_Smith_v5_Full_20181120095948.zip",
+        "innerFilename": "genome_Geran_Smith_v5_Full_20181120095948.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3610",
+            "filename": "genome_Geran_Smith_v5_Full_20181120095948.txt",
+            "gcsPath": "geneticFiles/hu1B42D7_3610_genome_Geran_Smith_v5_Full_20181120095948.txt",
+            "gcsfilename": "hu1B42D7_3610_genome_Geran_Smith_v5_Full_20181120095948.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "21-29 years"
+          ],
+          [
+            "Sex/Gender",
+            "Male"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu35E970",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu35E970",
+    "files": [
+      {
+        "publishedDate": "2018-10-03",
+        "dataType": "23andMe",
+        "name": "23andmedata",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3584",
+        "finalUrl": "https://23e5dabd4966a528ec3f5a16177c1ef2-102.collections.ac2it.arvadosapi.com/_/genome_Katie_Valker_v5_Full_20180324132741.txt",
+        "filename": "genome_Katie_Valker_v5_Full_20180324132741.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3584",
+            "filename": "genome_Katie_Valker_v5_Full_20180324132741.txt",
+            "gcsPath": "geneticFiles/hu35E970_3584_genome_Katie_Valker_v5_Full_20180324132741.txt",
+            "gcsfilename": "hu35E970_3584_genome_Katie_Valker_v5_Full_20180324132741.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Essential tremor, Chronic tension headaches (15+ days per month, at least 6 months)"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Raynaud's phenomenon"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu753D7A",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu753D7A",
+    "files": [
+      {
+        "publishedDate": "2018-08-01",
+        "dataType": "23andMe",
+        "name": "Graham Bessellieu ~ 23andMe Genotype",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3573",
+        "finalUrl": "https://91217729e8494317a1b7a1c5c191604f-90.collections.ac2it.arvadosapi.com/_/genome_Graham_Bessellieu_v5_Full.zip",
+        "filename": "genome_Graham_Bessellieu_v5_Full.zip",
+        "innerFilename": "genome_Graham_Bessellieu_v5_Full_20180504074902.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3573",
+            "filename": "genome_Graham_Bessellieu_v5_Full_20180504074902.txt",
+            "gcsPath": "geneticFiles/hu753D7A_3573_genome_Graham_Bessellieu_v5_Full_20180504074902.txt",
+            "gcsfilename": "hu753D7A_3573_genome_Graham_Bessellieu_v5_Full_20180504074902.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "hu794D40",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu794D40",
+    "files": [
+      {
+        "publishedDate": "2018-07-15",
+        "dataType": "23andMe",
+        "name": "Genetic data",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3566",
+        "finalUrl": "https://9d9acd56de6b2b8634d3785bdd24e26b-66.collections.ac2it.arvadosapi.com/_/genome.txt",
+        "filename": "genome.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3566",
+            "filename": "genome.txt",
+            "gcsPath": "geneticFiles/hu794D40_3566_genome.txt",
+            "gcsfilename": "hu794D40_3566_genome.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "1992"
+          ],
+          [
+            "Sex/Gender",
+            "Female"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Female"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Recurrent sleep paralysis"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Age-related macular degeneration"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Hypertension"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu115586",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu115586",
+    "files": [
+      {
+        "publishedDate": "2018-06-24",
+        "dataType": "23andMe",
+        "name": "23andMe Genotyping Data",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3554",
+        "finalUrl": "https://807784a61b46a552c5994b38d8088b4d-97.collections.ac2it.arvadosapi.com/_/genome_Vinh_Dang_v5_Full_20180623223048.zip",
+        "filename": "genome_Vinh_Dang_v5_Full_20180623223048.zip",
+        "innerFilename": "genome_Vinh_Dang_v5_Full_20180623223048.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3554",
+            "filename": "genome_Vinh_Dang_v5_Full_20180623223048.txt",
+            "gcsPath": "geneticFiles/hu115586_3554_genome_Vinh_Dang_v5_Full_20180623223048.txt",
+            "gcsfilename": "hu115586_3554_genome_Vinh_Dang_v5_Full_20180623223048.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "huEBFE01",
+    "profileUrl": "https://my.pgp-hms.org/profile/huEBFE01",
+    "files": [
+      {
+        "publishedDate": "2018-06-04",
+        "dataType": "23andMe",
+        "name": "Desmith",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3544",
+        "finalUrl": "https://fcefd82ca45e7829a5973aa2e4a4b2cb-100.collections.ac2it.arvadosapi.com/_/genome_Denise_Smith_v5_Full_20180523151556.zip",
+        "filename": "genome_Denise_Smith_v5_Full_20180523151556.zip",
+        "innerFilename": "genome_Denise_Smith_v5_Full_20180523151556.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3544",
+            "filename": "genome_Denise_Smith_v5_Full_20180523151556.txt",
+            "gcsPath": "geneticFiles/huEBFE01_3544_genome_Denise_Smith_v5_Full_20180523151556.txt",
+            "gcsfilename": "huEBFE01_3544_genome_Denise_Smith_v5_Full_20180523151556.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Colon polyps"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Restless legs syndrome, Carpal tunnel syndrome"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Age-related cataract, Myopia (Nearsightedness), Astigmatism, Presbyopia, Floaters, Tinnitus"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu2D8E6A",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu2D8E6A",
+    "files": [
+      {
+        "publishedDate": "2018-06-02",
+        "dataType": "23andMe",
+        "name": "23andMe",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3539",
+        "finalUrl": "https://561162cd758d778faccad9541a3d8a8e-104.collections.ac2it.arvadosapi.com/_/genome_Cristelle_Chirwa_v5_Full_20180208094401.zip",
+        "filename": "genome_Cristelle_Chirwa_v5_Full_20180208094401.zip",
+        "innerFilename": "genome_Cristelle_Chirwa_v5_Full_20180208094401.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3539",
+            "filename": "genome_Cristelle_Chirwa_v5_Full_20180208094401.txt",
+            "gcsPath": "geneticFiles/hu2D8E6A_3539_genome_Cristelle_Chirwa_v5_Full_20180208094401.txt",
+            "gcsfilename": "hu2D8E6A_3539_genome_Cristelle_Chirwa_v5_Full_20180208094401.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Hypertension, Congestive heart failure, Raynaud's phenomenon"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Astigmatism"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Recurrent sleep paralysis, Restless legs syndrome, Cluster headaches"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Non-melanoma skin cancer"
+          ]
+        ],
+        [
+          [
+            "Year of birth",
+            "1980"
+          ],
+          [
+            "Sex/Gender",
+            "Female"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Female"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "huE4457F",
+    "profileUrl": "https://my.pgp-hms.org/profile/huE4457F",
+    "files": [
+      {
+        "publishedDate": "2018-05-26",
+        "dataType": "23andMe",
+        "name": "genome",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3534",
+        "finalUrl": "https://0f41f0c664d0cbb1a7726f7525a4faf9-85.collections.ac2it.arvadosapi.com/_/genomeFull_20180515083347.txt",
+        "filename": "genomeFull_20180515083347.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3534",
+            "filename": "genomeFull_20180515083347.txt",
+            "gcsPath": "geneticFiles/huE4457F_3534_genomeFull_20180515083347.txt",
+            "gcsfilename": "huE4457F_3534_genomeFull_20180515083347.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "huF80F84",
+    "profileUrl": "https://my.pgp-hms.org/profile/huF80F84",
+    "files": [
+      {
+        "publishedDate": "2018-05-23",
+        "dataType": "23andMe",
+        "name": "23 and Me",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3528",
+        "finalUrl": "https://be5c0e14a890edd0825976f043d9ce39-101.collections.ac2it.arvadosapi.com/_/genome_Kate_Sheridan_v5_Full_20180523150056.zip",
+        "filename": "genome_Kate_Sheridan_v5_Full_20180523150056.zip",
+        "innerFilename": "genome_Kate_Sheridan_v5_Full_20180523150056.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3528",
+            "filename": "genome_Kate_Sheridan_v5_Full_20180523150056.txt",
+            "gcsPath": "geneticFiles/huF80F84_3528_genome_Kate_Sheridan_v5_Full_20180523150056.txt",
+            "gcsfilename": "huF80F84_3528_genome_Kate_Sheridan_v5_Full_20180523150056.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "21-29 years"
+          ],
+          [
+            "Sex/Gender",
+            "Female"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Myopia (Nearsightedness)"
+          ]
+        ],
+        [
+          [
+            "What is your age (in years)?",
+            "31"
+          ],
+          [
+            "What is your gender?",
+            "Other"
+          ],
+          [
+            "What is your race?  Pick all that apply.",
+            "White"
+          ],
+          [
+            "What is your ethnicity?",
+            "Not Hispanic or Latino or Spanish Origin"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu814F25",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu814F25",
+    "files": [
+      {
+        "publishedDate": "2018-05-22",
+        "dataType": "23andMe",
+        "name": "hu814F25",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3527",
+        "finalUrl": "https://4bfd9a35212b8e811ca0a7e9c165319e-88.collections.ac2it.arvadosapi.com/_/genome_hu814F25_v5_Full_2018.txt",
+        "filename": "genome_hu814F25_v5_Full_2018.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3527",
+            "filename": "genome_hu814F25_v5_Full_2018.txt",
+            "gcsPath": "geneticFiles/hu814F25_3527_genome_hu814F25_v5_Full_2018.txt",
+            "gcsfilename": "hu814F25_3527_genome_hu814F25_v5_Full_2018.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "hu31FB36",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu31FB36",
+    "files": [
+      {
+        "publishedDate": "2018-05-21",
+        "dataType": "23andMe",
+        "name": "My genome",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3520",
+        "finalUrl": "https://86234c686510eba41112297f3f4fc6d8-102.collections.ac2it.arvadosapi.com/_/genome_Honor_Monaghan_v5_Full_20180509183949.zip",
+        "filename": "genome_Honor_Monaghan_v5_Full_20180509183949.zip",
+        "innerFilename": "genome_Honor_Monaghan_v5_Full_20180509183949.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3520",
+            "filename": "genome_Honor_Monaghan_v5_Full_20180509183949.txt",
+            "gcsPath": "geneticFiles/hu31FB36_3520_genome_Honor_Monaghan_v5_Full_20180509183949.txt",
+            "gcsfilename": "hu31FB36_3520_genome_Honor_Monaghan_v5_Full_20180509183949.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Sex/Gender",
+            "Female"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Female"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "huA002A6",
+    "profileUrl": "https://my.pgp-hms.org/profile/huA002A6",
+    "files": [
+      {
+        "publishedDate": "2018-05-19",
+        "dataType": "23andMe",
+        "name": "23andme genotype",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3515",
+        "finalUrl": "https://ddaec2501c6e2d83383a43e2857646c4-91.collections.ac2it.arvadosapi.com/_/genome_S_v5_Full_20180219091250.txt",
+        "filename": "genome_S_v5_Full_20180219091250.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3515",
+            "filename": "genome_S_v5_Full_20180219091250.txt",
+            "gcsPath": "geneticFiles/huA002A6_3515_genome_S_v5_Full_20180219091250.txt",
+            "gcsfilename": "huA002A6_3515_genome_S_v5_Full_20180219091250.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "1986"
+          ],
+          [
+            "Sex/Gender",
+            "Female"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Female"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "huAFE8F3",
+    "profileUrl": "https://my.pgp-hms.org/profile/huAFE8F3",
+    "files": [
+      {
+        "publishedDate": "2018-05-03",
+        "dataType": "23andMe",
+        "name": "23andme results",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3506",
+        "finalUrl": "https://32372be5aa31cc9b9df88d893516c761-89.collections.ac2it.arvadosapi.com/_/genome_v5_Full_20180503085040.txt",
+        "filename": "genome_v5_Full_20180503085040.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3506",
+            "filename": "genome_v5_Full_20180503085040.txt",
+            "gcsPath": "geneticFiles/huAFE8F3_3506_genome_v5_Full_20180503085040.txt",
+            "gcsfilename": "huAFE8F3_3506_genome_v5_Full_20180503085040.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "What is your age (in years)?",
+            "26"
+          ],
+          [
+            "What is your gender?",
+            "non-binary"
+          ],
+          [
+            "What is your race?  Pick all that apply.",
+            "White"
+          ],
+          [
+            "What is your ethnicity?",
+            "Not Hispanic or Latino or Spanish Origin"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu60EF43",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu60EF43",
+    "files": [
+      {
+        "publishedDate": "2018-04-06",
+        "dataType": "23andMe",
+        "name": "hu60EF43 DNA",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3476",
+        "finalUrl": "https://9910d96cfdc20c4476e361e64a410b58-69.collections.ac2it.arvadosapi.com/_/23andMe_DNA.zip",
+        "filename": "23andMe_DNA.zip",
+        "innerFilename": "genome_Michelle_Grogan_v5_Full_20180406084128.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3476",
+            "filename": "genome_Michelle_Grogan_v5_Full_20180406084128.txt",
+            "gcsPath": "geneticFiles/hu60EF43_3476_genome_Michelle_Grogan_v5_Full_20180406084128.txt",
+            "gcsfilename": "hu60EF43_3476_genome_Michelle_Grogan_v5_Full_20180406084128.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "1973"
+          ],
+          [
+            "Sex/Gender",
+            "Female"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Female"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Uterine fibroids"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Hyperopia (Farsightedness)"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Hypertension, Varicose veins"
+          ]
+        ],
+        [
+          [
+            "What is your age (in years)?",
+            "46"
+          ],
+          [
+            "What is your gender?",
+            "Female"
+          ],
+          [
+            "What is your race?  Pick all that apply.",
+            "White"
+          ],
+          [
+            "What is your ethnicity?",
+            "Not Hispanic or Latino or Spanish Origin"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu97688D",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu97688D",
+    "files": [
+      {
+        "publishedDate": "2018-04-05",
+        "dataType": "23andMe",
+        "name": "cb",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3473",
+        "finalUrl": "https://600d7905229dc4548574d3fa9bf70e6e-102.collections.ac2it.arvadosapi.com/_/genome_Corey_Bowers_v5_Full_20180309055201.txt",
+        "filename": "genome_Corey_Bowers_v5_Full_20180309055201.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3473",
+            "filename": "genome_Corey_Bowers_v5_Full_20180309055201.txt",
+            "gcsPath": "geneticFiles/hu97688D_3473_genome_Corey_Bowers_v5_Full_20180309055201.txt",
+            "gcsfilename": "hu97688D_3473_genome_Corey_Bowers_v5_Full_20180309055201.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "1981"
+          ],
+          [
+            "Sex/Gender",
+            "Male"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Male"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "huAAF706",
+    "profileUrl": "https://my.pgp-hms.org/profile/huAAF706",
+    "files": [
+      {
+        "publishedDate": "2018-04-04",
+        "dataType": "23andMe",
+        "name": "23andMe",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3472",
+        "finalUrl": "https://1ce0d762ab690744c5405214d00c3a39-89.collections.ac2it.arvadosapi.com/_/genome_v5_Full_20180402093549.txt",
+        "filename": "genome_v5_Full_20180402093549.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3472",
+            "filename": "genome_v5_Full_20180402093549.txt",
+            "gcsPath": "geneticFiles/huAAF706_3472_genome_v5_Full_20180402093549.txt",
+            "gcsfilename": "huAAF706_3472_genome_v5_Full_20180402093549.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "What is your age (in years)?",
+            "52"
+          ],
+          [
+            "What is your gender?",
+            "Male"
+          ],
+          [
+            "What is your race?  Pick all that apply.",
+            "White"
+          ],
+          [
+            "What is your ethnicity?",
+            "Not Hispanic or Latino or Spanish Origin"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu5E8AF5",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu5E8AF5",
+    "files": [
+      {
+        "publishedDate": "2018-03-26",
+        "dataType": "23andMe",
+        "name": "Isaac&#x27;s Genome",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3466",
+        "finalUrl": "https://d3a595b1769c2c62d8f3bc419e96467a-101.collections.ac2it.arvadosapi.com/_/genome_Isaac_Winters_v5_Full_20180326104258.zip",
+        "filename": "genome_Isaac_Winters_v5_Full_20180326104258.zip",
+        "innerFilename": "genome_Isaac_Winters_v5_Full_20180326104258.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3466",
+            "filename": "genome_Isaac_Winters_v5_Full_20180326104258.txt",
+            "gcsPath": "geneticFiles/hu5E8AF5_3466_genome_Isaac_Winters_v5_Full_20180326104258.txt",
+            "gcsfilename": "hu5E8AF5_3466_genome_Isaac_Winters_v5_Full_20180326104258.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "1986"
+          ],
+          [
+            "Sex/Gender",
+            "Male"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Male"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Tinnitus"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu50B3F5",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu50B3F5",
+    "files": [
+      {
+        "publishedDate": "2018-03-26",
+        "dataType": "23andMe",
+        "name": "genome_hu50B3F5_v5_Full.zip",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3465",
+        "finalUrl": "https://bbe0fde15c2556daf951265293863ee4-81.collections.ac2it.arvadosapi.com/_/genome_hu50B3F5_v5_Full.zip",
+        "filename": "genome_hu50B3F5_v5_Full.zip",
+        "innerFilename": "genome_Lisa_Fauman_v5_Full_20180326062517.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3465",
+            "filename": "genome_Lisa_Fauman_v5_Full_20180326062517.txt",
+            "gcsPath": "geneticFiles/hu50B3F5_3465_genome_Lisa_Fauman_v5_Full_20180326062517.txt",
+            "gcsfilename": "hu50B3F5_3465_genome_Lisa_Fauman_v5_Full_20180326062517.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "1984"
+          ],
+          [
+            "Sex/Gender",
+            "Female"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Female"
+          ]
+        ],
+        [
+          [
+            "What is your age (in years)?",
+            "35"
+          ],
+          [
+            "What is your gender?",
+            "Female"
+          ],
+          [
+            "What is your race?  Pick all that apply.",
+            "White"
+          ],
+          [
+            "What is your ethnicity?",
+            "Not Hispanic or Latino or Spanish Origin"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu706427",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu706427",
+    "files": [
+      {
+        "publishedDate": "2018-03-18",
+        "dataType": "23andMe",
+        "name": "Oliver",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3432",
+        "finalUrl": "https://ca9e29242e56128b073eae2f22e49587-103.collections.ac2it.arvadosapi.com/_/genome_Oliver_Moadel_v5_Full_20180130222634.txt",
+        "filename": "genome_Oliver_Moadel_v5_Full_20180130222634.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3432",
+            "filename": "genome_Oliver_Moadel_v5_Full_20180130222634.txt",
+            "gcsPath": "geneticFiles/hu706427_3432_genome_Oliver_Moadel_v5_Full_20180130222634.txt",
+            "gcsfilename": "hu706427_3432_genome_Oliver_Moadel_v5_Full_20180130222634.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "huC7BB3B",
+    "profileUrl": "https://my.pgp-hms.org/profile/huC7BB3B",
+    "files": [
+      {
+        "publishedDate": "2018-03-16",
+        "dataType": "23andMe",
+        "name": "RT-23andMe",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3430",
+        "finalUrl": "https://d9ce0097ba3eed4338e2ee8ed1ae4ca3-102.collections.ac2it.arvadosapi.com/_/genome_Rachel_Tharp_v5_Full_20180312120159.txt",
+        "filename": "genome_Rachel_Tharp_v5_Full_20180312120159.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3430",
+            "filename": "genome_Rachel_Tharp_v5_Full_20180312120159.txt",
+            "gcsPath": "geneticFiles/huC7BB3B_3430_genome_Rachel_Tharp_v5_Full_20180312120159.txt",
+            "gcsfilename": "huC7BB3B_3430_genome_Rachel_Tharp_v5_Full_20180312120159.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "1984"
+          ],
+          [
+            "Sex/Gender",
+            "Female"
+          ],
+          [
+            "Race/ethnicity",
+            "Asian"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Female"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu88370B",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu88370B",
+    "files": [
+      {
+        "publishedDate": "2018-02-22",
+        "dataType": "23andMe",
+        "name": "Genetic Data",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3398",
+        "finalUrl": "https://8a8262d2f8266d94e66c0dc52dde90cb-72.collections.ac2it.arvadosapi.com/_/Genetic_Data.txt",
+        "filename": "Genetic_Data.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3398",
+            "filename": "Genetic_Data.txt",
+            "gcsPath": "geneticFiles/hu88370B_3398_Genetic_Data.txt",
+            "gcsfilename": "hu88370B_3398_Genetic_Data.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Migraine with aura, Migraine without aura, Carpal tunnel syndrome"
+          ]
+        ],
+        [
+          [
+            "Year of birth",
+            "1990"
+          ],
+          [
+            "Sex/Gender",
+            "Female"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Female"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Hyperopia (Farsightedness)"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu0B4CF6",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu0B4CF6",
+    "files": [
+      {
+        "publishedDate": "2018-02-19",
+        "dataType": "23andMe",
+        "name": "AmPro",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3397",
+        "finalUrl": "https://e9d20800bf7f739bc86372f1c3bdefb6-106.collections.ac2it.arvadosapi.com/_/genome_Angela_Prochazka_v5_Full_20180216181631.txt",
+        "filename": "genome_Angela_Prochazka_v5_Full_20180216181631.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3397",
+            "filename": "genome_Angela_Prochazka_v5_Full_20180216181631.txt",
+            "gcsPath": "geneticFiles/hu0B4CF6_3397_genome_Angela_Prochazka_v5_Full_20180216181631.txt",
+            "gcsfilename": "hu0B4CF6_3397_genome_Angela_Prochazka_v5_Full_20180216181631.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "1982"
+          ],
+          [
+            "Sex/Gender",
+            "Female"
+          ],
+          [
+            "Race/ethnicity",
+            "American Indian / Alaska Native, Hispanic or Latino, White"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Female"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Myopia (Nearsightedness), Floaters, Tinnitus"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Migraine with aura, Migraine without aura"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Varicose veins, Hemorrhoids"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "huD2AD97",
+    "profileUrl": "https://my.pgp-hms.org/profile/huD2AD97",
+    "files": [
+      {
+        "publishedDate": "2018-02-19",
+        "dataType": "23andMe",
+        "name": "Jodi Riggins",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3395",
+        "finalUrl": "https://54137a447f1c7a4a1f75594fda5d3d7b-102.collections.ac2it.arvadosapi.com/_/genome_Jodi_Riggins_v5_Full_20180217093249.txt",
+        "filename": "genome_Jodi_Riggins_v5_Full_20180217093249.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3395",
+            "filename": "genome_Jodi_Riggins_v5_Full_20180217093249.txt",
+            "gcsPath": "geneticFiles/huD2AD97_3395_genome_Jodi_Riggins_v5_Full_20180217093249.txt",
+            "gcsfilename": "huD2AD97_3395_genome_Jodi_Riggins_v5_Full_20180217093249.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "hu85F3ED",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu85F3ED",
+    "files": [
+      {
+        "publishedDate": "2018-02-01",
+        "dataType": "23andMe",
+        "name": "genome_Kurt_Greis_v5_Full_20180115075521",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3253",
+        "finalUrl": "https://0ba3a2e57f172a50d731ee0e762a85a5-98.collections.ac2it.arvadosapi.com/_/genome_Kurt_Greis_v5_Full_20180115075521.zip",
+        "filename": "genome_Kurt_Greis_v5_Full_20180115075521.zip",
+        "innerFilename": "genome_Kurt_Greis_v5_Full_20180115075521.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3253",
+            "filename": "genome_Kurt_Greis_v5_Full_20180115075521.txt",
+            "gcsPath": "geneticFiles/hu85F3ED_3253_genome_Kurt_Greis_v5_Full_20180115075521.txt",
+            "gcsfilename": "hu85F3ED_3253_genome_Kurt_Greis_v5_Full_20180115075521.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "1954"
+          ],
+          [
+            "Sex/Gender",
+            "Male"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Male"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Lipoma"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Dry eye syndrome"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Hypertension, Myocardial infarction (heart attack), Premature ventricular contractions, Varicocele"
+          ]
+        ],
+        [
+          [
+            "What is your age (in years)?",
+            "66"
+          ],
+          [
+            "What is your gender?",
+            "Male"
+          ],
+          [
+            "What is your race?  Pick all that apply.",
+            "White"
+          ],
+          [
+            "What is your ethnicity?",
+            "Not Hispanic or Latino or Spanish Origin"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "huCB7D85",
+    "profileUrl": "https://my.pgp-hms.org/profile/huCB7D85",
+    "files": [
+      {
+        "publishedDate": "2018-01-31",
+        "dataType": "23andMe",
+        "name": "aci1990",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3252",
+        "finalUrl": "https://645d3d2302956f92ad5544f53dae3504-100.collections.ac2it.arvadosapi.com/_/genome_Amy_Iacono_v5_Full_20170910061139.txt",
+        "filename": "genome_Amy_Iacono_v5_Full_20170910061139.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3252",
+            "filename": "genome_Amy_Iacono_v5_Full_20170910061139.txt",
+            "gcsPath": "geneticFiles/huCB7D85_3252_genome_Amy_Iacono_v5_Full_20170910061139.txt",
+            "gcsfilename": "huCB7D85_3252_genome_Amy_Iacono_v5_Full_20170910061139.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "huF7A4DE",
+    "profileUrl": "https://my.pgp-hms.org/profile/huF7A4DE",
+    "files": [
+      {
+        "publishedDate": "2018-01-31",
+        "dataType": "23andMe",
+        "name": "Collected November 2017",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3248",
+        "finalUrl": "https://cdcf096f6f96d4a60564327a84b52c5c-104.collections.ac2it.arvadosapi.com/_/genome_Jessica_Murray_v5_Full_20180114204345.txt",
+        "filename": "genome_Jessica_Murray_v5_Full_20180114204345.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3248",
+            "filename": "genome_Jessica_Murray_v5_Full_20180114204345.txt",
+            "gcsPath": "geneticFiles/huF7A4DE_3248_genome_Jessica_Murray_v5_Full_20180114204345.txt",
+            "gcsfilename": "huF7A4DE_3248_genome_Jessica_Murray_v5_Full_20180114204345.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "1979"
+          ],
+          [
+            "Sex/Gender",
+            "Female"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Female"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Other peripheral neuropathy"
+          ]
+        ],
+        [
+          [
+            "What is your gender?",
+            "Female"
+          ],
+          [
+            "What is your race?  Pick all that apply.",
+            "White"
+          ],
+          [
+            "What is your ethnicity?",
+            "Not Hispanic or Latino or Spanish Origin"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu7A03F2",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu7A03F2",
+    "files": [
+      {
+        "publishedDate": "2018-01-28",
+        "dataType": "23andMe",
+        "name": "Hexaped 23 and Me",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3246",
+        "finalUrl": "https://48b257d9a3a64aeb8cb65b0f63dbeace-99.collections.ac2it.arvadosapi.com/_/genome_Beth_Peddie_v5_Full_20180117193319.zip",
+        "filename": "genome_Beth_Peddie_v5_Full_20180117193319.zip",
+        "innerFilename": "genome_Beth_Peddie_v5_Full_20180117193319.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3246",
+            "filename": "genome_Beth_Peddie_v5_Full_20180117193319.txt",
+            "gcsPath": "geneticFiles/hu7A03F2_3246_genome_Beth_Peddie_v5_Full_20180117193319.txt",
+            "gcsfilename": "hu7A03F2_3246_genome_Beth_Peddie_v5_Full_20180117193319.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Myopia (Nearsightedness), Astigmatism, Dry eye syndrome, Tinnitus"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Migraine without aura"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Cardiac arrhythmia, Hemorrhoids"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu39A63C",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu39A63C",
+    "files": [
+      {
+        "publishedDate": "2018-01-22",
+        "dataType": "23andMe",
+        "name": "23andMe",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3243",
+        "finalUrl": "https://761b3e5a47e2313032f778b52f03cc8f-89.collections.ac2it.arvadosapi.com/_/genome_v5_Full_20180116123109.txt",
+        "filename": "genome_v5_Full_20180116123109.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3243",
+            "filename": "genome_v5_Full_20180116123109.txt",
+            "gcsPath": "geneticFiles/hu39A63C_3243_genome_v5_Full_20180116123109.txt",
+            "gcsfilename": "hu39A63C_3243_genome_v5_Full_20180116123109.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "What is your age (in years)?",
+            "43"
+          ],
+          [
+            "What is your gender?",
+            "Female"
+          ],
+          [
+            "What is your race?  Pick all that apply.",
+            "Mexican"
+          ],
+          [
+            "What is your ethnicity?",
+            "Hispanic or Latino or Spanish Origin"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "huE7F048",
+    "profileUrl": "https://my.pgp-hms.org/profile/huE7F048",
+    "files": [
+      {
+        "publishedDate": "2018-01-02",
+        "dataType": "23andMe",
+        "name": "DB_23andme_2017",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3209",
+        "finalUrl": "https://51e3459ae61ef413492ba3728cbc90e0-85.collections.ac2it.arvadosapi.com/_/DB_23andme_renamedfile_2017.zip",
+        "filename": "DB_23andme_renamedfile_2017.zip",
+        "innerFilename": "DB_23andme_renamedfile_2017.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3209",
+            "filename": "DB_23andme_renamedfile_2017.txt",
+            "gcsPath": "geneticFiles/huE7F048_3209_DB_23andme_renamedfile_2017.txt",
+            "gcsfilename": "huE7F048_3209_DB_23andme_renamedfile_2017.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "21-29 years"
+          ],
+          [
+            "Sex/Gender",
+            "Male"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu4F45FB",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu4F45FB",
+    "files": [
+      {
+        "publishedDate": "2017-12-05",
+        "dataType": "23andMe",
+        "name": "Lee1973",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3197",
+        "finalUrl": "https://e447c474dcbbf571aa475373a98f2cbe-104.collections.ac2it.arvadosapi.com/_/genome_AnnaNicole_Lee_v5_Full_20171205061151.txt",
+        "filename": "genome_AnnaNicole_Lee_v5_Full_20171205061151.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3197",
+            "filename": "genome_AnnaNicole_Lee_v5_Full_20171205061151.txt",
+            "gcsPath": "geneticFiles/hu4F45FB_3197_genome_AnnaNicole_Lee_v5_Full_20171205061151.txt",
+            "gcsfilename": "hu4F45FB_3197_genome_AnnaNicole_Lee_v5_Full_20171205061151.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "1973"
+          ],
+          [
+            "Sex/Gender",
+            "Female"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Female"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Chronic tension headaches (15+ days per month, at least 6 months)"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Meniere's disease, Tinnitus, Sensorineural hearing loss or congenital deafness"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Hypertension"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "huC03167",
+    "profileUrl": "https://my.pgp-hms.org/profile/huC03167",
+    "files": [
+      {
+        "publishedDate": "2017-11-23",
+        "dataType": "23andMe",
+        "name": "My 23andMe genome data",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3182",
+        "finalUrl": "https://4e0233aa7fc23feb5eaf996302ffd374-100.collections.ac2it.arvadosapi.com/_/genome_Dylan_Taylor_v5_Full_20171123001840.zip",
+        "filename": "genome_Dylan_Taylor_v5_Full_20171123001840.zip",
+        "innerFilename": "genome_Dylan_Taylor_v5_Full_20171123001840.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3182",
+            "filename": "genome_Dylan_Taylor_v5_Full_20171123001840.txt",
+            "gcsPath": "geneticFiles/huC03167_3182_genome_Dylan_Taylor_v5_Full_20171123001840.txt",
+            "gcsfilename": "huC03167_3182_genome_Dylan_Taylor_v5_Full_20171123001840.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": []
+    }
+  },
+  {
+    "id": "huC41B6C",
+    "profileUrl": "https://my.pgp-hms.org/profile/huC41B6C",
+    "files": [
+      {
+        "publishedDate": "2017-10-26",
+        "dataType": "23andMe",
+        "name": "23",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3139",
+        "finalUrl": "https://670dc6158dcf1ac9708ab42acb503afb-100.collections.ac2it.arvadosapi.com/_/genome_Rachel_Noone_v5_Full_20171019105853.zip",
+        "filename": "genome_Rachel_Noone_v5_Full_20171019105853.zip",
+        "innerFilename": "genome_Rachel_Noone_v5_Full_20171019105853.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3139",
+            "filename": "genome_Rachel_Noone_v5_Full_20171019105853.txt",
+            "gcsPath": "geneticFiles/huC41B6C_3139_genome_Rachel_Noone_v5_Full_20171019105853.txt",
+            "gcsfilename": "huC41B6C_3139_genome_Rachel_Noone_v5_Full_20171019105853.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "1982"
+          ],
+          [
+            "Sex/Gender",
+            "Female"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Female"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Restless legs syndrome, Chronic tension headaches (15+ days per month, at least 6 months), Migraine without aura, Carpal tunnel syndrome"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Hyperopia (Farsightedness), Myopia (Nearsightedness), Astigmatism, Floaters, Tinnitus"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "huF6E783",
+    "profileUrl": "https://my.pgp-hms.org/profile/huF6E783",
+    "files": [
+      {
+        "publishedDate": "2017-10-17",
+        "dataType": "23andMe",
+        "name": "Rav",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3135",
+        "finalUrl": "https://cdc8dfc4646296d7075974f89e67dc9b-104.collections.ac2it.arvadosapi.com/_/genome_ritaann_valencia_v5_full_20171011005432.zip",
+        "filename": "genome_ritaann_valencia_v5_full_20171011005432.zip",
+        "innerFilename": "genome_RitaAnn_Valencia_v5_Full_20171011005432.txt",
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3135",
+            "filename": "genome_RitaAnn_Valencia_v5_Full_20171011005432.txt",
+            "gcsPath": "geneticFiles/huF6E783_3135_genome_RitaAnn_Valencia_v5_Full_20171011005432.txt",
+            "gcsfilename": "huF6E783_3135_genome_RitaAnn_Valencia_v5_Full_20171011005432.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      },
+      {
+        "publishedDate": "2017-10-17",
+        "dataType": "23andMe",
+        "name": "23",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3133",
+        "finalUrl": "https://cfc117daabb32f65c7b42e0e5a45cf00-106.collections.ac2it.arvadosapi.com/_/genome_RitaAnn_Valencia_v5_Full_20171005135837.txt",
+        "filename": "genome_RitaAnn_Valencia_v5_Full_20171005135837.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3133",
+            "filename": "genome_RitaAnn_Valencia_v5_Full_20171005135837.txt",
+            "gcsPath": "geneticFiles/huF6E783_3133_genome_RitaAnn_Valencia_v5_Full_20171005135837.txt",
+            "gcsfilename": "huF6E783_3133_genome_RitaAnn_Valencia_v5_Full_20171005135837.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Hyperopia (Farsightedness), Myopia (Nearsightedness), Keratoconus"
+          ]
+        ],
+        [
+          [
+            "Year of birth",
+            "1988"
+          ],
+          [
+            "Sex/Gender",
+            "Female"
+          ],
+          [
+            "Race/ethnicity",
+            "Hispanic or Latino"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Female"
+          ]
+        ],
+        [
+          [
+            "Year of birth",
+            "1988"
+          ],
+          [
+            "Sex/Gender",
+            "Female"
+          ],
+          [
+            "Race/ethnicity",
+            "Hispanic or Latino"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Female"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Hyperopia (Farsightedness), Myopia (Nearsightedness), Keratoconus"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "huAD4723",
+    "profileUrl": "https://my.pgp-hms.org/profile/huAD4723",
+    "files": [
+      {
+        "publishedDate": "2017-10-15",
+        "dataType": "23andMe",
+        "name": "20171017 23andme genotype",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3132",
+        "finalUrl": "https://27c4d943cff83e93c2b0269b3b7fe561-74.collections.ac2it.arvadosapi.com/_/genome_v5_Full.txt",
+        "filename": "genome_v5_Full.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3132",
+            "filename": "genome_v5_Full.txt",
+            "gcsPath": "geneticFiles/huAD4723_3132_genome_v5_Full.txt",
+            "gcsfilename": "huAD4723_3132_genome_v5_Full.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "1966"
+          ],
+          [
+            "Sex/Gender",
+            "Female"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Female"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Myopia (Nearsightedness), Astigmatism, Tinnitus"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Hemorrhoids"
+          ]
+        ],
+        [
+          [
+            "What is your age (in years)?",
+            "53"
+          ],
+          [
+            "What is your gender?",
+            "Female"
+          ],
+          [
+            "What is your race?  Pick all that apply.",
+            "White"
+          ],
+          [
+            "What is your ethnicity?",
+            "Not Hispanic or Latino or Spanish Origin"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu00698E",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu00698E",
+    "files": [
+      {
+        "publishedDate": "2017-10-06",
+        "dataType": "23andMe",
+        "name": "Morgan",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3101",
+        "finalUrl": "https://7a5273302d49adb0aa60a54dac48d448-106.collections.ac2it.arvadosapi.com/_/genome_Elizabeth_Morgan_v5_Full_20170921114132.txt",
+        "filename": "genome_Elizabeth_Morgan_v5_Full_20170921114132.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3101",
+            "filename": "genome_Elizabeth_Morgan_v5_Full_20170921114132.txt",
+            "gcsPath": "geneticFiles/hu00698E_3101_genome_Elizabeth_Morgan_v5_Full_20170921114132.txt",
+            "gcsfilename": "hu00698E_3101_genome_Elizabeth_Morgan_v5_Full_20170921114132.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "1987"
+          ],
+          [
+            "Sex/Gender",
+            "Female"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Female"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Hemorrhoids"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Myopia (Nearsightedness)"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "huA56CA0",
+    "profileUrl": "https://my.pgp-hms.org/profile/huA56CA0",
+    "files": [
+      {
+        "publishedDate": "2017-09-26",
+        "dataType": "23andMe",
+        "name": "23andMe Genome Data",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3067",
+        "finalUrl": "https://adef66186825fca7d13b513d01852519-80.collections.ac2it.arvadosapi.com/_/23andMe_genome_v5_JP.txt",
+        "filename": "23andMe_genome_v5_JP.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3067",
+            "filename": "23andMe_genome_v5_JP.txt",
+            "gcsPath": "geneticFiles/huA56CA0_3067_23andMe_genome_v5_JP.txt",
+            "gcsfilename": "huA56CA0_3067_23andMe_genome_v5_JP.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "1992"
+          ],
+          [
+            "Sex/Gender",
+            "Male"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Male"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Wolff-Parkinson-White (WPW) Syndrome"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Myopia (Nearsightedness)"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "huA2D79E",
+    "profileUrl": "https://my.pgp-hms.org/profile/huA2D79E",
+    "files": [
+      {
+        "publishedDate": "2017-09-25",
+        "dataType": "23andMe",
+        "name": "LW23andme",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/3066",
+        "finalUrl": "https://7f3e33c39fd55260c9b51325a679f00a-92.collections.ac2it.arvadosapi.com/_/genome_LW_v5_Full_20170924182428.txt",
+        "filename": "genome_LW_v5_Full_20170924182428.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/3066",
+            "filename": "genome_LW_v5_Full_20170924182428.txt",
+            "gcsPath": "geneticFiles/huA2D79E_3066_genome_LW_v5_Full_20170924182428.txt",
+            "gcsfilename": "huA2D79E_3066_genome_LW_v5_Full_20170924182428.txt",
+            "sizeMB": 16.06,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "1990"
+          ],
+          [
+            "Sex/Gender",
+            "Female"
+          ],
+          [
+            "Race/ethnicity",
+            "Black or African American"
+          ],
+          [
+            "Anatomical sex at birth",
+            "Female"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Recurrent sleep paralysis, Migraine without aura, Other peripheral neuropathy"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Myopia (Nearsightedness), Astigmatism"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "hu88D4F9",
+    "profileUrl": "https://my.pgp-hms.org/profile/hu88D4F9",
+    "files": [
+      {
+        "publishedDate": "2017-08-27",
+        "dataType": "23andMe",
+        "name": "23&me20170826191000",
+        "downloadUrl": "https://my.pgp-hms.org/user_file/download/2951",
+        "finalUrl": "https://946f0b830667a2e13c54c721b2bebdb0-89.collections.ac2it.arvadosapi.com/_/genome_v5_Full_20170826191000.txt",
+        "filename": "genome_v5_Full_20170826191000.txt",
+        "innerFilename": null,
+        "genomeBuild": "37",
+        "genomeBuildFiles": [
+          {
+            "downloadUrl": "https://my.pgp-hms.org/user_file/download/2951",
+            "filename": "genome_v5_Full_20170826191000.txt",
+            "gcsPath": "geneticFiles/hu88D4F9_2951_genome_v5_Full_20170826191000.txt",
+            "gcsfilename": "hu88D4F9_2951_genome_v5_Full_20170826191000.txt",
+            "sizeMB": 16.04,
+            "matchedLine": "# We are using reference human assembly build 37 (also known as Annotation Release 104)."
+          }
+        ],
+        "chipVersionResolved": "v5",
+        "valid23File": true
+      }
+    ],
+    "profile": {
+      "google_survey_results": [
+        [
+          [
+            "Year of birth",
+            "40-49 years"
+          ],
+          [
+            "Sex/Gender",
+            "Male"
+          ],
+          [
+            "Race/ethnicity",
+            "White"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Colon polyps"
+          ]
+        ],
+        [
+          [
+            "Have you ever been diagnosed with one of the following conditions?",
+            "Myopia (Nearsightedness), Astigmatism, Presbyopia"
+          ]
+        ]
+      ]
+    }
+  }
+]

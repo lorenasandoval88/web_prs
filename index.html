@@ -102,7 +102,6 @@
         <button id="prsButton" class="tablinks active" role="tab" aria-selected="true" onclick="tabFunction(event, 'PRS')">3. Calculate PRS<i id="tabCheckPrs" class="fa fa-check-circle tab-check" style="display:none;" aria-hidden="true"></i></button>
         <button id="plotPrsButton" class="tablinks" role="tab" aria-selected="false" onclick="tabFunction(event, 'PlotPRS')">4. Inspect Individual PRS Results</button>
         <button id="clusterButton" class="tablinks" role="tab" aria-selected="false" onclick="tabFunction(event, 'Cluster')">5. Cluster PRS Results</button>
-        <button id="aiInterpretButton" class="tablinks" role="tab" aria-selected="false" onclick="tabFunction(event, 'AIInterpret')" title="Interpret PRS results with a cloud API (your key) or a fully local in-browser model"><i class="fa fa-magic me-1" aria-hidden="true"></i>AI Interpret</button>
         <button id="aboutButton" class="tablinks" role="tab" aria-selected="false" onclick="tabFunction(event, 'About')" style="display:none">About</button>
     </div>
     <div id="selection"></div>
@@ -189,116 +188,6 @@
                     <hr class="my-3" />
                     <div id="clusterErrorDiv" class="text-danger small mb-2"></div>
                     <div id="clusterDiv"></div>
-                </div>
-
-                <!-- AI Interpret tab -->
-                <div id="AIInterpret" class="tabcontent">
-                    <h3>AI Interpretation</h3>
-                    <p class="text-muted">Interpret your PRS and clustering results using a cloud API (your own key) or a fully local model that runs entirely in your browser — no data leaves your device.</p>
-
-                    <!-- Mode switcher -->
-                    <div class="btn-group mb-3 flex-wrap" role="group" aria-label="AI interpretation mode">
-                        <button id="aiModeCloudBtn" type="button" class="btn btn-outline-primary active" onclick="selectAIMode('cloud')">🔓 Cloud API</button>
-                        <button id="aiModeWebLLMBtn" type="button" class="btn btn-outline-primary" onclick="selectAIMode('webllm')">🔒 Local · WebGPU</button>
-                        <button id="aiModeTransformersBtn" type="button" class="btn btn-outline-primary" onclick="selectAIMode('transformers')">🔒 Local · Transformers.js</button>
-                    </div>
-
-                    <!-- Cloud API panel -->
-                    <div id="aiModeCloud" class="ai-mode-panel">
-                    <div class="alert alert-warning d-flex align-items-center gap-2 mb-3" role="alert">
-                        <span style="font-size:1.3em">🔓</span>
-                        <div>
-                            <strong>Not private:</strong> This mode sends a summary of your results to an external AI service (OpenAI or Anthropic) using your own API key.
-                            Raw genotype files are <strong>not</strong> transmitted — only aggregated PRS scores and variant counts.
-                        </div>
-                    </div>
-
-                    <p class="text-muted">Interpret clustering and PRS results using your own OpenAI or Claude API key. Only summarized results are sent — no raw genotype data.</p>
-
-                    <div class="mb-3" style="max-width:400px">
-                        <label class="form-label fw-semibold">Provider</label>
-                        <select id="aiProvider" class="form-select">
-                            <option value="openai">ChatGPT / OpenAI</option>
-                            <option value="anthropic">Claude / Anthropic</option>
-                        </select>
-                    </div>
-
-                    <div class="mb-3" style="max-width:600px">
-                        <label class="form-label fw-semibold d-flex align-items-center gap-2">
-                            Model
-                            <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2"
-                                    style="line-height:1;border-radius:50%;font-weight:bold"
-                                    data-bs-toggle="popover"
-                                    data-bs-trigger="focus"
-                                    data-bs-placement="right"
-                                    data-bs-html="true"
-                                    title="Model guidance"
-                                    data-bs-content="<ul class='mb-0 ps-3'><li><strong>Cheap default:</strong> <em>gpt-4.1-mini</em> (~0.1–0.5¢ per interpretation) — handles JSON summaries well.</li><li><strong>Deeper reasoning / publication-style:</strong> <em>gpt-4.1</em> or <em>claude-sonnet-4-5</em>.</li><li><strong>Image input</strong> (dendrograms, heatmaps, PCA, UMAP): <em>gpt-4o</em>.</li><li><strong>Quickest / cheapest summaries:</strong> <em>claude-haiku-4-5</em>.</li></ul><div class='mt-1'>Make sure the selected model matches the chosen provider.</div>"
-                                    aria-label="Model guidance">?</button>
-                        </label>
-                        <select id="aiModel" class="form-select">
-                            <optgroup label="OpenAI — best balance: cheap + good interpretation">
-                                <option value="gpt-4.1-mini" selected>gpt-4.1-mini — cheap, fast, strong scientific writing (default)</option>
-                                <option value="gpt-4.1">gpt-4.1 — better reasoning, publication-style summaries (~5–10× cost)</option>
-                                <option value="gpt-4o">gpt-4o — multimodal, can interpret plots/heatmaps/PCA images</option>
-                            </optgroup>
-                            <optgroup label="Anthropic — excellent scientific writing">
-                                <option value="claude-sonnet-4-5">claude-sonnet-4-5 — strongest bioinformatics prose & cautious caveats</option>
-                                <option value="claude-haiku-4-5">claude-haiku-4-5 — cheap & fast, short cluster summaries</option>
-                            </optgroup>
-                        </select>
-                    </div>
-
-                    <div class="mb-3" style="max-width:600px">
-                        <label class="form-label fw-semibold d-flex align-items-center gap-2">
-                            API Key
-                            <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2"
-                                    style="line-height:1;border-radius:50%;font-weight:bold"
-                                    data-bs-toggle="popover"
-                                    data-bs-trigger="click"
-                                    data-bs-placement="right"
-                                    data-bs-html="true"
-                                    title="How to get an API key"
-                                    data-bs-content="<ul class='mb-0 ps-3'><li><strong>OpenAI:</strong> go to the developer portal <a href='https://platform.openai.com' target='_blank' rel='noopener'>platform.openai.com</a>, sign in, open the <a href='https://platform.openai.com/api-keys' target='_blank' rel='noopener'>API keys</a> section, and click <em>“+ Create new secret key”</em> to generate one. Copy it immediately — it won’t be shown again.</li><li><strong>Anthropic / Claude:</strong> go to <a href='https://console.anthropic.com' target='_blank' rel='noopener'>console.anthropic.com</a>, sign in, open <a href='https://console.anthropic.com/settings/keys' target='_blank' rel='noopener'>Settings → API Keys</a>, and click <em>“Create Key”</em>.</li></ul><div class='mt-1'>Your key is used only from this browser tab and is not stored on any server.</div>"
-                                    aria-label="How to get an API key">How to get a key?</button>
-                        </label>
-                        <input id="aiApiKey" type="password" class="form-control" placeholder="Paste your API key (stored only in this browser session)">
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold">Question</label>
-                        <textarea id="aiQuestion" class="form-control" rows="3">Interpret these clustering results. What patterns, missingness, and limitations should I report?</textarea>
-                    </div>
-
-                    <button id="runAIInterpretBtn" class="btn btn-warning">Interpret Results</button>
-
-                    <div id="aiInterpretOutput" class="mt-3"></div>
-                    </div>
-                    <!-- /Cloud API panel -->
-
-                    <!-- Local · WebGPU (WebLLM) panel -->
-                    <div id="aiModeWebLLM" class="ai-mode-panel" style="display:none;">
-                        <div class="alert alert-success d-flex align-items-center gap-2 mb-3" role="alert">
-                            <span style="font-size:1.3em">🔒</span>
-                            <div>
-                                <strong>Private:</strong> WebLLM runs large language models directly in your browser via WebGPU. No server or data upload required.
-                            </div>
-                        </div>
-                        <div id="webLLMDiv"></div>
-                    </div>
-                    <!-- /Local · WebGPU panel -->
-
-                    <!-- Local · Transformers.js panel -->
-                    <div id="aiModeTransformers" class="ai-mode-panel" style="display:none;">
-                        <div class="alert alert-success d-flex align-items-center gap-2 mb-3" role="alert">
-                            <span style="font-size:1.3em">🔒</span>
-                            <div>
-                                <strong>Private:</strong> Transformers.js runs Google's Flan-T5 model locally in your browser. No data leaves your device.
-                            </div>
-                        </div>
-                        <div id="transformersjsDiv"></div>
-                    </div>
-                    <!-- /Local · Transformers.js panel -->
                 </div>
 
                 <!-- PRS ------------------------------------------>
@@ -419,7 +308,7 @@
                         <div class="tab-pane fade show active" id="pane-browse" role="tabpanel" aria-labelledby="tab-browse">
                             <div class="d-flex flex-column">
                                     <h5 class="card-title">Select Public Personal Genome Project 23andMe Files</h5>
-                                    <p class="card-text text-muted small flex-grow-1">Browse and select up to 10 publicly available 23andMe files from the Personal Genome Project for demo or research workflows.
+                                    <p class="card-text text-muted small flex-grow-1">Browse 72 participants with valid v5, build 37 23andMe files from the Personal Genome Project and select up to 10 files for demo or research workflows.
                                         <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2"
                                                 style="line-height:1;border-radius:50%;font-weight:bold;font-size:0.8rem"
                                                 data-bs-toggle="popover"
@@ -430,31 +319,6 @@
                                                 data-bs-content="<p class='mb-2'><strong>Personal Genome Project (PGP)</strong> is an open-access repository of human genomic data contributed by volunteer participants. The project provides publicly available genotype and sequencing datasets for research, education, and the development of genomic analysis tools.</p><p class='mb-0'><strong>Accepted file types:</strong> Raw 23andMe export files (<code>.txt</code> or <code>.csv</code>). These are tab-delimited text files with columns for rsid, chromosome, position, and genotype.</p><p class='mt-2 mb-0'><a href='https://observablehq.com/@lorenasandoval88/23andme-files-from-the-pgp' target='_blank' rel='noopener'>How PGP 23andMe files were collected &rarr;</a></p>"
                                                 aria-label="About Genomic Data">?</button>
                                     </p>
-                                    <div class="mb-2">
-                                        <div>
-                                            <label class="form-label mb-1 small"><b>Display Mode</b></label>
-                                            <div class="btn-group d-block" role="group">
-                                                <button id="modeJsonBtn" class="btn btn-sm btn-success"
-                                                    onclick="onParticipantsModeChange('json'); this.classList.replace('btn-outline-success','btn-success'); document.getElementById('modeAllBtn').classList.replace('btn-success','btn-outline-success');">Curated (fast, 1017 with detailed info)</button>
-                                                <button id="modeAllBtn" class="btn btn-sm btn-outline-success"
-                                                    onclick="onParticipantsModeChange('all'); this.classList.replace('btn-outline-success','btn-success'); document.getElementById('modeJsonBtn').classList.replace('btn-success','btn-outline-success');">Live from PGP (slower)</button>
-                                                <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-1"
-                                                    style="line-height:1;border-radius:50%;font-weight:bold;font-size:0.75rem"
-                                                    data-bs-toggle="popover"
-                                                    data-bs-trigger="focus"
-                                                    data-bs-placement="top"
-                                                    data-bs-html="true"
-                                                    title="Load modes"
-                                                    data-bs-content="<strong>Curated (fast, 1017 with detailed info)</strong> loads a bundled, pre-validated list with filename, genome build, and file-size metadata. 
-                                                    <a href='https://observablehq.com/@lorenasandoval88/23andme-files-from-the-pgp' target='_blank' rel='noopener'>See more &rarr;</a><br><br><strong>Live from PGP (slower)</strong> fetches all participants instantly &mdash; no version or name lookup. Result is cached locally; use <em>Update</em> to re-fetch."
-                                                    aria-label="Load mode info">?</button>
-                                            </div>
-                                            <div id="allParticipantsCacheInfo" class="small text-muted mt-1" style="display:none;">
-                                                <span id="allParticipantsCacheDate"></span>
-                                                <button id="allParticipantsUpdateBtn" type="button" class="btn btn-link btn-sm p-0 ms-1" style="font-size:0.75rem;vertical-align:baseline;" onclick="window.refreshAllParticipants && window.refreshAllParticipants()">Update</button>
-                                            </div>
-                                        </div>
-                                    </div>
                                     <button id="participantsFiltersToggle" class="btn btn-outline-secondary btn-sm mb-2" type="button"
                                         style="width:fit-content;" data-bs-toggle="collapse" data-bs-target="#participantsFiltersCollapse"
                                         aria-expanded="false" aria-controls="participantsFiltersCollapse">
@@ -543,7 +407,7 @@
                             </div>
                         </div>
 
-                        <!-- Tab: Load by list of IDs (URLs pulled Curated (fast, 1017 with detailed info)) -->
+                        <!-- Tab: Load by list of IDs from the curated v5 cohort -->
                         <div class="tab-pane fade" id="pane-byid" role="tabpanel" aria-labelledby="tab-byid">
                             <div class="d-flex flex-column" style="max-width:640px;">
                                     <h5 class="card-title">Load by ID list</h5>

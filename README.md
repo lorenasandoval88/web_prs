@@ -13,7 +13,9 @@ Diseasome is a browser app and JavaScript SDK for exploring 23andMe genotype dat
 
 ## Overview
 
-Use the app to load 23andMe files, select PGS models, calculate and inspect scores, and explore score patterns. The AI Interpret tab offers cloud and local model options.
+Use the app to load 23andMe files, select PGS models, calculate and inspect scores, and explore score patterns.
+
+The public participant browser uses `data/pgp_v5_participants.json`: 72 participants with 74 valid, resolved v5 files on genome build 37, selected from the curated PGP data. Local uploads and bundled v5 examples remain available.
 
 The SDK supports browser and Node.js/Cloud Run workflows.
 ---
@@ -22,7 +24,7 @@ The SDK supports browser and Node.js/Cloud Run workflows.
 
 The app includes [`data/model_chip_overlap.csv`](data/model_chip_overlap.csv), a summary of PGS model coverage on the 23andMe **v2–v5** arrays. It compares GRCh37 variant positions; it does not measure imputation quality or PRS accuracy.
 
-The chip manifests were built from public PGP files using positions found in at least 95% of files. The v2 manifest is based on only three files. Only overlap summaries are shipped with the app; no participant genotypes are included.
+The chip manifests were built from public PGP files using positions found in at least 95% of files. The v2 manifest is based on only three files. The overlap report contains summary statistics, not participant genotypes.
 
 Related Observable notebooks:
 

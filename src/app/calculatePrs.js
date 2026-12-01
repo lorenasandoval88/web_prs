@@ -574,7 +574,7 @@ function organizeResultsByAllele(matchResult, pgsData) {
 window.organizeResultsByAllele = organizeResultsByAllele;
 
 
-/** Example local users (all 10 from data folder) */
+/** Bundled v5 example users. */
 const EXAMPLE_USERS = [
 	{
 		id: "hu09B28E",
@@ -625,22 +625,6 @@ const EXAMPLE_USERS = [
 		}]
 	},
 	{
-		id: "huAE4518",
-		name: "Marika Forsythe",
-		participant_id: "huAE4518",
-		publishedDate: "2024-08-26",
-		gender: null,
-		ethnicity: null,
-		race: null,
-		version: "v4",
-		build: 37,
-		genotypes: [{
-			filename: "PGP_huAE4518_genome_Marika_Forsythe_v4_Full_20240826181111.txt",
-			filetype: "23andme",
-			download_url: "data/PGP_huAE4518_genome_Marika_Forsythe_v4_Full_20240826181111.txt"
-		}]
-	},
-	{
 		id: "huBE0518",
 		name: "Christopher Smith",
 		participant_id: "huBE0518",
@@ -670,22 +654,6 @@ const EXAMPLE_USERS = [
 			filename: "genome_Angela_Prochazka_v5_Full_20180216181631.txt",
 			filetype: "23andme",
 			download_url: "data/genome_Angela_Prochazka_v5_Full_20180216181631.txt"
-		}]
-	},
-	{
-		id: "burnetta_hood",
-		name: "Burnetta Hood",
-		participant_id: "burnetta_hood",
-		publishedDate: "2017-06-16",
-		gender: "Female",
-		ethnicity: "Black or African American",
-		race: "Other",
-		version: "v4",
-		build: 37,
-		genotypes: [{
-			filename: "genome_Burnetta_Hood_v4_Full_20170616141234.txt",
-			filetype: "23andme",
-			download_url: "data/genome_Burnetta_Hood_v4_Full_20170616141234.txt"
 		}]
 	},
 	{
@@ -720,22 +688,6 @@ const EXAMPLE_USERS = [
 			download_url: "data/genome_RitaAnn_Valencia_v5_Full_20171011005432.txt"
 		}]
 	},
-	{
-		id: "terrence_pinder",
-		name: "Terrence Pinder",
-		participant_id: "terrence_pinder",
-		publishedDate: "2016-08-22",
-		gender: "Male",
-		ethnicity: "Other",
-		race: "Black or African American",
-		version: "v4",
-		build: 37,
-		genotypes: [{
-			filename: "genome_Terrence_Pinder_v4_Full_20160822064115.txt",
-			filetype: "23andme",
-			download_url: "data/genome_Terrence_Pinder_v4_Full_20160822064115.txt"
-		}]
-	}
 ];
 
 /** Example PGS scores (sample entries) */

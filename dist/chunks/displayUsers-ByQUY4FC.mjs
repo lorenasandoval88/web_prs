@@ -1,5 +1,4 @@
-import { l as localforage, e as allUsersMetaDataByType_fast, p as parse23Txt, h as get23Txt, N as NOTEBOOKS } from '../app.mjs';
-import 'https://esm.run/@mlc-ai/web-llm';
+import { p as parse23Txt, l as localforage, e as get23Txt, N as NOTEBOOKS } from '../app.mjs';
 
 // console.log("displayUsers.js loaded")
 
@@ -205,7 +204,7 @@ function extractConditions(profile) {
 }
 
 /**
- * Flatten a curated participant record from `pgp_participants_1017_with_profiles.json`
+ * Flatten a curated participant record from `pgp_v5_participants.json`
  * into the shape expected by the rest of this module. The new schema nests file-level
  * fields under `files[]`; the old code reads them at the top level.
  * We pick a primary file (prefer the first valid 23andMe file) and copy its fields up.
@@ -240,10 +239,11 @@ function flattenCuratedRecord(rec) {
 
 /** Fetch the curated participants JSON and flatten each record. */
 async function fetchCuratedParticipants() {
-	const res = await fetch('data/pgp_participants_1017_with_profiles.json');
+	const res = await fetch('data/pgp_v5_participants.json');
 	if (!res.ok) throw new Error(`HTTP ${res.status}`);
 	const raw = await res.json();
-	return Array.isArray(raw) ? raw.map(flattenCuratedRecord) : [];
+	if (!Array.isArray(raw)) throw new Error('Invalid participant data');
+	return raw.map(flattenCuratedRecord);
 }
 
 /** Total number of genome files across a list of participants. */
@@ -283,65 +283,21 @@ setParticipantsLoadingProgress(20);
 
 setParticipantsLoadingProgress(50);
 // Default to 'json' mode — curated pre-validated list (fast, includes filename/build/size)
-let curatedJsonParticipants = null;
+let participants = [];
+let participantLoadError = null;
 try {
-	curatedJsonParticipants = await fetchCuratedParticipants();
+	participants = await fetchCuratedParticipants();
 } catch (err) {
 	console.error('Failed to load curated JSON:', err);
-	curatedJsonParticipants = [];
+	participantLoadError = err;
 	setGenomicLoadingStatus(`Failed to load genomic data: ${err.message}`, true);
 }
 setParticipantsLoadingProgress(100);
 
-let participants = curatedJsonParticipants ?? [];
-if (participants.length) {
+if (participants?.length) {
 	setGenomicLoadingStatus(`Genomic data loaded successfully. ${participants.length} participants from curated list.`);
 }
-let allParticipantsFast = null; // fetched lazily when user switches to 'all' mode
-let allParticipantsFetchedAt = null; // ISO date string of last successful fetch
-const ALL_PARTICIPANTS_CACHE_KEY = 'PGP:AllParticipantsFast';
-let participantLoadMode = 'json'; // 'all' | 'json' — sorting is only enabled in 'json' mode
 let sortState = { key: null, dir: 'asc' }; // key: 'version' | 'build' | 'size' | null
-
-// Restore any prior cached "All Participants" fetch from localforage
-try {
-	const cached = await localforage.getItem(ALL_PARTICIPANTS_CACHE_KEY);
-	if (cached && Array.isArray(cached.data)) {
-		allParticipantsFast = cached.data;
-		allParticipantsFetchedAt = cached.fetchedAt ?? null;
-	}
-} catch (err) {
-	console.warn('Failed to read cached All Participants:', err);
-}
-
-/** Format an ISO date string as a short human-readable local date/time. */
-function formatFetchedAt(iso) {
-	if (!iso) return '';
-	const d = new Date(iso);
-	if (isNaN(d.getTime())) return '';
-	return d.toLocaleString();
-}
-
-/** Update the "cached since <date>" info line under the Fetch All Participants button. */
-function updateAllParticipantsCacheInfoUI() {
-	const wrap = document.getElementById('allParticipantsCacheInfo');
-	const dateEl = document.getElementById('allParticipantsCacheDate');
-	if (!wrap || !dateEl) return;
-	const showLine = participantLoadMode === 'all' && !!allParticipantsFetchedAt;
-	if (showLine) {
-		dateEl.textContent = `Cached: ${formatFetchedAt(allParticipantsFetchedAt)}${allParticipantsFast ? ` (${allParticipantsFast.length})` : ''}`;
-		wrap.style.display = '';
-	} else {
-		wrap.style.display = 'none';
-	}
-}
-updateAllParticipantsCacheInfoUI();
-
-// Reflect count on the curated JSON button now that it's loaded
-{
-	const jsonBtn = document.getElementById('modeJsonBtn');
-	if (jsonBtn) jsonBtn.textContent = `From Curated List`;
-}
 
 const ROWS_PER_PAGE = 100;
 const MAX_SELECTION = 10;
@@ -899,6 +855,7 @@ function populateAllFilters() {
  * @returns {void}
  */
 function applyParticipantFilters() {
+	if (participantLoadError) return;
 	const versionSel = document.getElementById('participantsVersionSelect');
 	const buildSel = document.getElementById('participantsBuildSelect');
 	const genderSel = document.getElementById('participantsGenderSelect');
@@ -979,23 +936,6 @@ function applyParticipantFilters() {
 			}
 		}
 	}
-
-	// Hide build/size/demographic filter controls when not in JSON mode (fields aren't available)
-	const buildDiv = document.getElementById('participantsBuildFilterDiv');
-	const sizeDiv = document.getElementById('participantsSizeFilterDiv');
-	const genderDiv = document.getElementById('participantsGenderFilterDiv');
-	const raceDiv = document.getElementById('participantsRaceFilterDiv');
-	const ethnicityDiv = document.getElementById('participantsEthnicityFilterDiv');
-	const conditionDiv = document.getElementById('participantsConditionFilterDiv');
-	const validDiv = document.getElementById('participantsValidFilterDiv');
-	const showJsonOnly = participantLoadMode === 'json';
-	if (buildDiv) buildDiv.style.display = showJsonOnly ? '' : 'none';
-	if (sizeDiv) sizeDiv.style.display = showJsonOnly ? '' : 'none';
-	if (genderDiv) genderDiv.style.display = showJsonOnly ? '' : 'none';
-	if (raceDiv) raceDiv.style.display = showJsonOnly ? '' : 'none';
-	if (ethnicityDiv) ethnicityDiv.style.display = showJsonOnly ? '' : 'none';
-	if (conditionDiv) conditionDiv.style.display = showJsonOnly ? '' : 'none';
-	if (validDiv) validDiv.style.display = showJsonOnly ? '' : 'none';
 
 	const key = sanitizeKey('participants') || 'participants';
 	// Update the "Filters · N active" badge on the collapse toggle.
@@ -1104,99 +1044,6 @@ window.onParticipantsSizeChange = function onParticipantsSizeChange() {
 };
 
 /**
- * Handler invoked when the load-mode toggle changes ('all' vs 'json').
- * @param {'all'|'json'} mode
- */
-window.onParticipantsModeChange = async function onParticipantsModeChange(mode) {
-	participantLoadMode = mode === 'json' ? 'json' : 'all';
-	if (mode === 'json') {
-		if (!curatedJsonParticipants) {
-			showParticipantsLoadingOverlay(true, 20, 'Loading curated JSON list...');
-			try {
-				curatedJsonParticipants = await fetchCuratedParticipants();
-			} catch (err) {
-				console.error('Failed to load curated JSON:', err);
-				curatedJsonParticipants = [];
-				alert(`Failed to load data/pgp_participants_1017_with_profiles.json: ${err.message}`);
-			} finally {
-				showParticipantsLoadingOverlay(false);
-			}
-		}
-		participants = curatedJsonParticipants ?? [];
-		updateAllParticipantsCacheInfoUI();
-	} else {
-		const allBtn = document.getElementById('modeAllBtn');
-		const fromCache = !!allParticipantsFast;
-		if (!allParticipantsFast) {
-			showParticipantsLoadingOverlay(true, 20, 'Fetching all participants...');
-			try {
-				allParticipantsFast = await allUsersMetaDataByType_fast();
-				allParticipantsFetchedAt = new Date().toISOString();
-				try {
-					await localforage.setItem(ALL_PARTICIPANTS_CACHE_KEY, {
-						data: allParticipantsFast,
-						fetchedAt: allParticipantsFetchedAt,
-					});
-				} catch (cacheErr) {
-					console.warn('Failed to cache All Participants:', cacheErr);
-				}
-			} catch (err) {
-				console.error('allUsersMetaDataByType_fast error:', err);
-				allParticipantsFast = [];
-			} finally {
-				showParticipantsLoadingOverlay(false);
-			}
-		}
-		participants = allParticipantsFast ?? [];
-		if (allBtn) {
-			allBtn.textContent = fromCache
-				? `From PGP (${participants.length}, cached)`
-				: `Fetch from PGP (${participants.length})`;
-		}
-		updateAllParticipantsCacheInfoUI();
-	}
-
-	populateAllFilters();
-	applyParticipantFilters();
-};
-
-/**
- * Force a re-fetch of the All-Participants list, overwriting the cache and timestamp.
- */
-window.refreshAllParticipants = async function refreshAllParticipants() {
-	const allBtn = document.getElementById('modeAllBtn');
-	const updateBtn = document.getElementById('allParticipantsUpdateBtn');
-	if (updateBtn) updateBtn.disabled = true;
-	showParticipantsLoadingOverlay(true, 20, 'Re-fetching all participants...');
-	try {
-		const fresh = await allUsersMetaDataByType_fast();
-		allParticipantsFast = fresh ?? [];
-		allParticipantsFetchedAt = new Date().toISOString();
-		try {
-			await localforage.setItem(ALL_PARTICIPANTS_CACHE_KEY, {
-				data: allParticipantsFast,
-				fetchedAt: allParticipantsFetchedAt,
-			});
-		} catch (cacheErr) {
-			console.warn('Failed to cache All Participants:', cacheErr);
-		}
-		if (participantLoadMode === 'all') {
-			participants = allParticipantsFast;
-			if (allBtn) allBtn.textContent = `From PGP (${participants.length}, cached)`;
-			populateAllFilters();
-			applyParticipantFilters();
-		}
-		updateAllParticipantsCacheInfoUI();
-	} catch (err) {
-		console.error('refreshAllParticipants failed:', err);
-		alert(`Failed to refresh All Participants: ${err.message}`);
-	} finally {
-		showParticipantsLoadingOverlay(false);
-		if (updateBtn) updateBtn.disabled = false;
-	}
-};
-
-/**
  * Callback invoked when PGS score selection changes.
  * Re-renders the participants table to reflect the new selection.
  * @returns {void}
@@ -1205,44 +1052,6 @@ window.onPgsSelectionChange = function onPgsSelectionChange() {
 	// console.log('PGS selection changed, re-rendering participants table');
 	applyParticipantFilters();
 };
-
-/**
- * Show a loading overlay in the participants table container.
- * @param {boolean} show - Whether to show or hide the overlay
- * @param {number} progress - Progress percentage (0-100)
- * @param {string} message - Loading message to display
- */
-function showParticipantsLoadingOverlay(show, progress = 0, message = 'Loading...') {
-	const container = document.getElementById('localUsersDiv');
-	if (!container) return;
-	
-	let overlay = document.getElementById('participantsLoadingOverlay');
-	
-	if (show) {
-		if (!overlay) {
-			overlay = document.createElement('div');
-			overlay.id = 'participantsLoadingOverlay';
-			overlay.style.cssText = 'position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.9); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100;';
-			overlay.innerHTML = `
-				<div class="spinner-border text-primary mb-3" role="status">
-					<span class="visually-hidden">Loading...</span>
-				</div>
-				<div class="progress w-50 mb-2" style="height: 6px;">
-					<div id="loadMoreProgressBar" class="progress-bar progress-bar-striped progress-bar-animated" style="width: 0%"></div>
-				</div>
-				<small id="loadMoreMessage" class="text-muted">Loading...</small>
-			`;
-			container.style.position = 'relative';
-			container.appendChild(overlay);
-		}
-		const progressBar = document.getElementById('loadMoreProgressBar');
-		const messageEl = document.getElementById('loadMoreMessage');
-		if (progressBar) progressBar.style.width = `${progress}%`;
-		if (messageEl) messageEl.textContent = message;
-	} else {
-		if (overlay) overlay.remove();
-	}
-}
 
 /**
  * Index of the file shown by default for a participant: the first valid 23andMe file,
@@ -2072,6 +1881,7 @@ function renderParticipantsTable(list, targetId, title, key) {
  * Public entry point that renders the participants table (honoring any active year/version filters).
  */
 window.renderLocalUsers = () => {
+	if (participantLoadError) return;
 	applyParticipantFilters();
 };
 
@@ -2277,6 +2087,10 @@ if (loadByUrlBtn) {
 	loadByUrlBtn.addEventListener("click", async () => {
 		const idsInput = document.getElementById("loadByUrlIds");
 		const statusEl = document.getElementById("loadByUrlStatus");
+		if (participantLoadError) {
+			if (statusEl) statusEl.textContent = `Failed to load the v5 participant list: ${participantLoadError.message}`;
+			return;
+		}
 		const allIds = parseIdList(idsInput?.value);
 
 		if (allIds.length === 0) {
@@ -2454,7 +2268,6 @@ window.sdk = Object.assign(window.sdk ?? {}, {
 	populateConditionSelect,
 	onParticipantsSizeChange: window.onParticipantsSizeChange,
 	onParticipantsConditionSearch: window.onParticipantsConditionSearch,
-	onParticipantsModeChange: window.onParticipantsModeChange,
 	onPgsSelectionChange: window.onPgsSelectionChange,
 });
-//# sourceMappingURL=displayUsers-CCYiKoPG.mjs.map
+//# sourceMappingURL=displayUsers-ByQUY4FC.mjs.map

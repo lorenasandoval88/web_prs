@@ -1,5 +1,6 @@
 import { hclust_plot } from "../sdk/clustSdk.js";
 import d3ToPng from "d3-svg-to-png";
+import { getScoringMethod, loadFastImputeModel } from "./scoringMethod.js";
 
 // clust.js adds the PRS Clustering tab for your PRS app.
 //
@@ -35,7 +36,51 @@ const NON_EUCLIDEAN_TITLE = 'Disabled with Ward linkage — Ward only retains it
 
 // Small-matrix guard message: pairwise distances need at least 2 jointly
 // observed values, so clustering either axis requires at least a 2 × 2 matrix.
-const MIN_MATRIX_TITLE = 'Clustering requires at least 2 users and 2 models (a 2 × 2 PRS matrix).';
+const minMatrixTitle = () => `Clustering requires at least 2 users and 2 ${clusterWording().columns} (a 2 × 2 matrix).`;
+
+// FastImpute PRS313 model, loaded by renderCluster() while that scoring method is active.
+let imputedModel = null;
+// How many of the model's variants are left out of the matrix (see clusterResults()).
+let imputedConstantVariants = 0;
+
+const imputedMode = () => getScoringMethod() === 'fastimpute';
+
+/**
+ * Results the tab clusters, in the flat { userId, userName, pgsId, PRS } shape that
+ * pivotPrsResults() expects.
+ *
+ * Raw score: window.prsResults, one entry per genome and model.
+ *
+ * FastImpute PRS313: there is a single model, so genomes are clustered on the per-variant
+ * effect-allele dosages behind the score instead (observed calls and imputed dosages). Each
+ * entry is one genome and one variant, with "chrom:pos" standing in for the PGS id and the
+ * dosage for the PRS. Variants on which every genome has the same dosage say nothing about
+ * how genomes differ and are left out.
+ */
+function clusterResults() {
+  if (!imputedMode()) return window.prsResults;
+  const scored = (window.prsImputedResults ?? []).filter(r => r.status === 'scored');
+  imputedConstantVariants = 0;
+  if (!scored.length || !imputedModel) return [];
+  const entries = [];
+  imputedModel.targets.forEach((t, k) => {
+    if (scored.length > 1 && scored.every(r => r.dosages[k] === scored[0].dosages[k])) {
+      imputedConstantVariants++;
+      return;
+    }
+    for (const r of scored) {
+      entries.push({ userId: r.userId, userName: r.userName, pgsId: `${t.chrom}:${t.pos}`, PRS: r.dosages[k] });
+    }
+  });
+  return entries;
+}
+
+/** Words for the matrix columns and values under the active scoring method. */
+function clusterWording() {
+  return imputedMode()
+    ? { columns: 'variants', column: 'variant', columnsTitle: 'Variants', columnsBadge: 'PRS313 variants', value: 'dosage', rawScale: 'Raw dosage', rawValue: 'effect-allele dosage (0 to 2)', zValue: 'z-score of dosage (standardized per variant)', loadMore: 'genomes (tab 1)', file: 'prs313_dosage_matrix' }
+    : { columns: 'models', column: 'model', columnsTitle: 'Models', columnsBadge: 'PGS models', value: 'PRS', rawScale: 'Raw PRS', rawValue: 'raw PRS value', zValue: 'z-score of PRS (standardized per PGS column)', loadMore: 'risk models (tab 2)', file: 'prs_matrix' };
+}
 
 // Plot-only re-render machinery: the token supersedes stale renders and the
 // promise queue serializes hclust_plot calls so rapid option clicks can't
@@ -376,7 +421,7 @@ async function runRCodeInWebR() {
   const btn = document.getElementById('runRWebRBtn');
   const code = document.getElementById('webRCode')?.value ?? '';
 
-  const data = clusterCache.pivoted ?? pivotPrsResults(window.prsResults);
+  const data = clusterCache.pivoted ?? pivotPrsResults(clusterResults());
   if (!data) { alert('No PRS matrix available. Run a PRS calculation first.'); return; }
 
   if (btn) btn.disabled = true;
@@ -498,24 +543,27 @@ function updateClusterControlStates() {
 
   // Small-matrix guard: disable degenerate clustering and explain why inline
   // (title tooltips are invisible on touch devices).
+  const words = clusterWording();
   const rowsBtn = document.getElementById('clusterRowsBtn');
   if (rowsBtn) {
     rowsBtn.disabled = !canClusterRows;
-    rowsBtn.title = canClusterRows ? 'Reorder users so similar ones sit next to each other.' : MIN_MATRIX_TITLE;
+    rowsBtn.title = canClusterRows ? 'Reorder users so similar ones sit next to each other.' : minMatrixTitle();
   }
   const colsBtn = document.getElementById('clusterColsBtn');
   if (colsBtn) {
     colsBtn.disabled = !canClusterCols;
-    colsBtn.title = canClusterCols ? 'Reorder models so similar ones sit next to each other.' : MIN_MATRIX_TITLE;
+    colsBtn.title = canClusterCols ? `Reorder ${words.columns} so similar ones sit next to each other.` : minMatrixTitle();
   }
   const clusterByHint = document.getElementById('clusterByHint');
   if (clusterByHint) {
     const hint = !enoughUsers && !enoughModels
-      ? 'Clustering needs at least 2 users and 2 models — load more genomes (tab 1) and risk models (tab 2).'
+      ? `Clustering needs at least 2 users and 2 ${words.columns} — load more genomes (tab 1)${imputedMode() ? '' : ' and risk models (tab 2)'}.`
       : !enoughUsers
         ? 'Only one user loaded — clustering needs at least a 2 × 2 matrix. Load at least 2 genomes (tab 1).'
         : !enoughModels
-          ? 'Only one model loaded — clustering needs at least a 2 × 2 matrix. Select at least 2 risk models (tab 2).'
+          ? (imputedMode()
+            ? 'Fewer than 2 variants differ between these genomes — clustering needs at least a 2 × 2 matrix.'
+            : 'Only one model loaded — clustering needs at least a 2 × 2 matrix. Select at least 2 risk models (tab 2).')
           : '';
     clusterByHint.textContent = hint;
     clusterByHint.style.display = hint ? '' : 'none';
@@ -537,7 +585,7 @@ function updateClusterControlStates() {
   }
 
   const caption = document.getElementById('clusterLegendCaption');
-  if (caption) caption.textContent = `Heatmap color = ${normalize ? 'z-score of PRS (standardized per PGS column)' : 'raw PRS value'} · gray = missing · drag to zoom — “Reset zoom” restores the full view.`;
+  if (caption) caption.textContent = `Heatmap color = ${normalize ? words.zValue : words.rawValue} · gray = missing · drag to zoom — “Reset zoom” restores the full view.`;
 
   // Inline hint under the distance group explaining why buttons are disabled
   // (title tooltips are invisible on touch devices).
@@ -591,8 +639,9 @@ function schedulePlotRender() {
 async function drawClusterPlot() {
   const pivoted = clusterCache.pivoted;
   if (!pivoted || !document.getElementById('clusterPlotMount')) return;
-  const pgsIds = clusterCache.pgsIds ?? getUniquePgsIds(window.prsResults);
+  const pgsIds = clusterCache.pgsIds ?? getUniquePgsIds(clusterResults());
   const { clusterRows, clusterCols, clusterMethod, clusterDistance, normalize, plotSize } = getClusterOptions();
+  const words = clusterWording();
 
   // ClustJS validates pairwise distances even when both cluster toggles are
   // off, and any axis pair needs at least 2 jointly observed values — so a
@@ -603,10 +652,10 @@ async function drawClusterPlot() {
     const mount = document.getElementById('clusterPlotMount');
     mount.innerHTML = `<div class="alert alert-info my-2" style="max-width:680px;">
       <strong>Not enough data for a heatmap.</strong><br>
-      The clustering heatmap needs at least 2 users and 2 models with PRS results —
-      currently ${pivoted.length} user${pivoted.length === 1 ? '' : 's'} × ${matrixCols} model${matrixCols === 1 ? '' : 's'}.
-      Load more genomes (tab 1) or risk models (tab 2), recalculate PRS, and return here.
-      The PRS matrix can still be downloaded below.
+      The clustering heatmap needs at least 2 users and 2 ${words.columns} —
+      currently ${pivoted.length} user${pivoted.length === 1 ? '' : 's'} × ${matrixCols} ${matrixCols === 1 ? words.column : words.columns}.
+      Load more ${imputedMode() ? 'genomes (tab 1)' : 'genomes (tab 1) or risk models (tab 2)'}, recalculate PRS, and return here.
+      The matrix can still be downloaded below.
     </div>`;
     const plotBox = document.getElementById('clusterPlotBox');
     if (plotBox) plotBox.style.minHeight = '0';
@@ -618,12 +667,15 @@ async function drawClusterPlot() {
 
   // Append the reported trait to each PGS column label (plot only; downloads
   // keep raw PGS ids). Full label shows on hover; axis text is capped at 12 chars.
-  const plotDataLabeled = relabelPgsColumns(plotData, getPgsTraitMap(window.prsResults));
+  const plotDataLabeled = relabelPgsColumns(plotData, getPgsTraitMap(clusterResults()));
 
   // Grow the canvas with the matrix so dendrograms and axis labels have room
   // and aren't clipped at the plot edges, while keeping a roughly square aspect.
+  // A matrix with hundreds of columns (FastImpute variants) gets narrow cells so
+  // the plot stays a few screens wide instead of tens of thousands of pixels.
   const colCount = Object.keys(pivoted[0]).length - 1;
-  const fullWidth = Math.max(900, 120 * colCount + 400);
+  const colWidth = colCount > 40 ? 16 : 120;
+  const fullWidth = Math.max(900, colWidth * colCount + 400);
   const fullHeight = Math.max(760, 46 * pivoted.length + 320);
   // Render the plot at the selected size preset while keeping the reserved
   // area (box) unchanged: 'fit' shrinks to the visible width (no horizontal
@@ -686,8 +738,17 @@ async function renderCluster() {
   const clusterContainer = document.getElementById(clusterContainerId);
   if (!clusterContainer) return;
 
+  // FastImpute results are clustered on per-variant dosages, which needs the model's
+  // variant list (already in memory once a FastImpute calculation has run).
+  const hasImputedResults = (window.prsImputedResults ?? []).some(r => r.status === 'scored');
+  if (imputedMode() && hasImputedResults && !imputedModel) {
+    try { imputedModel = await loadFastImputeModel(); }
+    catch (e) { console.error('[PRS Clustering] FastImpute model load error:', e); }
+  }
+  const results = clusterResults();
+
   // Check cache validity
-  const currentHash = hashPrsResults(window.prsResults);
+  const currentHash = `${getScoringMethod()}:${hashPrsResults(results)}`;
   const cacheValid = isCacheValid(currentHash);
 
   // Show loading state immediately if we need to compute (not cached)
@@ -715,9 +776,9 @@ async function renderCluster() {
     pgsIds = clusterCache.pgsIds;
     userIds = clusterCache.userIds;
   } else {
-    pivoted = pivotPrsResults(window.prsResults);
-    pgsIds = getUniquePgsIds(window.prsResults);
-    userIds = getUniqueUserIds(window.prsResults);
+    pivoted = pivotPrsResults(results);
+    pgsIds = getUniquePgsIds(results);
+    userIds = getUniqueUserIds(results);
     // Update cache
     clusterCache.prsResultsHash = currentHash;
     clusterCache.pivoted = pivoted;
@@ -728,11 +789,12 @@ async function renderCluster() {
   // Show message if no PRS results available
   if (pivoted === null) {
     clusterContainer.innerHTML = `<div class="alert alert-info">
-        <strong>No PRS results available.</strong><br>
+        <strong>No ${imputedMode() ? 'FastImpute PRS313' : 'PRS'} results available.</strong><br>
         Please go to the <strong>Calculate PRS</strong> tab first and run a PRS calculation. <a href="#" onclick="document.querySelector('.tablinks[onclick*=PRS]').click(); return false;">Go to Calculate PRS →</a>
     </div>`;
     return;
   }
+  const words = clusterWording();
 
   // Get current clustering options (preserve state across re-renders)
   const { clusterRows, clusterCols, canClusterRows, canClusterCols, clusterMethod, clusterDistance, normalize, plotSize } = getClusterOptions();
@@ -746,13 +808,17 @@ async function renderCluster() {
   const nonEuclidean = clusterDistance !== 'euclidean';
   const wardTitle = WARD_TITLE;
   const nonEuclideanTitle = NON_EUCLIDEAN_TITLE;
-  const traitCount = new Set(Object.values(getPgsTraitMap(window.prsResults))).size;
+  const traitCount = new Set(Object.values(getPgsTraitMap(results))).size;
+  const imputedNote = imputedMode()
+    ? `<p class="small text-muted mb-2">FastImpute PRS313 gives one score per genome, so this view clusters genomes on the effect-allele dosages of the PRS313 variants behind that score: observed calls and imputed dosages.${imputedConstantVariants ? ` ${imputedConstantVariants} of ${imputedModel.targets.length} variants have the same dosage in every genome and are left out.` : ''} To cluster raw-score results across models, switch the scoring method to <em>Raw score</em>.</p>`
+    : '';
 
   clusterContainer.innerHTML = `
     <div id="clusterSectionA">
+    ${imputedNote}
     <div class="d-flex align-items-baseline flex-wrap gap-2 mb-2">
       <span class="badge bg-light text-dark border">${pivoted.length} users</span>
-      <span class="badge bg-light text-dark border">${Object.keys(pivoted[0]).length - 1} PGS models</span>
+      <span class="badge bg-light text-dark border">${Object.keys(pivoted[0]).length - 1} ${words.columnsBadge}</span>
       ${traitCount > 0 ? `<span class="badge bg-light text-dark border">${traitCount} trait${traitCount === 1 ? '' : 's'}</span>` : ''}
     </div>
 
@@ -762,8 +828,8 @@ async function renderCluster() {
           <div>
             <div class="ctl-label">Cluster by</div>
             <div class="seg-group" role="group" aria-label="Cluster by">
-              <button id="clusterRowsBtn" class="seg-btn ${clusterRows ? 'active' : ''}" aria-pressed="${clusterRows}" ${canClusterRows ? '' : 'disabled'} title="${canClusterRows ? 'Reorder users so similar ones sit next to each other.' : MIN_MATRIX_TITLE}">Users</button>
-              <button id="clusterColsBtn" class="seg-btn ${clusterCols ? 'active' : ''}" aria-pressed="${clusterCols}" ${canClusterCols ? '' : 'disabled'} title="${canClusterCols ? 'Reorder models so similar ones sit next to each other.' : MIN_MATRIX_TITLE}">Models</button>
+              <button id="clusterRowsBtn" class="seg-btn ${clusterRows ? 'active' : ''}" aria-pressed="${clusterRows}" ${canClusterRows ? '' : 'disabled'} title="${canClusterRows ? 'Reorder users so similar ones sit next to each other.' : minMatrixTitle()}">Users</button>
+              <button id="clusterColsBtn" class="seg-btn ${clusterCols ? 'active' : ''}" aria-pressed="${clusterCols}" ${canClusterCols ? '' : 'disabled'} title="${canClusterCols ? `Reorder ${words.columns} so similar ones sit next to each other.` : minMatrixTitle()}">${words.columnsTitle}</button>
             </div>
           </div>
           <div>
@@ -786,8 +852,8 @@ async function renderCluster() {
           <div>
             <div class="ctl-label">Scale</div>
             <div class="seg-group" role="group" aria-label="Scale">
-              <button id="clusterScaleRaw" class="seg-btn ${!normalize ? 'active' : ''}" aria-pressed="${!normalize}" title="Use PRS values exactly as calculated.">Raw PRS</button>
-              <button id="clusterScaleZ" class="seg-btn ${normalize ? 'active' : ''}" aria-pressed="${normalize}" title="Standardize each PGS column so no single model dominates by scale.">Z-score</button>
+              <button id="clusterScaleRaw" class="seg-btn ${!normalize ? 'active' : ''}" aria-pressed="${!normalize}" title="Use ${words.value} values exactly as calculated.">${words.rawScale}</button>
+              <button id="clusterScaleZ" class="seg-btn ${normalize ? 'active' : ''}" aria-pressed="${normalize}" title="Standardize each column so no single ${words.column} dominates by scale.">Z-score</button>
             </div>
           </div>
         </div>
@@ -797,7 +863,7 @@ async function renderCluster() {
     </div>
 
     <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
-      <span id="clusterLegendCaption" class="small text-muted">Heatmap color = ${normalize ? 'z-score of PRS (standardized per PGS column)' : 'raw PRS value'} · gray = missing · drag to zoom — “Reset zoom” restores the full view.</span>
+      <span id="clusterLegendCaption" class="small text-muted">Heatmap color = ${normalize ? words.zValue : words.rawValue} · gray = missing · drag to zoom — “Reset zoom” restores the full view.</span>
       <div class="ms-auto d-flex align-items-center gap-2">
         <div class="seg-group" role="group" aria-label="Plot size">
           <button id="clusterSizeFit" class="seg-btn ${plotSize === 'fit' ? 'active' : ''}" aria-pressed="${plotSize === 'fit'}" title="Shrink the plot to the visible width (no horizontal scrolling).">Fit width</button>
@@ -823,7 +889,7 @@ async function renderCluster() {
           <button id="downloadPrsCsvBtn" class="btn btn-outline-secondary btn-sm"><i class="fa fa-download me-1" aria-hidden="true"></i>Matrix CSV</button>
         </div>
         <div class="form-text small mt-2">
-          JSON and CSV use the ClustJS-compatible format: one row object per user with a <code>label</code> field and one field per PGS ID. The rendered heatmap can be downloaded as PNG from the button above the plot.
+          JSON and CSV use the ClustJS-compatible format: one row object per user with a <code>label</code> field and one field per ${imputedMode() ? 'variant (<code>chromosome:position</code>, GRCh37)' : 'PGS ID'}. The rendered heatmap can be downloaded as PNG from the button above the plot.
         </div>
       </div>
     </div>
@@ -890,14 +956,14 @@ pheatmap(prs_scaled,
 
   // Download PRS matrix as JSON (ClustJS-compatible)
   document.getElementById('downloadPrsMatrixBtn').onclick = () => {
-    const data = clusterCache.pivoted ?? pivotPrsResults(window.prsResults);
+    const data = clusterCache.pivoted ?? pivotPrsResults(clusterResults());
     if (!data) { alert('No PRS matrix available. Run a PRS calculation first.'); return; }
     const json = JSON.stringify(data, null, 2);
     const blob = new Blob([json], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'prs_matrix.json';
+    a.download = `${clusterWording().file}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -1019,9 +1085,9 @@ pheatmap(prs_scaled,
   const downloadPrsCsvBtn = document.getElementById('downloadPrsCsvBtn');
   if (downloadPrsCsvBtn) {
     downloadPrsCsvBtn.onclick = () => {
-      const data = clusterCache.pivoted ?? pivotPrsResults(window.prsResults);
+      const data = clusterCache.pivoted ?? pivotPrsResults(clusterResults());
       if (!data) { alert('No PRS matrix available.'); return; }
-      downloadMatrixAsCsv(data, `prs_matrix_${data.length}users.csv`);
+      downloadMatrixAsCsv(data, `${clusterWording().file}_${data.length}users.csv`);
     };
   }
 

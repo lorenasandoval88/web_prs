@@ -3,6 +3,8 @@
  * Plotly-based visualizations for PRS calculation results
  */
 import localforage from "localforage";
+import { getScoringMethod } from "./scoringMethod.js";
+import { renderImputedInspect } from "./inspectImputed.js";
 
 /**
  * Clear genome/23andMe cache (Genome:23andMe-txt-* keys only, not metadata)
@@ -1214,6 +1216,20 @@ function plotResultByIndex(index, validResults) {
 }
 
 function renderPlotPRS() {
+    // Each scoring method has its own view; show the one for the active method.
+    const rawDiv = document.getElementById('rawInspectDiv');
+    const imputedDiv = document.getElementById('imputedInspectDiv');
+    const imputed = getScoringMethod() === 'fastimpute';
+    if (rawDiv) rawDiv.style.display = imputed ? 'none' : '';
+    if (imputedDiv) imputedDiv.style.display = imputed ? '' : 'none';
+    if (imputed) {
+        renderImputedInspect(imputedDiv).catch((err) => {
+            console.error('Error rendering FastImpute inspection:', err);
+            if (imputedDiv) imputedDiv.innerHTML = `<div class="alert alert-danger"><strong>Error rendering FastImpute results:</strong> ${err.message}</div>`;
+        });
+        return;
+    }
+
     const errorDiv = document.getElementById('errorDiv');
     const plotDiv = document.getElementById('plotAllMatchByEffectDiv');
     const tableDiv = document.getElementById('tabulateAllMatchByEffectDiv');

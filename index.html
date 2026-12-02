@@ -90,6 +90,10 @@
                     <h3>Inspect Individual PRS Results</h3>
                     <p>Visualize PRS calculation results by matched allele counts.</p>
                     <hr class="my-3" />
+                    <!-- FastImpute PRS313 view (filled by inspectImputed.js while that method is active) -->
+                    <div id="imputedInspectDiv" style="display:none;"></div>
+                    <!-- Raw-score view -->
+                    <div id="rawInspectDiv">
                     <div id="errorDiv" class="text-danger small mb-2"></div>
                     <div id="inspectFilesDiv" style="display:none;" class="mb-3"></div>
                     <h5 id="pieChartHeading" style="display:none;">Effect-Weight Contribution: Matched vs. Unmatched</h5>
@@ -99,6 +103,7 @@
                     <div id="tabulateAllMatchByEffectDiv"></div>
                     <hr id="plotPrsHr" style="display:none;" />
                     <div id="plotAllMatchByEffectDiv" style="width:100%;"></div>
+                    </div>
                 </div>
 
                 <!-- Cluster tab (placeholder) ---------------------------------->
@@ -281,7 +286,7 @@
                         <div class="tab-pane fade" id="pane-upload" role="tabpanel" aria-labelledby="tab-upload">
                             <div class="d-flex flex-column" style="max-width:640px;">
                                     <h5 class="card-title">Upload Local Files</h5>
-                                    <p class="card-text text-muted small flex-grow-1">Upload your own raw 23andMe export file(s) directly from your device. Up to 5 files accepted.</p>
+                                    <p class="card-text text-muted small flex-grow-1">Upload your own raw 23andMe export file(s) directly from your device. Pick up to 5 files at a time (hold Ctrl or Shift to select several), and upload again to add more.</p>
                                     <button id="my23Btn" class="btn btn-primary btn-sm mb-2">Upload Local 23andMe Files</button>
                                     <input type="file" id="my23FileInput" accept=".txt,.csv" multiple style="display: none;" />
                                     <div id="my23Progress" class="progress mb-2" style="height:6px; display:none;">
@@ -289,6 +294,7 @@
                                             style="width:0%; transition:width .15s linear;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                     <div id="my23Status" class="small text-muted"></div>
+                                    <div id="my23UploadedList" class="small mt-1"></div>
                                     <p class="small text-muted mt-2 mb-2"><i class="fa fa-lock me-1"></i>Files are processed locally in your browser and are never uploaded to a server.</p>
                                     <button id="clearUploadedBtn" class="btn btn-outline-danger btn-sm mt-auto btn-cache" style="display:none;width:fit-content;" onclick="window.clearUploadedFiles && window.clearUploadedFiles()">Unselect Uploaded Files</button>
                             </div>

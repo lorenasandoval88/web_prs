@@ -1,4 +1,4 @@
-import { e as loadSavedPrs313, p as parse23Txt, l as localforage, i as inferAncestry, h as ancestryText, j as get23Txt, k as ancestryCellHtml, m as ancestryFor, A as ANCESTRY_HELP, N as NOTEBOOKS } from '../app.mjs';
+import { e as loadSavedPrs313, p as parse23Txt, l as localforage, i as inferAncestry, h as ancestryFor, j as ancestryText, k as get23Txt, m as ancestryCellHtml, A as ANCESTRY_HELP, N as NOTEBOOKS } from '../app.mjs';
 
 // console.log("displayUsers.js loaded")
 
@@ -444,6 +444,7 @@ function updateGlobalSelectionCount() {
 
 	// Mirror the Example-users table for the current selection in the PRS tab
 	renderSelectedUsersTable();
+	renderUploadedFilesList();
 
 	// console.log(`Selection updated: ${selectedUserIds.size} user(s)`, Array.from(selectedUserIds));
 }
@@ -1968,6 +1969,7 @@ if (my23Btn && my23FileInput) {
 		if (my23Status) my23Status.textContent = `Reading ${files.length} file(s)...`;
 		setUploadProgress(0);
 
+		// Problems in this batch only. Files that load are listed by renderUploadedFilesList().
 		const messages = [];
 		const added = []; // uploads accepted into the selection: { userId, parsed }
 
@@ -2041,7 +2043,6 @@ if (my23Btn && my23FileInput) {
 					selectedUserIds.add(userId);
 					selectedUsersMap.set(userId, user);
 					updateGlobalSelectionCount();
-					messages.push(`✓ ${file.name}: ${parsed.dt.length.toLocaleString()} variants added.`);
 					added.push({ userId, parsed });
 				} else {
 					messages.push(`⚠ ${file.name}: max selection (${MAX_SELECTION}) reached.`);
@@ -2068,15 +2069,39 @@ if (my23Btn && my23FileInput) {
 		my23FileInput.value = "";
 
 		// Infer the reference ancestry group of each uploaded genome. The files are already
-		// selected and usable; this only fills in the Ancestry column as results arrive.
-		for (const { userId, parsed } of added) {
-			if (my23Status) my23Status.innerHTML = [...messages, `Inferring ancestry for ${escapeHtml(userId)}… (the first run downloads the classifier, about 20 MB)`].join('<br>');
-			const ancestry = await inferAncestry(userId, parsed);
-			messages.push(`${ancestry.status === 'classified' ? '✓' : '⚠'} ${escapeHtml(userId)}: ancestry ${escapeHtml(ancestryText(ancestry))}.`);
-			if (my23Status) my23Status.innerHTML = messages.join('<br>');
-		}
+		// selected and usable; the uploaded-files list fills in as results arrive.
+		await Promise.all(added.map(({ userId, parsed }) => inferAncestry(userId, parsed)));
 	});
 }
+
+/**
+ * List every uploaded file in the selection with its variant count and ancestry group.
+ * The status line above only reports the batch in progress, so without this list files
+ * added in an earlier upload would no longer be visible on the Upload tab.
+ */
+function renderUploadedFilesList() {
+	const el = document.getElementById("my23UploadedList");
+	if (!el) return;
+	const uploads = Array.from(selectedUsersMap.values()).filter(u => u.dataSource === "file Upload");
+	if (!uploads.length) {
+		el.innerHTML = "";
+		return;
+	}
+	const items = uploads.map((u) => {
+		const variants = u._parsed?.dt?.length ?? 0;
+		const ancestry = ancestryFor(u);
+		const ancestryNote = !ancestry
+			? ""
+			: ancestry.status === "running"
+				? ", ancestry being inferred (the first run downloads the classifier, about 20 MB)"
+				: `, ancestry ${ancestryText(ancestry)}`;
+		return `<li>${escapeHtml(u.fileName ?? u.id)} <span class="text-muted">— ${variants.toLocaleString()} variants${escapeHtml(ancestryNote)}</span></li>`;
+	}).join("");
+	el.innerHTML = `
+		<div class="fw-semibold">${uploads.length} uploaded file${uploads.length === 1 ? "" : "s"} selected <span class="text-muted fw-normal">(${selectedUserIds.size} of ${MAX_SELECTION} files selected in total)</span></div>
+		<ul class="mb-0 ps-3">${items}</ul>`;
+}
+document.addEventListener("ancestrychange", renderUploadedFilesList);
 
 // --- Option D: Load by list of IDs (URLs looked up from curated list) ---
 const loadByUrlBtn = document.getElementById("loadByUrlBtn");
@@ -2290,4 +2315,4 @@ window.sdk = Object.assign(window.sdk ?? {}, {
 	onParticipantsConditionSearch: window.onParticipantsConditionSearch,
 	onPgsSelectionChange: window.onPgsSelectionChange,
 });
-//# sourceMappingURL=displayUsers-D70pLiu9.mjs.map
+//# sourceMappingURL=displayUsers-CtIyktQA.mjs.map

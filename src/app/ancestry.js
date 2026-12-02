@@ -14,6 +14,8 @@ let savedByFile = null;
 let classifierPromise = null;
 // Ancestry inferred in this session, by user id (an upload's id is its file name).
 const inferredById = new Map();
+// Classifications run one at a time, even when uploads overlap.
+let classificationQueue = Promise.resolve();
 
 /** Load the saved PGP results once. Resolves to null when the file cannot be read. */
 function loadSavedPrs313() {
@@ -144,7 +146,9 @@ async function inferAncestry(userId, genome) {
 	const announce = () => document.dispatchEvent(new CustomEvent("ancestrychange", { detail: { userId } }));
 	inferredById.set(userId, { source: "inferred", status: "running" });
 	announce();
-	const result = await classifyGenome(genome);
+	const turn = classificationQueue.then(() => classifyGenome(genome));
+	classificationQueue = turn;
+	const result = await turn;
 	inferredById.set(userId, result);
 	announce();
 	return result;

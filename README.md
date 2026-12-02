@@ -20,7 +20,7 @@ The app is organized as five numbered steps:
 4. **Inspect Individual PRS Results.** See which variants matched and how much of each model's effect weight they cover.
 5. **Cluster PRS Results.** Compare genomes and models in a clustered heatmap.
 
-Steps 4 and 5 work on raw-score results.
+Steps 4 and 5 work for both scoring methods and show the results of the active one. With FastImpute PRS313 there is one score per genome, so step 5 clusters genomes on the per-variant dosages behind the score.
 
 The **Download QR Code** button in the header saves a PNG that links to the live app.
 

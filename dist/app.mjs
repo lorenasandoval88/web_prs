@@ -23789,9 +23789,10 @@ function getClusterOptions() {
     clusterMethod: window.clusterOptions?.clusterMethod ?? 'complete',
     clusterDistance: window.clusterOptions?.clusterDistance ?? 'euclidean',
     // Values that are clustered and shown: 'z' (z-score per column), 'raw' (as calculated)
-    // or, for FastImpute results only, 'effect' (effect weight × dosage).
-    scale: imputedMode() && window.clusterOptions?.effect
-      ? 'effect'
+    // or, for FastImpute results only, 'effect' (effect weight × dosage). Each scoring
+    // method keeps its own choice.
+    scale: imputedMode()
+      ? (window.clusterOptions?.imputedScale ?? 'z')
       : ((window.clusterOptions?.normalize ?? true) ? 'z' : 'raw'),
     plotSize: window.clusterOptions?.plotSize ?? 'default', // 'fit' | 'default' (80%) | 'full' (100%)
   };
@@ -24380,10 +24381,11 @@ pheatmap(prs_scaled,
   };
 
   // Values handlers: raw, z-score and (FastImpute only) effect
-  document.getElementById('clusterScaleRaw').onclick = () => applyOptionChange({ normalize: false, effect: false });
-  document.getElementById('clusterScaleZ').onclick = () => applyOptionChange({ normalize: true, effect: false });
+  const setScale = (scale) => applyOptionChange(imputedMode() ? { imputedScale: scale } : { normalize: scale === 'z' });
+  document.getElementById('clusterScaleRaw').onclick = () => setScale('raw');
+  document.getElementById('clusterScaleZ').onclick = () => setScale('z');
   const effectBtn = document.getElementById('clusterScaleEffect');
-  if (effectBtn) effectBtn.onclick = () => applyOptionChange({ effect: true });
+  if (effectBtn) effectBtn.onclick = () => setScale('effect');
 
   // Wire PRS matrix CSV download
   const downloadPrsCsvBtn = document.getElementById('downloadPrsCsvBtn');

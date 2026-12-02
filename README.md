@@ -20,7 +20,7 @@ The app is organized as five numbered steps:
 4. **Inspect Individual PRS Results.** See which variants matched and how much of each model's effect weight they cover.
 5. **Cluster PRS Results.** Compare genomes and models in a clustered heatmap.
 
-Steps 4 and 5 work for both scoring methods and show the results of the active one. With FastImpute PRS313 there is one score per genome, so step 5 clusters genomes on the per-variant dosages behind the score.
+Steps 4 and 5 work for both scoring methods and show the results of the active one. With FastImpute PRS313 there is one score per genome, so step 5 clusters genomes on the PRS313 variants behind the score. It can show and cluster the dosages (0 to 2), their z-scores, or each variant's contribution to the score (effect weight × dosage).
 
 The **Download QR Code** button in the header saves a PNG that links to the live app.
 
@@ -55,7 +55,7 @@ $$\text{PRS}_i = \sum_{j} G_{ij} \cdot w_j$$
 
 Weights and `weight_type` are used as reported by the PGS Catalog. Unmatched variants are not imputed. Results include match and weight-coverage statistics; scores should be compared only within the same model.
 
-PRS results are cached in the browser. Use **Clear Cache** in the Calculate PRS step after changing the scoring code.
+Raw-score PRS results are cached in the browser. Use **Clear Cache** in the Calculate PRS step after changing the scoring code.
 
 ### FastImpute PRS313
 
@@ -64,9 +64,10 @@ The **FastImpute PRS313** method scores PRS313 ([PGS000004](https://www.pgscatal
 - The models are the pooled set, trained on 2,003 reference samples from the 1000 Genomes Project. They run in the browser from [`data/fastimpute_prs313_pooled.json`](data/fastimpute_prs313_pooled.json).
 - Files must be 23andMe v5 on GRCh37. A file is not scored when fewer than 90% of the variants the models read have a usable call.
 - Scores are raw. Group-specific models and ancestry adjustment are not included.
+- Results are kept for the session only. Imputation runs again each time **Calculate PRS** is clicked (about half a second per genome), the Inspect and Cluster steps reuse the results, and a page reload clears them.
 - For PGP participants the results also show the score saved by the cloud run and, for the 63 participants that have one, the score from Michigan Imputation Server dosages. Both come from [`data/pgp_v5_prs313_saved.json`](data/pgp_v5_prs313_saved.json).
 
-Both data files are built from the cloud run outputs by [`scripts/build-prs313-data.mjs`](scripts/build-prs313-data.mjs). `npm test` checks that the scoring code reproduces the saved cloud scores for four bundled genomes and refuses a v4 file.
+Both data files are built from the cloud run outputs by [`scripts/build-prs313-data.mjs`](scripts/build-prs313-data.mjs). `npm test` checks that the scoring code reproduces the saved cloud scores for four bundled genomes and refuses a file that lacks most of the variants the models read.
 
 ### Ancestry group
 

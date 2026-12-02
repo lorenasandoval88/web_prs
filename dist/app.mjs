@@ -23282,6 +23282,9 @@ let imputedConstantVariants = 0;
 
 const imputedMode = () => getScoringMethod() === 'fastimpute';
 
+/** Matrix column name of a PRS313 variant. */
+const variantKey = (t) => `${t.chrom}:${t.pos}`;
+
 /**
  * Results the tab clusters, in the flat { userId, userName, pgsId, PRS } shape that
  * pivotPrsResults() expects.
@@ -23306,17 +23309,56 @@ function clusterResults() {
       return;
     }
     for (const r of scored) {
-      entries.push({ userId: r.userId, userName: r.userName, pgsId: `${t.chrom}:${t.pos}`, PRS: r.dosages[k] });
+      entries.push({ userId: r.userId, userName: r.userName, pgsId: variantKey(t), PRS: r.dosages[k] });
     }
   });
   return entries;
 }
 
+/**
+ * Dosage matrix → score-contribution matrix: every variant column multiplied by its effect
+ * weight, so each cell is what that variant adds to (or subtracts from) the genome's score.
+ */
+function effectPivot(pivoted) {
+  const weight = new Map(imputedModel.targets.map(t => [variantKey(t), t.weight]));
+  return pivoted.map(row => {
+    const out = { label: row.label };
+    for (const key of Object.keys(row)) {
+      if (key !== 'label') out[key] = row[key] * weight.get(key);
+    }
+    return out;
+  });
+}
+
+/**
+ * Blue–yellow–red colour scale with yellow fixed at zero, in the shape hclust_plot accepts
+ * (a function of the value with a domain() method). The library's own scale puts yellow
+ * halfway between the smallest and largest value, which is not zero for signed values.
+ */
+function zeroCentredColorScale(maxAbs) {
+  const blue = [69, 117, 180], yellow = [255, 255, 191], red = [215, 48, 39];
+  const scale = (value) => {
+    const t = Math.max(-1, Math.min(1, maxAbs > 0 ? value / maxAbs : 0));
+    const end = t < 0 ? blue : red;
+    const channel = (i) => Math.round(yellow[i] + (end[i] - yellow[i]) * Math.abs(t));
+    return `rgb(${channel(0)}, ${channel(1)}, ${channel(2)})`;
+  };
+  scale.domain = () => [-maxAbs, 0, maxAbs];
+  return scale;
+}
+
 /** Words for the matrix columns and values under the active scoring method. */
 function clusterWording() {
   return imputedMode()
-    ? { columns: 'variants', column: 'variant', columnsTitle: 'Variants', columnsBadge: 'PRS313 variants', value: 'dosage', rawScale: 'Raw dosage', rawValue: 'effect-allele dosage (0 to 2)', zValue: 'z-score of dosage (standardized per variant)', loadMore: 'genomes (tab 1)', file: 'prs313_dosage_matrix' }
-    : { columns: 'models', column: 'model', columnsTitle: 'Models', columnsBadge: 'PGS models', value: 'PRS', rawScale: 'Raw PRS', rawValue: 'raw PRS value', zValue: 'z-score of PRS (standardized per PGS column)', loadMore: 'risk models (tab 2)', file: 'prs_matrix' };
+    ? { columns: 'variants', column: 'variant', columnsTitle: 'Variants', columnsBadge: 'PRS313 variants', value: 'dosage', scaleLabel: 'Values', rawScale: 'Dosage 0–2', rawValue: 'effect-allele dosage (0 to 2)', zValue: 'z-score of dosage (standardized per variant)', effectValue: 'effect weight × dosage (what each variant adds to the score)', loadMore: 'genomes (tab 1)', file: 'prs313_dosage_matrix' }
+    : { columns: 'models', column: 'model', columnsTitle: 'Models', columnsBadge: 'PGS models', value: 'PRS', scaleLabel: 'Scale', rawScale: 'Raw PRS', rawValue: 'raw PRS value', zValue: 'z-score of PRS (standardized per PGS column)', loadMore: 'risk models (tab 2)', file: 'prs_matrix' };
+}
+
+/** Legend caption for the values being clustered and shown. */
+function scaleCaption(scale) {
+  const words = clusterWording();
+  const value = scale === 'effect' ? words.effectValue : scale === 'z' ? words.zValue : words.rawValue;
+  return `Heatmap color = ${value} · gray = missing · drag to zoom — “Reset zoom” restores the full view.`;
 }
 
 // Plot-only re-render machinery: the token supersedes stale renders and the
@@ -23746,7 +23788,11 @@ function getClusterOptions() {
     enoughModels,
     clusterMethod: window.clusterOptions?.clusterMethod ?? 'complete',
     clusterDistance: window.clusterOptions?.clusterDistance ?? 'euclidean',
-    normalize: window.clusterOptions?.normalize ?? true,
+    // Values that are clustered and shown: 'z' (z-score per column), 'raw' (as calculated)
+    // or, for FastImpute results only, 'effect' (effect weight × dosage).
+    scale: imputedMode() && window.clusterOptions?.effect
+      ? 'effect'
+      : ((window.clusterOptions?.normalize ?? true) ? 'z' : 'raw'),
     plotSize: window.clusterOptions?.plotSize ?? 'default', // 'fit' | 'default' (80%) | 'full' (100%)
   };
 }
@@ -23756,7 +23802,7 @@ function getClusterOptions() {
  * place, so option clicks don't need to rebuild the whole panel.
  */
 function updateClusterControlStates() {
-  const { clusterRows, clusterCols, canClusterRows, canClusterCols, enoughUsers, enoughModels, clusterMethod, clusterDistance, normalize, plotSize } = getClusterOptions();
+  const { clusterRows, clusterCols, canClusterRows, canClusterCols, enoughUsers, enoughModels, clusterMethod, clusterDistance, scale, plotSize } = getClusterOptions();
   const setActive = (id, active) => {
     const btn = document.getElementById(id);
     if (!btn) return;
@@ -23772,8 +23818,9 @@ function updateClusterControlStates() {
   setActive('clusterDistEuclidean', clusterDistance === 'euclidean');
   setActive('clusterDistManhattan', clusterDistance === 'manhattan');
   setActive('clusterDistCosine', clusterDistance === 'cosine');
-  setActive('clusterScaleRaw', !normalize);
-  setActive('clusterScaleZ', normalize);
+  setActive('clusterScaleRaw', scale === 'raw');
+  setActive('clusterScaleZ', scale === 'z');
+  setActive('clusterScaleEffect', scale === 'effect');
   setActive('clusterSizeFit', plotSize === 'fit');
   setActive('clusterSizeDefault', plotSize === 'default');
   setActive('clusterSizeFull', plotSize === 'full');
@@ -23822,7 +23869,7 @@ function updateClusterControlStates() {
   }
 
   const caption = document.getElementById('clusterLegendCaption');
-  if (caption) caption.textContent = `Heatmap color = ${normalize ? words.zValue : words.rawValue} · gray = missing · drag to zoom — “Reset zoom” restores the full view.`;
+  if (caption) caption.textContent = scaleCaption(scale);
 
   // Inline hint under the distance group explaining why buttons are disabled
   // (title tooltips are invisible on touch devices).
@@ -23877,7 +23924,7 @@ async function drawClusterPlot() {
   const pivoted = clusterCache.pivoted;
   if (!pivoted || !document.getElementById('clusterPlotMount')) return;
   const pgsIds = clusterCache.pgsIds ?? getUniquePgsIds(clusterResults());
-  const { clusterRows, clusterCols, clusterMethod, clusterDistance, normalize, plotSize } = getClusterOptions();
+  const { clusterRows, clusterCols, clusterMethod, clusterDistance, scale, plotSize } = getClusterOptions();
   const words = clusterWording();
 
   // ClustJS validates pairwise distances even when both cluster toggles are
@@ -23899,8 +23946,18 @@ async function drawClusterPlot() {
     return;
   }
 
-  // Apply per-PGS z-score standardization when the Z-score scale is selected.
-  const plotData = normalize ? standardizePivot(pivoted, pgsIds) : pivoted;
+  // Values to cluster and show: z-scores per column, the values as calculated, or
+  // (FastImpute only) each variant's contribution to the score.
+  let plotData = pivoted;
+  let colorScale = null;
+  if (scale === 'z') {
+    plotData = standardizePivot(pivoted, pgsIds);
+  } else if (scale === 'effect') {
+    plotData = effectPivot(pivoted);
+    // Zero is the neutral colour: blue cells lower the score, red cells raise it.
+    const maxAbs = Math.max(...plotData.flatMap(row => Object.keys(row).filter(k => k !== 'label').map(k => Math.abs(row[k]))));
+    colorScale = zeroCentredColorScale(maxAbs);
+  }
 
   // Append the reported trait to each PGS column label (plot only; downloads
   // keep raw PGS ids). Full label shows on hover; axis text is capped at 12 chars.
@@ -23927,7 +23984,9 @@ async function drawClusterPlot() {
     plotScale = 0.8;
   }
   const plotWidth = Math.round(fullWidth * plotScale);
-  const plotHeight = Math.round(fullHeight * plotScale);
+  // A matrix with hundreds of columns is far wider than tall; shrinking it to fit
+  // the width must not also flatten the rows, so its height keeps the default scale.
+  const plotHeight = Math.round(fullHeight * (colCount > 40 ? Math.max(plotScale, 0.8) : plotScale));
 
   // Bound the scroll area to the drawn plot so wide/tall matrices scroll inside
   // the box without leaving blank space underneath.
@@ -23947,6 +24006,11 @@ async function drawClusterPlot() {
       // the right edge. hclust_plot auto-computes the right margin (marginRight
       // is ignored), so legendOffsetX is the lever for legend position.
       legendOffsetX: 38,
+      // hclust_plot standardizes columns itself unless told not to; without this the
+      // raw and effect views would be clustered and drawn as z-scores.
+      scaleData: scale === 'z',
+      heatmapColorScale: colorScale,
+      tooltip_decimal: scale === 'effect' ? 3 : 2,
       clusterRows: clusterRows,
       clusterCols: clusterCols,
       clusteringMethodRows: clusterMethod,
@@ -24034,7 +24098,7 @@ async function renderCluster() {
   const words = clusterWording();
 
   // Get current clustering options (preserve state across re-renders)
-  const { clusterRows, clusterCols, canClusterRows, canClusterCols, clusterMethod, clusterDistance, normalize, plotSize } = getClusterOptions();
+  const { clusterRows, clusterCols, canClusterRows, canClusterCols, clusterMethod, clusterDistance, scale, plotSize } = getClusterOptions();
 
   // Ward linkage minimizes the increase in within-cluster sum of squared deviations
   // and only retains its minimum-variance interpretation (R's hclust ward.D2) under
@@ -24087,10 +24151,11 @@ async function renderCluster() {
             </div>
           </div>
           <div>
-            <div class="ctl-label">Scale</div>
-            <div class="seg-group" role="group" aria-label="Scale">
-              <button id="clusterScaleRaw" class="seg-btn ${!normalize ? 'active' : ''}" aria-pressed="${!normalize}" title="Use ${words.value} values exactly as calculated.">${words.rawScale}</button>
-              <button id="clusterScaleZ" class="seg-btn ${normalize ? 'active' : ''}" aria-pressed="${normalize}" title="Standardize each column so no single ${words.column} dominates by scale.">Z-score</button>
+            <div class="ctl-label">${words.scaleLabel}</div>
+            <div class="seg-group" role="group" aria-label="${words.scaleLabel}">
+              <button id="clusterScaleRaw" class="seg-btn ${scale === 'raw' ? 'active' : ''}" aria-pressed="${scale === 'raw'}" title="Use ${words.value} values exactly as calculated.">${words.rawScale}</button>
+              <button id="clusterScaleZ" class="seg-btn ${scale === 'z' ? 'active' : ''}" aria-pressed="${scale === 'z'}" title="Standardize each column so no single ${words.column} dominates by scale.">Z-score</button>
+              ${imputedMode() ? `<button id="clusterScaleEffect" class="seg-btn ${scale === 'effect' ? 'active' : ''}" aria-pressed="${scale === 'effect'}" title="Effect weight × dosage: what each variant adds to or subtracts from the score.">Effect (w × d)</button>` : ''}
             </div>
           </div>
         </div>
@@ -24100,7 +24165,7 @@ async function renderCluster() {
     </div>
 
     <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
-      <span id="clusterLegendCaption" class="small text-muted">Heatmap color = ${normalize ? words.zValue : words.rawValue} · gray = missing · drag to zoom — “Reset zoom” restores the full view.</span>
+      <span id="clusterLegendCaption" class="small text-muted">${scaleCaption(scale)}</span>
       <div class="ms-auto d-flex align-items-center gap-2">
         <div class="seg-group" role="group" aria-label="Plot size">
           <button id="clusterSizeFit" class="seg-btn ${plotSize === 'fit' ? 'active' : ''}" aria-pressed="${plotSize === 'fit'}" title="Shrink the plot to the visible width (no horizontal scrolling).">Fit width</button>
@@ -24314,9 +24379,11 @@ pheatmap(prs_scaled,
     applyOptionChange({ clusterDistance: 'cosine', clusterMethod: method });
   };
 
-  // PRS clustering scale (normalization) handlers
-  document.getElementById('clusterScaleRaw').onclick = () => applyOptionChange({ normalize: false });
-  document.getElementById('clusterScaleZ').onclick = () => applyOptionChange({ normalize: true });
+  // Values handlers: raw, z-score and (FastImpute only) effect
+  document.getElementById('clusterScaleRaw').onclick = () => applyOptionChange({ normalize: false, effect: false });
+  document.getElementById('clusterScaleZ').onclick = () => applyOptionChange({ normalize: true, effect: false });
+  const effectBtn = document.getElementById('clusterScaleEffect');
+  if (effectBtn) effectBtn.onclick = () => applyOptionChange({ effect: true });
 
   // Wire PRS matrix CSV download
   const downloadPrsCsvBtn = document.getElementById('downloadPrsCsvBtn');

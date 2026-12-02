@@ -1,5 +1,5 @@
 // FastImpute PRS313 scoring must reproduce the saved cloud run for bundled genomes that are
-// the exact files that run scored, and must refuse files the models were not built for.
+// the exact files that run scored, and must refuse files that lack most of the predictors.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -28,9 +28,14 @@ for (const [id, file] of SAME_FILE_AS_CLOUD_RUN) {
 	});
 }
 
-test("does not score a 23andMe v4 file", async () => {
-	const result = scoreFastImputePrs313(model, await parse("genome_Burnetta_Hood_v4_Full_20170616141234.txt"));
+test("does not score a file that lacks most of the predictors", async () => {
+	// Keeping one genotype row in five leaves about 20% of the predictors, well under the
+	// 90% the models need, which is how a different chip version looks to the scorer.
+	const genome = await parse("genome_LW_v5_Full_20170924182428.txt");
+	const sparse = { ...genome, dt: genome.dt.filter((_, i) => i % 5 === 0) };
+	const result = scoreFastImputePrs313(model, sparse);
 	assert.equal(result.status, "skipped");
 	assert.equal(result.score, undefined);
+	assert.ok(result.predictorCallRate < 0.3, `call rate ${result.predictorCallRate}`);
 	assert.match(result.reason, /imputation predictors/);
 });

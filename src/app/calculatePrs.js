@@ -1,12 +1,12 @@
 ﻿import { getPgsTxt, parseScore } from "../sdk/pgsSdk.js";
 import { MatchOptimized } from "../sdk/prs.js";
-import { scoreFastImputePrs313 } from "../sdk/fastImpute.js";
+import { scoreFastImpute } from "../sdk/fastImpute.js";
 // import { parsePGP23, get23Txt } from "../sdk/get23me.js";
 import { get23Txt } from "../sdk/pgpSdk.js";
 import localforage from "localforage";
 import { NOTEBOOKS } from "./notebookLinks.js";
-import { getScoringMethod, loadFastImputeModel } from "./scoringMethod.js";
-import { loadSavedPrs313, savedResultFor, ancestryFor, inferAncestry, ancestryCellHtml, ancestryText, ANCESTRY_HELP } from "./ancestry.js";
+import { getScoringMethod, getImputedModel, loadFastImputeModel } from "./scoringMethod.js";
+import { loadSavedResults, loadSavedPrs313, savedResultFor, ancestryFor, inferAncestry, ancestryCellHtml, ancestryText, ANCESTRY_HELP } from "./ancestry.js";
 console.log("calculatePrs.js loaded");
 
 
@@ -38,7 +38,12 @@ console.log("calculatePrs.js loaded");
 // Track what has been loaded
 let loadedScores = []; // parsed PGS scoring files (metadata objects)
 let loadedUsers = []; // parsed 23andMe genome data ({ user, parsed })
-let imputedResults = []; // FastImpute PRS313 results from the last imputed calculation
+let imputedResultsByModel = {}; // FastImpute results from each model's last calculation, by model id
+
+/** Results of the FastImpute model picked in the scoring-method control. */
+function activeImputedResults() {
+	return imputedResultsByModel[getImputedModel().id] ?? [];
+}
 
 const prsProgressBars = new Map();
 
@@ -146,7 +151,7 @@ async function clearPRSCache() {
 	// Reset the Calculate PRS results table and status.
 	window.prsResults = [];
 	if (window.sdk) window.sdk.prsResults = [];
-	imputedResults = [];
+	imputedResultsByModel = {};
 	window.prsImputedResults = [];
 	if (typeof window.invalidateClusterCache === "function") window.invalidateClusterCache();
 	const resultsDiv = document.getElementById("prsResultsDiv");
@@ -221,7 +226,7 @@ function resetPrsTab() {
 	window.loadedUsers = [];
 	window.prsResults = [];
 	if (window.sdk) window.sdk.prsResults = [];
-	imputedResults = [];
+	imputedResultsByModel = {};
 	window.prsImputedResults = [];
 
 	// Results-table paging/sort state.
@@ -2053,18 +2058,19 @@ if (calculatePrsBtn) {
 }
 
 /* -------------------------------------------------------------------------- *
- * FastImpute PRS313: the imputed scoring method.
- * Each genome is scored in the browser by scoreFastImputePrs313(); rows for PGP
+ * FastImpute: the imputed scoring method, for the model picked in the
+ * scoring-method control (see FASTIMPUTE_MODELS in scoringMethod.js).
+ * Each genome is scored in the browser by scoreFastImpute(); rows for PGP
  * participants also show the score saved by the cloud run and the Michigan score.
  * -------------------------------------------------------------------------- */
 
-/** Columns of the imputed results table. */
-const IMPUTED_RESULT_COLUMNS = [
+/** Columns of the imputed results table for FastImpute model `m`. */
+const imputedResultColumns = (m) => [
 	{ label: "Participant ID", help: "PGP participant identifier (or uploaded filename) of the genome this score was computed for.", cell: (r) => truncCell(r.participantId ?? r.userId) },
 	{ label: "Name", help: "Participant name from the PGP profile; often empty for anonymous participants.", cell: (r) => truncCell(r.userName) },
 	{ label: "Ancestry", help: ANCESTRY_HELP, cell: (r) => ancestryCellHtml(ancestryFor(r.user)) },
-	{ label: "FastImpute PRS313", numeric: true, help: "Sum of effect weight x effect-allele dosage over all 313 variants of PGS000004. Variants called on the chip use the call; the rest use the dosage predicted by the pooled FastImpute models. This is the raw score on the scale of the original model: it is not adjusted for ancestry and is not a risk estimate.", cell: (r) => (r.status === "scored" ? r.score.toFixed(6) : '<span class="text-muted">not scored</span>') },
-	{ label: "Observed", numeric: true, help: "Scoring variants taken from a genotype call in the file. Only the 70 variants on the model's v5 chip target list can be observed.", cell: (r) => (r.status === "scored" ? r.observedTargets : "-") },
+	{ label: `FastImpute ${m.label}`, numeric: true, help: `Sum of effect weight x effect-allele dosage over all ${m.variants} variants of ${m.pgsId}. Variants called on the chip use the call; the rest use the dosage predicted by the pooled FastImpute models. This is the raw score on the scale of the original model: it is not adjusted for ancestry and is not a risk estimate.`, cell: (r) => (r.status === "scored" ? r.score.toFixed(6) : '<span class="text-muted">not scored</span>') },
+	{ label: "Observed", numeric: true, help: `Scoring variants taken from a genotype call in the file. ${m.observedHelp}`, cell: (r) => (r.status === "scored" ? r.observedTargets : "-") },
 	{ label: "Imputed", numeric: true, help: "Scoring variants whose dosage was predicted from nearby variants on the chip.", cell: (r) => (r.status === "scored" ? r.imputedTargets : "-") },
 	{ label: "Predictors Found", numeric: true, help: "Share of the variants the imputation models read that have a usable call in this file. Files below 90% are not scored; 23andMe v5 files are typically above 98%.", cell: (r) => `${(r.predictorCallRate * 100).toFixed(1)}%` },
 	{ label: "Cloud Run", numeric: true, help: "FastImpute score saved by the cloud run for this PGP participant, for comparison with the score computed here. It was computed on the participant's PGP file; a different export of the same person can differ slightly. Blank for files that were not part of that run.", cell: (r) => (Number.isFinite(r.savedCloudScore) ? r.savedCloudScore.toFixed(6) : "-") },
@@ -2072,18 +2078,23 @@ const IMPUTED_RESULT_COLUMNS = [
 	{ label: "Note", help: "Why a file was not scored.", cell: (r) => (r.reason ? truncCell(r.reason) : "") },
 ];
 
-/** Render the imputed results table into `resultsDiv` (empty when there are no results). */
+/**
+ * Render the picked FastImpute model's results table into `resultsDiv` (empty when there
+ * are no results).
+ */
 function renderImputedResults(resultsDiv, results) {
 	if (!resultsDiv) return;
 	if (!results.length) { resultsDiv.innerHTML = ""; return; }
-	const headHtml = `<th>#</th>` + IMPUTED_RESULT_COLUMNS.map((c) => `<th>${escapeHtml(c.label)}${colHelp(c.help)}</th>`).join("");
+	const m = getImputedModel();
+	const columns = imputedResultColumns(m);
+	const headHtml = `<th>#</th>` + columns.map((c) => `<th>${escapeHtml(c.label)}${colHelp(c.help)}</th>`).join("");
 	const bodyHtml = results.map((r, i) => {
-		const cells = IMPUTED_RESULT_COLUMNS.map((c) => `<td${c.numeric ? ' class="num-cell"' : ""}>${c.cell(r)}</td>`).join("");
+		const cells = columns.map((c) => `<td${c.numeric ? ' class="num-cell"' : ""}>${c.cell(r)}</td>`).join("");
 		return `<tr><td>${i + 1}</td>${cells}</tr>`;
 	}).join("");
 	resultsDiv.innerHTML = `
 		<div class="d-flex justify-content-end gap-2 mt-3">
-			<button class="btn btn-outline-secondary btn-sm" style="font-size:0.7rem;padding:2px 6px;" title="Every result with its 313 per-variant dosages" onclick="window.downloadImputedScoresJson && window.downloadImputedScoresJson()">⬇ Full Results (JSON)</button>
+			<button class="btn btn-outline-secondary btn-sm" style="font-size:0.7rem;padding:2px 6px;" title="Every result with its ${m.variants} per-variant dosages" onclick="window.downloadImputedScoresJson && window.downloadImputedScoresJson()">⬇ Full Results (JSON)</button>
 			<button class="btn btn-outline-secondary btn-sm" style="font-size:0.7rem;padding:2px 6px;" title="The rows shown in this table" onclick="window.downloadImputedScoresCsv && window.downloadImputedScoresCsv()">⬇ Results Table (CSV)</button>
 		</div>
 		<div class="table-responsive sticky-scroll">
@@ -2092,7 +2103,7 @@ function renderImputedResults(resultsDiv, results) {
 				<tbody>${bodyHtml}</tbody>
 			</table>
 		</div>
-		<p class="small text-muted mt-2 mb-0">FastImpute PRS313 scores are raw, unadjusted reconstructions for research use. They are not clinical risk estimates.</p>`;
+		<p class="small text-muted mt-2 mb-0">FastImpute ${m.label} scores are raw, unadjusted reconstructions for research use. They are not clinical risk estimates.</p>`;
 }
 
 /** Let the browser repaint between genomes. A message task, unlike a timer, is not
@@ -2105,32 +2116,33 @@ function yieldToBrowser() {
 	});
 }
 
-/** Score the checked genomes with FastImpute PRS313 and show the results. */
+/** Score the checked genomes with the picked FastImpute model and show the results. */
 async function calculateImputedPRS() {
 	const timerStartMs = performance.now();
 	const statusEl = document.getElementById("prsResultsStatus");
 	const resultsDiv = document.getElementById("prsResultsDiv");
-	if (statusEl) statusEl.textContent = "Loading FastImpute models...";
+	const m = getImputedModel();
+	if (statusEl) statusEl.textContent = `Loading FastImpute ${m.label} models...`;
 	setProgressBar("calculate", statusEl, 0);
 
 	try {
 		const userDataForCalc = await collectUserDataForCalc(statusEl);
 		if (!userDataForCalc) return;
-		const [model] = await Promise.all([loadFastImputeModel(), loadSavedPrs313()]);
+		const [model] = await Promise.all([loadFastImputeModel(m.id), loadSavedResults(m.id), loadSavedPrs313()]);
 
 		const results = [];
 		for (const [i, userData] of userDataForCalc.entries()) {
 			if (statusEl) statusEl.textContent = `Imputing and scoring genome ${i + 1} of ${userDataForCalc.length}...`;
 			await yieldToBrowser();
 			const user = userData.user;
-			const saved = savedResultFor(user);
+			const saved = savedResultFor(user, m.id);
 			results.push({
 				userId: user.id,
 				participantId: user.participant_id ?? user.id,
 				userName: resolveUserName(user),
 				pgsId: model.pgs_id,
 				method: "fastimpute",
-				...scoreFastImputePrs313(model, userData.parsed),
+				...scoreFastImpute(model, userData.parsed),
 				savedCloudScore: saved?.fastimpute_pooled ?? null,
 				savedMichiganScore: saved?.michigan ?? null,
 				savedSourceFile: saved?.source_file ?? null,
@@ -2139,12 +2151,13 @@ async function calculateImputedPRS() {
 			setProgressBar("calculate", statusEl, ((i + 1) / userDataForCalc.length) * 100);
 		}
 
-		imputedResults = results;
-		window.prsImputedResults = results;
+		imputedResultsByModel[m.id] = results;
+		window.prsImputedResults = activeImputedResults();
 		const scored = results.filter((r) => r.status === "scored").length;
 		const elapsedSec = ((performance.now() - timerStartMs) / 1000).toFixed(2);
-		if (statusEl) statusEl.textContent = `Completed! ${elapsedSec}s. ${scored} genome(s) scored` + (scored < results.length ? `, ${results.length - scored} not scored.` : ".");
-		renderImputedResults(resultsDiv, results);
+		if (statusEl) statusEl.textContent = `Completed! ${elapsedSec}s. FastImpute ${m.label}: ${scored} genome(s) scored` + (scored < results.length ? `, ${results.length - scored} not scored.` : ".");
+		// The table shows the picked method and model, which may have changed during the run.
+		if (getScoringMethod() === "fastimpute" && getImputedModel() === m) renderImputedResults(resultsDiv, results);
 	} catch (err) {
 		console.error("calculateImputedPRS error:", err);
 		if (statusEl) statusEl.textContent = `Error: ${err.message}`;
@@ -2153,14 +2166,16 @@ async function calculateImputedPRS() {
 }
 
 /** Imputed results as plain records (no reference to the live user object). */
-function imputedResultRecords() {
-	return imputedResults.map(({ user, ...r }) => ({ ...r, ancestry: ancestryFor(user) }));
+function imputedResultRecords(results) {
+	return results.map(({ user, ...r }) => ({ ...r, ancestry: ancestryFor(user) }));
 }
 
-/** Download the imputed results with their per-variant dosages as JSON. */
+/** Download the picked model's imputed results with their per-variant dosages as JSON. */
 async function downloadImputedScoresJson() {
-	if (!imputedResults.length) { alert("No FastImpute results yet. Click \"Calculate PRS\" first."); return; }
-	const model = await loadFastImputeModel();
+	const m = getImputedModel();
+	const results = activeImputedResults();
+	if (!results.length) { alert("No FastImpute results yet. Click \"Calculate PRS\" first."); return; }
+	const model = await loadFastImputeModel(m.id);
 	const payload = {
 		method: model.name,
 		pgs_id: model.pgs_id,
@@ -2168,19 +2183,21 @@ async function downloadImputedScoresJson() {
 		genome_build: model.genome_build,
 		// Order of the `dosages` and `observed` arrays in each result.
 		targets: model.targets.map(({ row, chrom, pos, effect, other, weight, observable }) => ({ row, chrom, pos, effect, other, weight, observable })),
-		results: imputedResultRecords(),
+		results: imputedResultRecords(results),
 	};
-	triggerDownload(JSON.stringify(payload, null, 2), `fastimpute_prs313_${downloadTimestamp()}.json`, "application/json");
+	triggerDownload(JSON.stringify(payload, null, 2), `fastimpute_${m.id}_${downloadTimestamp()}.json`, "application/json");
 }
 
-/** Download the imputed results table as CSV. */
+/** Download the picked model's imputed results table as CSV. */
 function downloadImputedScoresCsv() {
-	if (!imputedResults.length) { alert("No FastImpute results yet. Click \"Calculate PRS\" first."); return; }
+	const m = getImputedModel();
+	const results = activeImputedResults();
+	if (!results.length) { alert("No FastImpute results yet. Click \"Calculate PRS\" first."); return; }
 	const headers = [
-		"Participant ID", "Name", "Ancestry", "PGS ID", "FastImpute PRS313", "Observed Variants", "Imputed Variants",
+		"Participant ID", "Name", "Ancestry", "PGS ID", `FastImpute ${m.label}`, "Observed Variants", "Imputed Variants",
 		"Predictors Found", "Cloud Run Score", "Michigan Score", "Cloud Run Source File", "Note",
 	];
-	const rows = imputedResultRecords().map((r) => [
+	const rows = imputedResultRecords(results).map((r) => [
 		r.participantId ?? r.userId ?? "",
 		r.userName ?? "",
 		ancestryText(r.ancestry),
@@ -2194,7 +2211,7 @@ function downloadImputedScoresCsv() {
 		r.savedSourceFile ?? "",
 		r.reason ?? "",
 	]);
-	triggerDownload(rowsToCsv(headers, rows), `fastimpute_prs313_${downloadTimestamp()}.csv`, "text/csv");
+	triggerDownload(rowsToCsv(headers, rows), `fastimpute_${m.id}_${downloadTimestamp()}.csv`, "text/csv");
 }
 
 window.downloadImputedScoresJson = downloadImputedScoresJson;
@@ -2207,13 +2224,15 @@ function refreshUsersTableKeepingChecks() {
 	document.querySelectorAll(".prs-user-select-cb").forEach((cb) => { if (unchecked.has(cb.value)) cb.checked = false; });
 }
 
-// Each scoring method keeps its own results; show the active method's table.
+// Each scoring method, and each FastImpute model, keeps its own results; show the active one.
 document.addEventListener("scoringmethodchange", () => {
+	// The Inspect and Cluster tabs read the picked model's results from here.
+	window.prsImputedResults = activeImputedResults();
 	const resultsDiv = document.getElementById("prsResultsDiv");
 	const statusEl = document.getElementById("prsResultsStatus");
 	if (statusEl) statusEl.textContent = "";
 	if (!resultsDiv) return;
-	if (getScoringMethod() === "fastimpute") renderImputedResults(resultsDiv, imputedResults);
+	if (getScoringMethod() === "fastimpute") renderImputedResults(resultsDiv, activeImputedResults());
 	else if (window.prsResults?.length) renderPrsResultsTable(resultsDiv, window.prsResults);
 	else resultsDiv.innerHTML = "";
 });
@@ -2221,8 +2240,8 @@ document.addEventListener("scoringmethodchange", () => {
 // Ancestry arrives asynchronously (saved assignments load, or a genome is classified).
 document.addEventListener("ancestrychange", () => {
 	refreshUsersTableKeepingChecks();
-	if (getScoringMethod() === "fastimpute" && imputedResults.length) {
-		renderImputedResults(document.getElementById("prsResultsDiv"), imputedResults);
+	if (getScoringMethod() === "fastimpute" && activeImputedResults().length) {
+		renderImputedResults(document.getElementById("prsResultsDiv"), activeImputedResults());
 	}
 });
 loadSavedPrs313().then(() => document.dispatchEvent(new CustomEvent("ancestrychange")));

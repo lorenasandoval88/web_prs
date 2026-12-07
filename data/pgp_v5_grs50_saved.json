@@ -1,0 +1,444 @@
+{
+ "schema_version": 1,
+ "pgs_id": "PGS000011",
+ "fastimpute_run_id": "20261207T033306Z_4c4fe359",
+ "genome_build": "GRCh37",
+ "ancestry_model_sha256": "907f29d8145ceb34c9fcfeb209dee4b35af8df120a7919a46d31a9f8231ca8fa",
+ "ancestry_source": "data/pgp_v5_prs313_saved.json; this run used the same participants, files and frozen ancestry assignments",
+ "score_rule": "sum of effect weight x dosage over 50 targets; observed chip call where the file has one, pooled FastImpute dosage otherwise; no adjustment",
+ "michigan_rule": "same observed calls, Michigan Imputation Server dosage otherwise; null when the participant has no Michigan comparison",
+ "participants": {
+  "hu00698E": {
+   "source_file": "hu00698E_3101_genome_Elizabeth_Morgan_v5_Full_20170921114132.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.8527995399949635,
+   "michigan": 3.8266060097918855
+  },
+  "hu09B28E": {
+   "source_file": "hu09B28E_4181_genome_Joshua_Yoakem_v5_Full_20250129211749.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.954912559042839,
+   "michigan": 3.9337537087170453
+  },
+  "hu0B4CF6": {
+   "source_file": "hu0B4CF6_3397_genome_Angela_Prochazka_v5_Full_20180216181631.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.411412529934191,
+   "michigan": 3.4216361015425476
+  },
+  "hu0F2E0D": {
+   "source_file": "hu0F2E0D_4141_genome_Cajun_v5_Full_20231121192441.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.98213878994026,
+   "michigan": 3.959290613646114
+  },
+  "hu115586": {
+   "source_file": "hu115586_3554_genome_Vinh_Dang_v5_Full_20180623223048.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.0698269747497826,
+   "michigan": 3.087976886127512
+  },
+  "hu1A57E4": {
+   "source_file": "hu1A57E4_3903_genome_BEA_v5_Full_20190713133017.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.9953843997543177,
+   "michigan": 3.9864644049237667
+  },
+  "hu1B42D7": {
+   "source_file": "hu1B42D7_3610_genome_Geran_Smith_v5_Full_20181120095948.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.632219016889409,
+   "michigan": 3.6258874673318093
+  },
+  "hu1C1368": {
+   "source_file": "hu1C1368_3816_genome_Robert_deCanhaKnight_v5_Full_20190807055206.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.557614097192757,
+   "michigan": null
+  },
+  "hu2346D6": {
+   "source_file": "hu2346D6_3846_genome_Kathryn_Hollis_v5_Full_20190924050218.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.6726920864902444,
+   "michigan": 3.690162225299811
+  },
+  "hu2457FA": {
+   "source_file": "hu2457FA_4119_genome_Hannah_Goodman_v5_Full_20230823144607.txt",
+   "observed_targets": 41,
+   "fastimpute_pooled": 3.8120662372284624,
+   "michigan": 3.791894917493649
+  },
+  "hu278AF5": {
+   "source_file": "hu278AF5_3973_20210124151934.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 4.028604920708214,
+   "michigan": null
+  },
+  "hu28CF73": {
+   "source_file": "hu28CF73_3927_genome_Jeffrey_Hsu_v5_Full_20200526175734.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.996476661071452,
+   "michigan": 4.003766409445771
+  },
+  "hu2D8E6A": {
+   "source_file": "hu2D8E6A_3539_genome_Cristelle_Chirwa_v5_Full_20180208094401.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 4.455898924597951,
+   "michigan": 4.469675366584524
+  },
+  "hu31FB36": {
+   "source_file": "hu31FB36_3520_genome_Honor_Monaghan_v5_Full_20180509183949.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.994204816146971,
+   "michigan": 3.9643148319109134
+  },
+  "hu34603C": {
+   "source_file": "hu34603C_3671_genome_Jeffrey_Bloom_v5_Full_20190110052330.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.739154062128806,
+   "michigan": 3.7345077354450567
+  },
+  "hu35E970": {
+   "source_file": "hu35E970_3584_genome_Katie_Valker_v5_Full_20180324132741.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.5215400046239647,
+   "michigan": 3.499293745194156
+  },
+  "hu39A63C": {
+   "source_file": "hu39A63C_3243_genome_v5_Full_20180116123109.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 2.6732905582082034,
+   "michigan": 2.651318487044135
+  },
+  "hu416394": {
+   "source_file": "hu416394_4187_23andme_genome_kat_suricata_v5_full_20171221130201.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.718977670637637,
+   "michigan": 3.700953565968075
+  },
+  "hu426888": {
+   "source_file": "hu426888_3626_genome_Aaron_Gertler_v5_Full_20181130201257.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.3564240193256474,
+   "michigan": 3.3421013784187266
+  },
+  "hu476C60": {
+   "source_file": "hu476C60_4139_genome_Kristen_Martin_v5_Full_20200910180029_-_Copy.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.8891134175150417,
+   "michigan": 3.9028059316052603
+  },
+  "hu4F45FB": {
+   "source_file": "hu4F45FB_3197_genome_AnnaNicole_Lee_v5_Full_20171205061151.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 4.568587633092395,
+   "michigan": 4.595821381953141
+  },
+  "hu50801B": {
+   "source_file": "hu50801B_4162_genome_Melinda_Chaperlo_v5_Full_20240730223601.txt",
+   "observed_targets": 41,
+   "fastimpute_pooled": 3.571335141506138,
+   "michigan": 3.557819857879806
+  },
+  "hu50B3F5": {
+   "source_file": "hu50B3F5_3465_genome_Lisa_Fauman_v5_Full_20180326062517.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 4.205941043895327,
+   "michigan": 4.175889085327647
+  },
+  "hu564CDE": {
+   "source_file": "hu564CDE_3656_genome_Noah_Deeds_v5_Full_20190115092202.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.438706684169494,
+   "michigan": 3.4547273422886247
+  },
+  "hu5E8AF5": {
+   "source_file": "hu5E8AF5_3466_genome_Isaac_Winters_v5_Full_20180326104258.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.399987785515294,
+   "michigan": 3.336933015701631
+  },
+  "hu5EC009": {
+   "source_file": "hu5EC009_3632_genome_v5_Full_20181217061845.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 4.286588828555297,
+   "michigan": 4.24604294337174
+  },
+  "hu5FC95A": {
+   "source_file": "hu5FC95A_3858_genome_Lisa_Feinsilber_v5_Full_20191025134132.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.8320904927447628,
+   "michigan": 3.7993738859996156
+  },
+  "hu60EF43": {
+   "source_file": "hu60EF43_3476_genome_Michelle_Grogan_v5_Full_20180406084128.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.6987002066798835,
+   "michigan": null
+  },
+  "hu630EAE": {
+   "source_file": "hu630EAE_3897_genome_Taylor_Giddens_v5_Full_20200323193516.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 4.262017936412278,
+   "michigan": 4.300107858343298
+  },
+  "hu6DB840": {
+   "source_file": "hu6DB840_3934_genome_v5_Full_20200711220308.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.682981827184838,
+   "michigan": 3.746973927016803
+  },
+  "hu706427": {
+   "source_file": "hu706427_3432_genome_Oliver_Moadel_v5_Full_20180130222634.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 4.330370527473921,
+   "michigan": 4.293703626834495
+  },
+  "hu753D7A": {
+   "source_file": "hu753D7A_3573_genome_Graham_Bessellieu_v5_Full_20180504074902.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.9147579097972347,
+   "michigan": 3.9207749555225595
+  },
+  "hu785DB2": {
+   "source_file": "hu785DB2_3763_20190606184050.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.239120097490898,
+   "michigan": null
+  },
+  "hu794D40": {
+   "source_file": "hu794D40_3566_genome.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 4.979875760821002,
+   "michigan": null
+  },
+  "hu7A03F2": {
+   "source_file": "hu7A03F2_3246_genome_Beth_Peddie_v5_Full_20180117193319.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 4.239981015200848,
+   "michigan": 4.223806574964641
+  },
+  "hu7ECB9C": {
+   "source_file": "hu7ECB9C_4170_Timothy_Jones_v5_Full_20230525184457.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.016900002256967,
+   "michigan": 3.049797756611659
+  },
+  "hu814F25": {
+   "source_file": "hu814F25_3527_genome_hu814F25_v5_Full_2018.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.109856098560263,
+   "michigan": 3.124864231443316
+  },
+  "hu8209C4": {
+   "source_file": "hu8209C4_3916_genome_v5_Full_20180602051728.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 4.581370740440143,
+   "michigan": 4.543724596610935
+  },
+  "hu8550FF": {
+   "source_file": "hu8550FF_3905_genome_Alice_Allen_v5_Full_20190219090723.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 4.2972147288484335,
+   "michigan": 4.365549257103202
+  },
+  "hu85F3ED": {
+   "source_file": "hu85F3ED_3253_genome_Kurt_Greis_v5_Full_20180115075521.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.5918614435837357,
+   "michigan": 3.55036433663632
+  },
+  "hu876E3D": {
+   "source_file": "hu876E3D_4117_genome_Dan_Elton_v5_Full_20221117115029.txt",
+   "observed_targets": 41,
+   "fastimpute_pooled": 3.659068227307091,
+   "michigan": 3.6442324518151676
+  },
+  "hu88370B": {
+   "source_file": "hu88370B_3398_Genetic_Data.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 4.02193054583597,
+   "michigan": null
+  },
+  "hu88D4F9": {
+   "source_file": "hu88D4F9_2951_genome_v5_Full_20170826191000.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 2.996088473129193,
+   "michigan": 3.0182488933366978
+  },
+  "hu97688D": {
+   "source_file": "hu97688D_3473_genome_Corey_Bowers_v5_Full_20180309055201.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 4.583079281522095,
+   "michigan": 4.560830051082519
+  },
+  "huA002A6": {
+   "source_file": "huA002A6_3515_genome_S_v5_Full_20180219091250.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 4.196299139434458,
+   "michigan": 4.191178823483519
+  },
+  "huA08F4D": {
+   "source_file": "huA08F4D_4215_genome_Lorena_Sandoval_v5_Full_20260429131650.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.653062360360935,
+   "michigan": 3.6078831724238887
+  },
+  "huA2D79E": {
+   "source_file": "huA2D79E_3066_genome_LW_v5_Full_20170924182428.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.5501748040997105,
+   "michigan": 3.5341669047823934
+  },
+  "huA56CA0": {
+   "source_file": "huA56CA0_3067_23andMe_genome_v5_JP.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.799816656988158,
+   "michigan": 3.7827994794596207
+  },
+  "huAAF706": {
+   "source_file": "huAAF706_3472_genome_v5_Full_20180402093549.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.557624712223584,
+   "michigan": 3.5466282884762514
+  },
+  "huAD4723": {
+   "source_file": "huAD4723_3132_genome_v5_Full.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 4.4049159371227535,
+   "michigan": 4.3860342560353365
+  },
+  "huAFE8F3": {
+   "source_file": "huAFE8F3_3506_genome_v5_Full_20180503085040.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.5243750454173117,
+   "michigan": 3.5318625145084575
+  },
+  "huBC964C": {
+   "source_file": "huBC964C_3870_genome_Alan_Hetzel_v5_Full_20191116072511.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.565225256636461,
+   "michigan": 3.561840734433088
+  },
+  "huBE0518": {
+   "source_file": "huBE0518_4142_genome_Christopher_Smith_v5_Full_20230926164611.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 4.100412970640088,
+   "michigan": 4.080092738659242
+  },
+  "huBEB14E": {
+   "source_file": "huBEB14E_3705_genome_dennis_gallo_v5_Full_20190327181104.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 4.1625715229919145,
+   "michigan": 4.154451680643395
+  },
+  "huC03167": {
+   "source_file": "huC03167_3182_genome_Dylan_Taylor_v5_Full_20171123001840.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.899279643834559,
+   "michigan": 3.908395529736229
+  },
+  "huC41B6C": {
+   "source_file": "huC41B6C_3139_genome_Rachel_Noone_v5_Full_20171019105853.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 4.090213945327433,
+   "michigan": 4.0668012015341635
+  },
+  "huC7BB3B": {
+   "source_file": "huC7BB3B_3430_genome_Rachel_Tharp_v5_Full_20180312120159.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.903235643422941,
+   "michigan": 3.8898032832732676
+  },
+  "huC8B936": {
+   "source_file": "huC8B936_4208_genome_James_Jones_v5_Full_20230726173828.txt",
+   "observed_targets": 41,
+   "fastimpute_pooled": 4.339976530140521,
+   "michigan": 4.360056244024782
+  },
+  "huCB7D85": {
+   "source_file": "huCB7D85_3252_genome_Amy_Iacono_v5_Full_20170910061139.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.602120595953965,
+   "michigan": 3.583628550208065
+  },
+  "huD2AD97": {
+   "source_file": "huD2AD97_3395_genome_Jodi_Riggins_v5_Full_20180217093249.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.929042378415903,
+   "michigan": 3.8762698227502144
+  },
+  "huD8A898": {
+   "source_file": "huD8A898_3926_genome_huD8A898_v5_Full_20200524092017.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 4.7536084515333785,
+   "michigan": 4.778911490050127
+  },
+  "huE30B6E": {
+   "source_file": "huE30B6E_3921_genome_KathleenAlice_Grasso_v5_Full_20200422160930.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.7549396079719637,
+   "michigan": 3.7166222441942507
+  },
+  "huE4457F": {
+   "source_file": "huE4457F_3534_genomeFull_20180515083347.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 4.2661724867622794,
+   "michigan": null
+  },
+  "huE50E31": {
+   "source_file": "huE50E31_3814_20190809035031.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.5382945678668554,
+   "michigan": null
+  },
+  "huE63257": {
+   "source_file": "huE63257_3918_genome_ARM_v5_Full_20191017170903.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.871744585871947,
+   "michigan": 3.8641472840387676
+  },
+  "huE7F048": {
+   "source_file": "huE7F048_3209_DB_23andme_renamedfile_2017.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.5614021252220494,
+   "michigan": null
+  },
+  "huEBFE01": {
+   "source_file": "huEBFE01_3544_genome_Denise_Smith_v5_Full_20180523151556.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 4.08613841705978,
+   "michigan": 4.007509879650162
+  },
+  "huF31554": {
+   "source_file": "huF31554_4075_genome_Katrina_Gardner_v5_Full_20220813004258.txt",
+   "observed_targets": 41,
+   "fastimpute_pooled": 3.8234246846795514,
+   "michigan": 3.81315822198703
+  },
+  "huF6E783": {
+   "source_file": "huF6E783_3133_genome_RitaAnn_Valencia_v5_Full_20171005135837.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 4.14978428685954,
+   "michigan": 4.157373075664213
+  },
+  "huF7A4DE": {
+   "source_file": "huF7A4DE_3248_genome_Jessica_Murray_v5_Full_20180114204345.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.055682274710431,
+   "michigan": 3.036528411960071
+  },
+  "huF80F84": {
+   "source_file": "huF80F84_3528_genome_Kate_Sheridan_v5_Full_20180523150056.txt",
+   "observed_targets": 40,
+   "fastimpute_pooled": 3.7297236745005424,
+   "michigan": 3.721458972291521
+  },
+  "huFB745D": {
+   "source_file": "huFB745D_4092_genome_Timothy_Rowe_v5_Full_20221227074804.txt",
+   "observed_targets": 41,
+   "fastimpute_pooled": 3.8409756324594184,
+   "michigan": 3.8234840250899933
+  }
+ }
+}

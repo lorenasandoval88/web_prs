@@ -1,6 +1,6 @@
 import { hclust_plot } from "../sdk/clustSdk.js";
 import d3ToPng from "d3-svg-to-png";
-import { getScoringMethod, loadFastImputeModel } from "./scoringMethod.js";
+import { getScoringMethod, getImputedModel, loadFastImputeModel } from "./scoringMethod.js";
 
 // clust.js adds the PRS Clustering tab for your PRS app.
 //
@@ -38,14 +38,14 @@ const NON_EUCLIDEAN_TITLE = 'Disabled with Ward linkage — Ward only retains it
 // observed values, so clustering either axis requires at least a 2 × 2 matrix.
 const minMatrixTitle = () => `Clustering requires at least 2 users and 2 ${clusterWording().columns} (a 2 × 2 matrix).`;
 
-// FastImpute PRS313 model, loaded by renderCluster() while that scoring method is active.
+// The picked FastImpute model, loaded by renderCluster() while that scoring method is active.
 let imputedModel = null;
 // How many of the model's variants are left out of the matrix (see clusterResults()).
 let imputedConstantVariants = 0;
 
 const imputedMode = () => getScoringMethod() === 'fastimpute';
 
-/** Matrix column name of a PRS313 variant. */
+/** Matrix column name of a scoring variant. */
 const variantKey = (t) => `${t.chrom}:${t.pos}`;
 
 /**
@@ -54,7 +54,7 @@ const variantKey = (t) => `${t.chrom}:${t.pos}`;
  *
  * Raw score: window.prsResults, one entry per genome and model.
  *
- * FastImpute PRS313: there is a single model, so genomes are clustered on the per-variant
+ * FastImpute: there is a single model, so genomes are clustered on the per-variant
  * effect-allele dosages behind the score instead (observed calls and imputed dosages). Each
  * entry is one genome and one variant, with "chrom:pos" standing in for the PGS id and the
  * dosage for the PRS. Variants on which every genome has the same dosage say nothing about
@@ -113,7 +113,7 @@ function zeroCentredColorScale(maxAbs) {
 /** Words for the matrix columns and values under the active scoring method. */
 function clusterWording() {
   return imputedMode()
-    ? { columns: 'variants', column: 'variant', columnsTitle: 'Variants', columnsBadge: 'PRS313 variants', value: 'dosage', scaleLabel: 'Values', rawScale: 'Dosage 0–2', rawValue: 'effect-allele dosage (0 to 2)', zValue: 'z-score of dosage (standardized per variant)', effectValue: 'effect weight × dosage (what each variant adds to the score)', loadMore: 'genomes (tab 1)', file: 'prs313_dosage_matrix' }
+    ? { columns: 'variants', column: 'variant', columnsTitle: 'Variants', columnsBadge: `${getImputedModel().label} variants`, value: 'dosage', scaleLabel: 'Values', rawScale: 'Dosage 0–2', rawValue: 'effect-allele dosage (0 to 2)', zValue: 'z-score of dosage (standardized per variant)', effectValue: 'effect weight × dosage (what each variant adds to the score)', loadMore: 'genomes (tab 1)', file: `${getImputedModel().id}_dosage_matrix` }
     : { columns: 'models', column: 'model', columnsTitle: 'Models', columnsBadge: 'PGS models', value: 'PRS', scaleLabel: 'Scale', rawScale: 'Raw PRS', rawValue: 'raw PRS value', zValue: 'z-score of PRS (standardized per PGS column)', loadMore: 'risk models (tab 2)', file: 'prs_matrix' };
 }
 
@@ -729,10 +729,13 @@ async function drawClusterPlot() {
 
   // Grow the canvas with the matrix so dendrograms and axis labels have room
   // and aren't clipped at the plot edges, while keeping a roughly square aspect.
-  // A matrix with hundreds of columns (FastImpute variants) gets narrow cells so
-  // the plot stays a few screens wide instead of tens of thousands of pixels.
+  // Model columns are wide enough for their labels. Variant columns (FastImpute) are
+  // narrower, down to 16px for a model with hundreds of variants, so the plot stays a few
+  // screens wide instead of tens of thousands of pixels.
   const colCount = Object.keys(pivoted[0]).length - 1;
-  const colWidth = colCount > 40 ? 16 : 120;
+  const colWidth = imputedMode()
+    ? Math.max(16, Math.min(48, Math.round(1400 / colCount)))
+    : (colCount > 40 ? 16 : 120);
   const fullWidth = Math.max(900, colWidth * colCount + 400);
   const fullHeight = Math.max(760, 46 * pivoted.length + 320);
   // Render the plot at the selected size preset while keeping the reserved
@@ -803,17 +806,20 @@ async function renderCluster() {
   const clusterContainer = document.getElementById(clusterContainerId);
   if (!clusterContainer) return;
 
-  // FastImpute results are clustered on per-variant dosages, which needs the model's
+  // FastImpute results are clustered on per-variant dosages, which needs the picked model's
   // variant list (already in memory once a FastImpute calculation has run).
   const hasImputedResults = (window.prsImputedResults ?? []).some(r => r.status === 'scored');
-  if (imputedMode() && hasImputedResults && !imputedModel) {
+  if (imputedMode() && hasImputedResults) {
     try { imputedModel = await loadFastImputeModel(); }
-    catch (e) { console.error('[PRS Clustering] FastImpute model load error:', e); }
+    catch (e) {
+      imputedModel = null;
+      console.error('[PRS Clustering] FastImpute model load error:', e);
+    }
   }
   const results = clusterResults();
 
   // Check cache validity
-  const currentHash = `${getScoringMethod()}:${hashPrsResults(results)}`;
+  const currentHash = `${getScoringMethod()}:${imputedMode() ? getImputedModel().id : ''}:${hashPrsResults(results)}`;
   const cacheValid = isCacheValid(currentHash);
 
   // Show loading state immediately if we need to compute (not cached)
@@ -854,7 +860,7 @@ async function renderCluster() {
   // Show message if no PRS results available
   if (pivoted === null) {
     clusterContainer.innerHTML = `<div class="alert alert-info">
-        <strong>No ${imputedMode() ? 'FastImpute PRS313' : 'PRS'} results available.</strong><br>
+        <strong>No ${imputedMode() ? `FastImpute ${getImputedModel().label}` : 'PRS'} results available.</strong><br>
         Please go to the <strong>Calculate PRS</strong> tab first and run a PRS calculation. <a href="#" onclick="document.querySelector('.tablinks[onclick*=PRS]').click(); return false;">Go to Calculate PRS →</a>
     </div>`;
     return;
@@ -875,7 +881,7 @@ async function renderCluster() {
   const nonEuclideanTitle = NON_EUCLIDEAN_TITLE;
   const traitCount = new Set(Object.values(getPgsTraitMap(results))).size;
   const imputedNote = imputedMode()
-    ? `<p class="small text-muted mb-2">FastImpute PRS313 gives one score per genome, so this view clusters genomes on the effect-allele dosages of the PRS313 variants behind that score: observed calls and imputed dosages.${imputedConstantVariants ? ` ${imputedConstantVariants} of ${imputedModel.targets.length} variants have the same dosage in every genome and are left out.` : ''} To cluster raw-score results across models, switch the scoring method to <em>Raw score</em>.</p>`
+    ? `<p class="small text-muted mb-2">FastImpute ${getImputedModel().label} gives one score per genome, so this view clusters genomes on the effect-allele dosages of the ${getImputedModel().label} variants behind that score: observed calls and imputed dosages.${imputedConstantVariants ? ` ${imputedConstantVariants} of ${imputedModel.targets.length} variants have the same dosage in every genome and are left out.` : ''} To cluster raw-score results across models, switch the scoring method to <em>Raw score</em>.</p>`
     : '';
 
   clusterContainer.innerHTML = `

@@ -1,43 +1,54 @@
-// Reference-group ancestry (AFR, AMR, EAS, EUR, SAS) for the genomes shown in the app.
+// Reference-group ancestry (AFR, AMR, EAS, EUR, SAS) for the genomes shown in the app, and the
+// results the FastImpute cloud runs saved for the PGP participants.
 //
-// PGP participants use the assignment saved by the FastImpute cloud run
-// (data/pgp_v5_prs313_saved.json). Any other genome is classified in this browser by the
-// frozen classifier published by the ancestry project; its SDK, model and marker list load
-// from that project's site the first time they are needed.
+// PGP participants use the assignment saved by the PRS313 cloud run
+// (data/pgp_v5_prs313_saved.json). The GRS50 run reused those participants, files and
+// assignments, so its saved file holds scores only. Any other genome is classified in this
+// browser by the frozen classifier published by the ancestry project; its SDK, model and
+// marker list load from that project's site the first time they are needed.
+import { FASTIMPUTE_MODELS } from "./scoringMethod.js";
 
 const ANCESTRY_SITE = "https://lorenasandoval88.github.io/ancestry_classification_for_v5_23andme_files/";
-const SAVED_RESULTS_URL = "data/pgp_v5_prs313_saved.json";
+// The model whose saved results carry the ancestry assignments.
+const ANCESTRY_MODEL_ID = "prs313";
 
-let saved = null;
-let savedPromise = null;
-let savedByFile = null;
+// Saved results by FastImpute model id: { promise, json, byFile }.
+const savedByModel = new Map();
 let classifierPromise = null;
 // Ancestry inferred in this session, by user id (an upload's id is its file name).
 const inferredById = new Map();
 // Classifications run one at a time, even when uploads overlap.
 let classificationQueue = Promise.resolve();
 
-/** Load the saved PGP results once. Resolves to null when the file cannot be read. */
-function loadSavedPrs313() {
-	if (!savedPromise) {
-		savedPromise = fetch(SAVED_RESULTS_URL)
+/** Load one model's saved PGP results once. Resolves to null when the file cannot be read. */
+function loadSavedResults(modelId) {
+	let entry = savedByModel.get(modelId);
+	if (!entry) {
+		entry = { json: null, byFile: null };
+		entry.promise = fetch(FASTIMPUTE_MODELS[modelId].savedUrl)
 			.then((res) => {
 				if (!res.ok) throw new Error(`HTTP ${res.status}`);
 				return res.json();
 			})
 			.then((json) => {
-				saved = json;
-				savedByFile = new Map(Object.values(json.participants)
+				entry.byFile = new Map(Object.values(json.participants)
 					.map((p) => [genomeFileKey(p.source_file), p])
 					.filter(([key]) => key));
+				entry.json = json;
 				return json;
 			})
 			.catch((err) => {
-				console.warn("Saved PRS313 results could not be loaded:", err);
+				console.warn(`Saved ${FASTIMPUTE_MODELS[modelId].label} results could not be loaded:`, err);
 				return null;
 			});
+		savedByModel.set(modelId, entry);
 	}
-	return savedPromise;
+	return entry.promise;
+}
+
+/** Load the saved PRS313 results, which carry the ancestry assignments. */
+function loadSavedPrs313() {
+	return loadSavedResults(ANCESTRY_MODEL_ID);
 }
 
 /**
@@ -52,17 +63,18 @@ function genomeFileKey(name) {
 }
 
 /**
- * Saved cloud-run entry for a user: matched by PGP participant id, or by genome file name for
- * bundled copies of PGP files. Uploads never match; they are classified from their own data.
- * Returns null until loadSavedPrs313() has resolved.
+ * Saved cloud-run entry of one model for a user: matched by PGP participant id, or by genome
+ * file name for bundled copies of PGP files. Uploads never match; they are classified from
+ * their own data. Returns null until loadSavedResults() for that model has resolved.
  */
-function savedResultFor(user) {
-	if (!saved || !user || user.dataSource === "file Upload") return null;
-	const byId = saved.participants[user.participant_id] ?? saved.participants[user.id];
+function savedResultFor(user, modelId = ANCESTRY_MODEL_ID) {
+	const saved = savedByModel.get(modelId);
+	if (!saved?.json || !user || user.dataSource === "file Upload") return null;
+	const byId = saved.json.participants[user.participant_id] ?? saved.json.participants[user.id];
 	if (byId) return byId;
 	const file = user.fileName ?? user.filename ?? user.genotypes?.[0]?.filename ?? user.finalUrl ?? "";
 	const key = genomeFileKey(file);
-	return (key && savedByFile.get(key)) || null;
+	return (key && saved.byFile.get(key)) || null;
 }
 
 /** Ancestry to show for a user: one inferred in this session, else the saved assignment. */
@@ -183,4 +195,4 @@ function ancestryText(ancestry) {
 
 const ANCESTRY_HELP = "Reference group (AFR, AMR, EAS, EUR or SAS) assigned by a classifier trained on 1000 Genomes samples, with the classifier's probability for that group. It is a broad reference-group label, not an ancestry percentage. PGP participants show the assignment saved by the cloud run; other files are classified in this browser.";
 
-export { loadSavedPrs313, savedResultFor, ancestryFor, inferAncestry, ancestryCellHtml, ancestryText, ANCESTRY_HELP };
+export { loadSavedResults, loadSavedPrs313, savedResultFor, ancestryFor, inferAncestry, ancestryCellHtml, ancestryText, ANCESTRY_HELP };

@@ -1,8 +1,9 @@
-// FastImpute PRS313 scoring: impute the scoring variants a 23andMe v5 file does not carry with
-// the exported pooled Lasso models, then sum effect weight x dosage over all 313 targets.
+// FastImpute scoring: impute the scoring variants a 23andMe v5 file does not carry with a
+// model's exported pooled Lasso models, then sum effect weight x dosage over all its targets.
 // Pure functions (no DOM, no network) so the same code runs in the browser and in Node.
 //
-// `model` is data/fastimpute_prs313_pooled.json (see scripts/build-prs313-data.mjs).
+// `model` is data/fastimpute_prs313_pooled.json or data/fastimpute_grs50_pooled.json (see
+// scripts/build-prs313-data.mjs and scripts/build-grs50-data.mjs).
 // `genome` is a parsed 23andMe file as returned by parse23Txt: { cols, dt }.
 
 /** Below this share of predictors with a usable call the file is not scored. */
@@ -32,13 +33,13 @@ function alleleCount(genotype, counted, other) {
 }
 
 /**
- * Score one genome with the FastImpute PRS313 model.
+ * Score one genome with a FastImpute model.
  * @param {Object} model - Exported model bundle
  * @param {{cols: string[], dt: Array[]}} genome - Parsed 23andMe file
  * @param {{minPredictorCallRate?: number}} [options]
  * @returns {Object} status "scored" with score, dosages and counts, or status "skipped" with a reason
  */
-function scoreFastImputePrs313(model, genome, { minPredictorCallRate = MIN_PREDICTOR_CALL_RATE } = {}) {
+function scoreFastImpute(model, genome, { minPredictorCallRate = MIN_PREDICTOR_CALL_RATE } = {}) {
 	if (!model?.predictors || !Array.isArray(model.targets)) throw new Error("FastImpute model is not loaded.");
 	if (!Array.isArray(genome?.cols) || !Array.isArray(genome?.dt)) throw new Error("Genome is not a parsed 23andMe file.");
 	const iChr = genome.cols.indexOf("chromosome");
@@ -107,4 +108,4 @@ function scoreFastImputePrs313(model, genome, { minPredictorCallRate = MIN_PREDI
 	};
 }
 
-export { scoreFastImputePrs313, MIN_PREDICTOR_CALL_RATE };
+export { scoreFastImpute, MIN_PREDICTOR_CALL_RATE };

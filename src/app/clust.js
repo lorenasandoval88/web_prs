@@ -734,7 +734,7 @@ async function drawClusterPlot() {
   // screens wide instead of tens of thousands of pixels.
   const colCount = Object.keys(pivoted[0]).length - 1;
   const colWidth = imputedMode()
-    ? Math.max(16, Math.min(48, Math.round(1400 / colCount)))
+    ? Math.max(16, Math.min(48, Math.round(1200 / colCount)))
     : (colCount > 40 ? 16 : 120);
   const fullWidth = Math.max(900, colWidth * colCount + 400);
   const fullHeight = Math.max(760, 46 * pivoted.length + 320);

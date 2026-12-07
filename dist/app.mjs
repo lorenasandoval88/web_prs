@@ -21805,9 +21805,12 @@ function plotVariants(div, m, result, rows) {
 		};
 	}).filter((t) => t.x.length);
 
+	// A model of up to 100 variants gets a row tall enough to label every variant. Larger
+	// models are packed tighter and Plotly labels as many rows as fit.
+	const labelEveryRow = rows.length <= 100;
 	Plotly.newPlot(div, traces, {
 		title: { text: `${pgsTag(m)}: effect weights for ${rows.length} ${m.trait} variants, FastImpute ${m.label} ${result.score.toFixed(3)}`, font: { size: 19 } },
-		height: Math.max(400, 50 + rows.length * 8),
+		height: Math.max(400, 50 + rows.length * (labelEveryRow ? 18 : 8)),
 		margin: { l: 140 },
 		showlegend: true,
 		legend: { orientation: "v", font: { size: 16 } },
@@ -21815,6 +21818,7 @@ function plotVariants(div, m, result, rows) {
 			categoryorder: "array",
 			categoryarray: sorted.map((r) => r.label),
 			range: [-1, rows.length],
+			...(labelEveryRow ? { tickmode: "linear", tick0: 0, dtick: 1 } : {}),
 			showgrid: true,
 			showline: true,
 			mirror: "ticks",
@@ -24057,7 +24061,7 @@ async function drawClusterPlot() {
   // screens wide instead of tens of thousands of pixels.
   const colCount = Object.keys(pivoted[0]).length - 1;
   const colWidth = imputedMode()
-    ? Math.max(16, Math.min(48, Math.round(1400 / colCount)))
+    ? Math.max(16, Math.min(48, Math.round(1200 / colCount)))
     : (colCount > 40 ? 16 : 120);
   const fullWidth = Math.max(900, colWidth * colCount + 400);
   const fullHeight = Math.max(760, 46 * pivoted.length + 320);

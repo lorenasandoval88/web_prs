@@ -155,9 +155,12 @@ function plotVariants(div, m, result, rows) {
 		};
 	}).filter((t) => t.x.length);
 
+	// A model of up to 100 variants gets a row tall enough to label every variant. Larger
+	// models are packed tighter and Plotly labels as many rows as fit.
+	const labelEveryRow = rows.length <= 100;
 	Plotly.newPlot(div, traces, {
 		title: { text: `${pgsTag(m)}: effect weights for ${rows.length} ${m.trait} variants, FastImpute ${m.label} ${result.score.toFixed(3)}`, font: { size: 19 } },
-		height: Math.max(400, 50 + rows.length * 8),
+		height: Math.max(400, 50 + rows.length * (labelEveryRow ? 18 : 8)),
 		margin: { l: 140 },
 		showlegend: true,
 		legend: { orientation: "v", font: { size: 16 } },
@@ -165,6 +168,7 @@ function plotVariants(div, m, result, rows) {
 			categoryorder: "array",
 			categoryarray: sorted.map((r) => r.label),
 			range: [-1, rows.length],
+			...(labelEveryRow ? { tickmode: "linear", tick0: 0, dtick: 1 } : {}),
 			showgrid: true,
 			showline: true,
 			mirror: "ticks",

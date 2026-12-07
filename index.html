@@ -90,7 +90,7 @@
                     <h3>Inspect Individual PRS Results</h3>
                     <p>Visualize PRS calculation results by matched allele counts.</p>
                     <hr class="my-3" />
-                    <!-- FastImpute PRS313 view (filled by inspectImputed.js while that method is active) -->
+                    <!-- FastImpute view (filled by inspectImputed.js while that method is active) -->
                     <div id="imputedInspectDiv" style="display:none;"></div>
                     <!-- Raw-score view -->
                     <div id="rawInspectDiv">
@@ -215,7 +215,7 @@
                         <span class="ctl-label mb-0">Scoring method</span>
                         <div class="seg-group" role="group" aria-label="Scoring method">
                             <button type="button" class="seg-btn active" data-scoring-method="raw" aria-pressed="true">Raw score</button>
-                            <button type="button" class="seg-btn" data-scoring-method="fastimpute" aria-pressed="false">FastImpute PRS313 (imputed)</button>
+                            <button type="button" class="seg-btn" data-scoring-method="fastimpute" aria-pressed="false">FastImpute (imputed)</button>
                         </div>
                     </div>
                     <div data-method-only="raw">
@@ -227,7 +227,15 @@
                     <div id="prsScoresAction"></div>
                     </div>
                     <div data-method-only="fastimpute" class="wp-method-hidden">
-                        <p class="mb-1">PRS313 (<a href="https://www.pgscatalog.org/score/PGS000004/" target="_blank" rel="noopener">PGS000004</a>, breast cancer, 313 variants), with the variants missing from the chip imputed in this browser. No model needs to be selected.</p>
+                        <div class="d-flex align-items-center gap-2 flex-wrap mb-2">
+                            <span class="ctl-label mb-0">Imputed model</span>
+                            <div class="seg-group" role="group" aria-label="Imputed model">
+                                <button type="button" class="seg-btn active" data-imputed-model="prs313" aria-pressed="true">PRS313 · breast cancer</button>
+                                <button type="button" class="seg-btn" data-imputed-model="grs50" aria-pressed="false">GRS50 · coronary artery disease</button>
+                            </div>
+                        </div>
+                        <p class="mb-1" data-imputed-only="prs313">PRS313 (<a href="https://www.pgscatalog.org/score/PGS000004/" target="_blank" rel="noopener">PGS000004</a>, breast cancer, 313 variants), with the variants missing from the chip imputed in this browser. No PGS Catalog model needs to be selected.</p>
+                        <p class="mb-1 wp-method-hidden" data-imputed-only="grs50">GRS50 (<a href="https://www.pgscatalog.org/score/PGS000011/" target="_blank" rel="noopener">PGS000011</a>, coronary artery disease, 50 variants), with the variants missing from the chip imputed in this browser. No PGS Catalog model needs to be selected.</p>
                         <p class="small text-muted mb-0">For 23andMe v5 files on GRCh37. <a href="#"
                                 onclick="document.querySelector('.tablinks[onclick*=PGSCatalog]').click(); return false;">How it works →</a></p>
                     </div>
@@ -241,7 +249,7 @@
                         Cache</button>
                     <p class="text-muted small">After loading weight and genomic files above, click to calculate PRS.
                     </p>
-                    <p class="text-muted small wp-method-hidden" data-method-only="fastimpute">FastImpute results are kept for this session only. Imputation runs again each time you click Calculate PRS (about half a second per genome), and the results are cleared when the page is reloaded.</p>
+                    <p class="text-muted small wp-method-hidden" data-method-only="fastimpute">FastImpute results are kept for this session only, separately for each imputed model. Imputation runs again each time you click Calculate PRS (half a second or less per genome), and the results are cleared when the page is reloaded.</p>
                     <button id="calculatePrsBtn" class="btn btn-primary">Calculate PRS</button>
                     <div id="prsResultsStatus" class="small text-muted mt-2"></div>
                     <div id="prsResultsDiv" class="mt-3"></div>
@@ -481,20 +489,34 @@
                 <!-- PGS Catalog: trait selector and actions ---------------------------->
                 <div id="PGSCatalog" class="tabcontent">
 
-                    <!-- Scoring method: direct match of any catalog model, or FastImpute PRS313 -->
+                    <!-- Scoring method: direct match of any catalog model, or a FastImpute model -->
                     <div class="wp-method">
                         <div class="ctl-label">Scoring method</div>
                         <div class="seg-group" role="group" aria-label="Scoring method">
                             <button type="button" class="seg-btn active" data-scoring-method="raw" aria-pressed="true">Raw score</button>
-                            <button type="button" class="seg-btn" data-scoring-method="fastimpute" aria-pressed="false">FastImpute PRS313 (imputed)</button>
+                            <button type="button" class="seg-btn" data-scoring-method="fastimpute" aria-pressed="false">FastImpute (imputed)</button>
                         </div>
                         <p class="small text-muted mt-2 mb-0" data-method-only="raw">Score any PGS Catalog model by matching its variants to the genotype calls in each file. Variants the chip does not carry are left out of the sum.</p>
                         <div class="mt-3 wp-method-hidden" data-method-only="fastimpute">
-                            <h5 class="mb-1">PRS313 with imputed variants</h5>
-                            <p class="mb-2">A 23andMe v5 file carries about 70 of the 313 variants in the PRS313 breast cancer score
-                                (<a href="https://www.pgscatalog.org/score/PGS000004/" target="_blank" rel="noopener">PGS000004</a>).
-                                FastImpute predicts the dosage of the others from nearby variants on the chip, and the score is summed over all 313.
-                                The models run in this browser.</p>
+                            <div class="ctl-label">Imputed model</div>
+                            <div class="seg-group" role="group" aria-label="Imputed model">
+                                <button type="button" class="seg-btn active" data-imputed-model="prs313" aria-pressed="true">PRS313 · breast cancer</button>
+                                <button type="button" class="seg-btn" data-imputed-model="grs50" aria-pressed="false">GRS50 · coronary artery disease</button>
+                            </div>
+                            <div class="mt-3" data-imputed-only="prs313">
+                                <h5 class="mb-1">PRS313 with imputed variants</h5>
+                                <p class="mb-2">A 23andMe v5 file carries about 70 of the 313 variants in the PRS313 breast cancer score
+                                    (<a href="https://www.pgscatalog.org/score/PGS000004/" target="_blank" rel="noopener">PGS000004</a>).
+                                    FastImpute predicts the dosage of the others from nearby variants on the chip, and the score is summed over all 313.
+                                    The models run in this browser.</p>
+                            </div>
+                            <div class="mt-3 wp-method-hidden" data-imputed-only="grs50">
+                                <h5 class="mb-1">GRS50 with imputed variants</h5>
+                                <p class="mb-2">A 23andMe v5 file carries about 40 of the 50 variants in the GRS50 coronary artery disease score
+                                    (<a href="https://www.pgscatalog.org/score/PGS000011/" target="_blank" rel="noopener">PGS000011</a>).
+                                    FastImpute predicts the dosage of the others from nearby variants on the chip, and the score is summed over all 50.
+                                    The models run in this browser.</p>
+                            </div>
                             <ul class="small mb-2">
                                 <li>Works on 23andMe v5 files on GRCh37: the public PGP participants, the bundled v5 examples, and your own uploads. Other files are reported as not scored.</li>
                                 <li>Uses the pooled models, trained on 2,003 reference samples from the 1000 Genomes Project.</li>

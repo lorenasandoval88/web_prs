@@ -176,7 +176,7 @@ a:hover {
     background-color: var(--wp-teal);
 }
 
-/* ---- Scoring method (raw score or FastImpute PRS313) ---- */
+/* ---- Scoring method (raw score or a FastImpute model) ---- */
 .wp-method {
     margin: 0.75rem 0 1rem;
     padding: 0.9rem 1.1rem;
@@ -184,7 +184,7 @@ a:hover {
     border-radius: 6px;
     background-color: var(--wp-surface);
 }
-/* Content that belongs to the scoring method that is not active */
+/* Content that belongs to a scoring method or FastImpute model that is not active */
 .wp-method-hidden {
     display: none !important;
 }

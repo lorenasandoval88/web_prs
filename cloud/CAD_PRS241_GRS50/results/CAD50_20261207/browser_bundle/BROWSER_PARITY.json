@@ -1,0 +1,890 @@
+{
+  "status": "PASSED",
+  "dosage_models": [
+    {
+      "chromosome": 1,
+      "model_set": "POOLED",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.9984014443252818e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 1,
+      "model_set": "AFR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.3322676295501878e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 1,
+      "model_set": "AMR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 6.661338147750939e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 1,
+      "model_set": "EAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 4.649058915617843e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 1,
+      "model_set": "EUR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 8.881784197001252e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 1,
+      "model_set": "SAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 8.881784197001252e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 2,
+      "model_set": "POOLED",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 2.6645352591003757e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 2,
+      "model_set": "AFR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.5543122344752192e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 2,
+      "model_set": "AMR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 9.992007221626409e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 2,
+      "model_set": "EAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.1102230246251565e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 2,
+      "model_set": "EUR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.3322676295501878e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 2,
+      "model_set": "SAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 8.881784197001252e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 3,
+      "model_set": "POOLED",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 4.440892098500626e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 3,
+      "model_set": "AFR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 7.771561172376096e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 3,
+      "model_set": "AMR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 7.771561172376096e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 3,
+      "model_set": "EAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.1102230246251565e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 3,
+      "model_set": "EUR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 2.220446049250313e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 3,
+      "model_set": "SAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 0.0,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 4,
+      "model_set": "POOLED",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.5543122344752192e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 4,
+      "model_set": "AFR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 8.881784197001252e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 4,
+      "model_set": "AMR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.1102230246251565e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 4,
+      "model_set": "EAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.7763568394002505e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 4,
+      "model_set": "EUR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.3322676295501878e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 4,
+      "model_set": "SAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 8.881784197001252e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 5,
+      "model_set": "POOLED",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 3.3306690738754696e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 5,
+      "model_set": "AFR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.1102230246251565e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 5,
+      "model_set": "AMR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 4.440892098500626e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 5,
+      "model_set": "EAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 8.881784197001252e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 5,
+      "model_set": "EUR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 4.440892098500626e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 5,
+      "model_set": "SAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 8.881784197001252e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 6,
+      "model_set": "POOLED",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 2.4424906541753444e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 6,
+      "model_set": "AFR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.3322676295501878e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 6,
+      "model_set": "AMR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 8.881784197001252e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 6,
+      "model_set": "EAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 4.440892098500626e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 6,
+      "model_set": "EUR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.5543122344752192e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 6,
+      "model_set": "SAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 6.661338147750939e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 7,
+      "model_set": "POOLED",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.5543122344752192e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 7,
+      "model_set": "AFR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 2.220446049250313e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 7,
+      "model_set": "AMR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 6.661338147750939e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 7,
+      "model_set": "EAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 6.661338147750939e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 7,
+      "model_set": "EUR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.3322676295501878e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 7,
+      "model_set": "SAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 4.440892098500626e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 8,
+      "model_set": "POOLED",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 4.440892098500626e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 8,
+      "model_set": "AFR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 2.220446049250313e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 8,
+      "model_set": "AMR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 4.440892098500626e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 8,
+      "model_set": "EAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 6.661338147750939e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 8,
+      "model_set": "EUR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 4.440892098500626e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 8,
+      "model_set": "SAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 2.220446049250313e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 9,
+      "model_set": "POOLED",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 8.881784197001252e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 9,
+      "model_set": "AFR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.1102230246251565e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 9,
+      "model_set": "AMR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 2.220446049250313e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 9,
+      "model_set": "EAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 8.881784197001252e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 9,
+      "model_set": "EUR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.1102230246251565e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 9,
+      "model_set": "SAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 9.992007221626409e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 10,
+      "model_set": "POOLED",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.9984014443252818e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 10,
+      "model_set": "AFR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 6.661338147750939e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 10,
+      "model_set": "AMR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 6.661338147750939e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 10,
+      "model_set": "EAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 6.661338147750939e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 10,
+      "model_set": "EUR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 4.440892098500626e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 10,
+      "model_set": "SAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 6.661338147750939e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 11,
+      "model_set": "POOLED",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.3322676295501878e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 11,
+      "model_set": "AFR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.1102230246251565e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 11,
+      "model_set": "AMR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.3322676295501878e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 11,
+      "model_set": "EAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 5.551115123125783e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 11,
+      "model_set": "EUR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.7763568394002505e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 11,
+      "model_set": "SAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 8.881784197001252e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 12,
+      "model_set": "POOLED",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 4.440892098500626e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 12,
+      "model_set": "AFR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 2.220446049250313e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 12,
+      "model_set": "AMR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 2.220446049250313e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 12,
+      "model_set": "EAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 4.440892098500626e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 12,
+      "model_set": "EUR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 4.440892098500626e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 12,
+      "model_set": "SAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 8.881784197001252e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 13,
+      "model_set": "POOLED",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.1102230246251565e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 13,
+      "model_set": "AFR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 8.881784197001252e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 13,
+      "model_set": "AMR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.3322676295501878e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 13,
+      "model_set": "EAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 8.881784197001252e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 13,
+      "model_set": "EUR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 8.881784197001252e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 13,
+      "model_set": "SAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.9984014443252818e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 14,
+      "model_set": "POOLED",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.1102230246251565e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 14,
+      "model_set": "AFR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.1102230246251565e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 14,
+      "model_set": "AMR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 6.661338147750939e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 14,
+      "model_set": "EAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 2.42861286636753e-17,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 14,
+      "model_set": "EUR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 8.881784197001252e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 14,
+      "model_set": "SAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 4.440892098500626e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 15,
+      "model_set": "POOLED",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.3322676295501878e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 15,
+      "model_set": "AFR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.1102230246251565e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 15,
+      "model_set": "AMR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 4.440892098500626e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 15,
+      "model_set": "EAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 2.4424906541753444e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 15,
+      "model_set": "EUR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 4.440892098500626e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 15,
+      "model_set": "SAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.3322676295501878e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 17,
+      "model_set": "POOLED",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 2.220446049250313e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 17,
+      "model_set": "AFR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 8.881784197001252e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 17,
+      "model_set": "AMR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 2.3592239273284576e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 17,
+      "model_set": "EAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 2.220446049250313e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 17,
+      "model_set": "EUR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 3.3306690738754696e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 17,
+      "model_set": "SAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 3.0531133177191805e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 19,
+      "model_set": "POOLED",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 2.220446049250313e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 19,
+      "model_set": "AFR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 3.1086244689504383e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 19,
+      "model_set": "AMR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 4.440892098500626e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 19,
+      "model_set": "EAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.5543122344752192e-15,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 19,
+      "model_set": "EUR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 6.661338147750939e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 19,
+      "model_set": "SAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 2.220446049250313e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 21,
+      "model_set": "POOLED",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 3.3306690738754696e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 21,
+      "model_set": "AFR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 5.551115123125783e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 21,
+      "model_set": "AMR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 2.220446049250313e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 21,
+      "model_set": "EAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 6.564505341220828e-21,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 21,
+      "model_set": "EUR",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 2.220446049250313e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    },
+    {
+      "chromosome": 21,
+      "model_set": "SAS",
+      "test_rows": 22,
+      "max_absolute_dosage_difference": 1.1102230246251565e-16,
+      "tolerance": 1e-06,
+      "passed": true
+    }
+  ],
+  "adjustment_test_people": 501,
+  "raw_score_test_rows": 6012,
+  "maximum_raw_score_difference": 3.552713678800501e-15,
+  "classifier_test_people": 501,
+  "maximum_classifier_probability_difference": 2.220446049250313e-16,
+  "raw_array_projection_checks": [
+    {
+      "sample_id": "hu00698E",
+      "maximum_PC_difference": 1.6200374375330284e-12,
+      "maximum_probability_difference": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "sample_id": "hu09B28E",
+      "maximum_PC_difference": 6.892264536872972e-13,
+      "maximum_probability_difference": 1.1102230246251565e-16,
+      "passed": true
+    }
+  ],
+  "node_version": "v18.20.4",
+  "source_ancestry_sha256": "907f29d8145ceb34c9fcfeb209dee4b35af8df120a7919a46d31a9f8231ca8fa"
+}

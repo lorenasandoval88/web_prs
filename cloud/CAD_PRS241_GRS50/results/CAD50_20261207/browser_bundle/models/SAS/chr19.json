@@ -1,0 +1,2943 @@
+{
+  "schema_version": 1,
+  "chromosome": 19,
+  "model_set": "SAS",
+  "predictors": [
+    {
+      "index": 2946,
+      "chromosome": 19,
+      "position": 10664632,
+      "id": "19:10664632:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 2947,
+      "chromosome": 19,
+      "position": 10664661,
+      "id": "19:10664661:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 2948,
+      "chromosome": 19,
+      "position": 10666112,
+      "id": "19:10666112:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 2949,
+      "chromosome": 19,
+      "position": 10670351,
+      "id": "19:10670351:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 2950,
+      "chromosome": 19,
+      "position": 10671894,
+      "id": "19:10671894:T:G",
+      "ref": "T",
+      "alt": "G"
+    },
+    {
+      "index": 2951,
+      "chromosome": 19,
+      "position": 10672493,
+      "id": "19:10672493:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 2952,
+      "chromosome": 19,
+      "position": 10676423,
+      "id": "19:10676423:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 2953,
+      "chromosome": 19,
+      "position": 10689184,
+      "id": "19:10689184:A:C",
+      "ref": "A",
+      "alt": "C"
+    },
+    {
+      "index": 2954,
+      "chromosome": 19,
+      "position": 10701833,
+      "id": "19:10701833:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 2955,
+      "chromosome": 19,
+      "position": 10715154,
+      "id": "19:10715154:C:A",
+      "ref": "C",
+      "alt": "A"
+    },
+    {
+      "index": 2956,
+      "chromosome": 19,
+      "position": 10728030,
+      "id": "19:10728030:G:T",
+      "ref": "G",
+      "alt": "T"
+    },
+    {
+      "index": 2957,
+      "chromosome": 19,
+      "position": 10729739,
+      "id": "19:10729739:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 2958,
+      "chromosome": 19,
+      "position": 10736346,
+      "id": "19:10736346:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 2959,
+      "chromosome": 19,
+      "position": 10742170,
+      "id": "19:10742170:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 2960,
+      "chromosome": 19,
+      "position": 10745516,
+      "id": "19:10745516:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 2961,
+      "chromosome": 19,
+      "position": 10746840,
+      "id": "19:10746840:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 2962,
+      "chromosome": 19,
+      "position": 10748382,
+      "id": "19:10748382:G:C",
+      "ref": "G",
+      "alt": "C"
+    },
+    {
+      "index": 2963,
+      "chromosome": 19,
+      "position": 10752352,
+      "id": "19:10752352:T:G",
+      "ref": "T",
+      "alt": "G"
+    },
+    {
+      "index": 2964,
+      "chromosome": 19,
+      "position": 10765819,
+      "id": "19:10765819:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 2965,
+      "chromosome": 19,
+      "position": 10782188,
+      "id": "19:10782188:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 2966,
+      "chromosome": 19,
+      "position": 10797763,
+      "id": "19:10797763:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 2967,
+      "chromosome": 19,
+      "position": 10801185,
+      "id": "19:10801185:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 2968,
+      "chromosome": 19,
+      "position": 10818092,
+      "id": "19:10818092:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 2969,
+      "chromosome": 19,
+      "position": 10819175,
+      "id": "19:10819175:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 2970,
+      "chromosome": 19,
+      "position": 10823940,
+      "id": "19:10823940:G:T",
+      "ref": "G",
+      "alt": "T"
+    },
+    {
+      "index": 2971,
+      "chromosome": 19,
+      "position": 10830768,
+      "id": "19:10830768:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 2972,
+      "chromosome": 19,
+      "position": 10835405,
+      "id": "19:10835405:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 2973,
+      "chromosome": 19,
+      "position": 10838486,
+      "id": "19:10838486:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 2974,
+      "chromosome": 19,
+      "position": 10842385,
+      "id": "19:10842385:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 2975,
+      "chromosome": 19,
+      "position": 10846621,
+      "id": "19:10846621:T:G",
+      "ref": "T",
+      "alt": "G"
+    },
+    {
+      "index": 2976,
+      "chromosome": 19,
+      "position": 10847383,
+      "id": "19:10847383:A:C",
+      "ref": "A",
+      "alt": "C"
+    },
+    {
+      "index": 2977,
+      "chromosome": 19,
+      "position": 10860731,
+      "id": "19:10860731:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 2978,
+      "chromosome": 19,
+      "position": 10867219,
+      "id": "19:10867219:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 2979,
+      "chromosome": 19,
+      "position": 10867852,
+      "id": "19:10867852:G:T",
+      "ref": "G",
+      "alt": "T"
+    },
+    {
+      "index": 2980,
+      "chromosome": 19,
+      "position": 10876841,
+      "id": "19:10876841:T:G",
+      "ref": "T",
+      "alt": "G"
+    },
+    {
+      "index": 2981,
+      "chromosome": 19,
+      "position": 10877398,
+      "id": "19:10877398:C:A",
+      "ref": "C",
+      "alt": "A"
+    },
+    {
+      "index": 2982,
+      "chromosome": 19,
+      "position": 10881994,
+      "id": "19:10881994:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 2983,
+      "chromosome": 19,
+      "position": 10886206,
+      "id": "19:10886206:G:T",
+      "ref": "G",
+      "alt": "T"
+    },
+    {
+      "index": 2984,
+      "chromosome": 19,
+      "position": 10888624,
+      "id": "19:10888624:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 2985,
+      "chromosome": 19,
+      "position": 10893735,
+      "id": "19:10893735:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 2986,
+      "chromosome": 19,
+      "position": 10897259,
+      "id": "19:10897259:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 2987,
+      "chromosome": 19,
+      "position": 10913749,
+      "id": "19:10913749:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 2988,
+      "chromosome": 19,
+      "position": 10920115,
+      "id": "19:10920115:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 2989,
+      "chromosome": 19,
+      "position": 10925279,
+      "id": "19:10925279:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 2990,
+      "chromosome": 19,
+      "position": 10937679,
+      "id": "19:10937679:C:A",
+      "ref": "C",
+      "alt": "A"
+    },
+    {
+      "index": 2991,
+      "chromosome": 19,
+      "position": 10937863,
+      "id": "19:10937863:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 2992,
+      "chromosome": 19,
+      "position": 10943902,
+      "id": "19:10943902:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 2993,
+      "chromosome": 19,
+      "position": 10945546,
+      "id": "19:10945546:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 2994,
+      "chromosome": 19,
+      "position": 10960903,
+      "id": "19:10960903:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 2995,
+      "chromosome": 19,
+      "position": 10978917,
+      "id": "19:10978917:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 2996,
+      "chromosome": 19,
+      "position": 10988818,
+      "id": "19:10988818:G:T",
+      "ref": "G",
+      "alt": "T"
+    },
+    {
+      "index": 2997,
+      "chromosome": 19,
+      "position": 11012579,
+      "id": "19:11012579:A:C",
+      "ref": "A",
+      "alt": "C"
+    },
+    {
+      "index": 2998,
+      "chromosome": 19,
+      "position": 11029216,
+      "id": "19:11029216:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 2999,
+      "chromosome": 19,
+      "position": 11029669,
+      "id": "19:11029669:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3000,
+      "chromosome": 19,
+      "position": 11034582,
+      "id": "19:11034582:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3001,
+      "chromosome": 19,
+      "position": 11035384,
+      "id": "19:11035384:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3002,
+      "chromosome": 19,
+      "position": 11063665,
+      "id": "19:11063665:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3003,
+      "chromosome": 19,
+      "position": 11065409,
+      "id": "19:11065409:A:C",
+      "ref": "A",
+      "alt": "C"
+    },
+    {
+      "index": 3004,
+      "chromosome": 19,
+      "position": 11065457,
+      "id": "19:11065457:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3005,
+      "chromosome": 19,
+      "position": 11083210,
+      "id": "19:11083210:G:T",
+      "ref": "G",
+      "alt": "T"
+    },
+    {
+      "index": 3006,
+      "chromosome": 19,
+      "position": 11084014,
+      "id": "19:11084014:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3007,
+      "chromosome": 19,
+      "position": 11092139,
+      "id": "19:11092139:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3008,
+      "chromosome": 19,
+      "position": 11097807,
+      "id": "19:11097807:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3009,
+      "chromosome": 19,
+      "position": 11098596,
+      "id": "19:11098596:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3010,
+      "chromosome": 19,
+      "position": 11102596,
+      "id": "19:11102596:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3011,
+      "chromosome": 19,
+      "position": 11105608,
+      "id": "19:11105608:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3012,
+      "chromosome": 19,
+      "position": 11113651,
+      "id": "19:11113651:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3013,
+      "chromosome": 19,
+      "position": 11116266,
+      "id": "19:11116266:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3014,
+      "chromosome": 19,
+      "position": 11127859,
+      "id": "19:11127859:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3015,
+      "chromosome": 19,
+      "position": 11128365,
+      "id": "19:11128365:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3016,
+      "chromosome": 19,
+      "position": 11131240,
+      "id": "19:11131240:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3017,
+      "chromosome": 19,
+      "position": 11133719,
+      "id": "19:11133719:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3018,
+      "chromosome": 19,
+      "position": 11143662,
+      "id": "19:11143662:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3019,
+      "chromosome": 19,
+      "position": 11163562,
+      "id": "19:11163562:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3021,
+      "chromosome": 19,
+      "position": 11165619,
+      "id": "19:11165619:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3022,
+      "chromosome": 19,
+      "position": 11166163,
+      "id": "19:11166163:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3023,
+      "chromosome": 19,
+      "position": 11166293,
+      "id": "19:11166293:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3024,
+      "chromosome": 19,
+      "position": 11167543,
+      "id": "19:11167543:C:A",
+      "ref": "C",
+      "alt": "A"
+    },
+    {
+      "index": 3025,
+      "chromosome": 19,
+      "position": 11169305,
+      "id": "19:11169305:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3026,
+      "chromosome": 19,
+      "position": 11170677,
+      "id": "19:11170677:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3027,
+      "chromosome": 19,
+      "position": 11171600,
+      "id": "19:11171600:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3028,
+      "chromosome": 19,
+      "position": 11174625,
+      "id": "19:11174625:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3029,
+      "chromosome": 19,
+      "position": 11175823,
+      "id": "19:11175823:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3030,
+      "chromosome": 19,
+      "position": 11188117,
+      "id": "19:11188117:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3031,
+      "chromosome": 19,
+      "position": 11188153,
+      "id": "19:11188153:A:C",
+      "ref": "A",
+      "alt": "C"
+    },
+    {
+      "index": 3032,
+      "chromosome": 19,
+      "position": 11188164,
+      "id": "19:11188164:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3033,
+      "chromosome": 19,
+      "position": 11188247,
+      "id": "19:11188247:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3034,
+      "chromosome": 19,
+      "position": 11188899,
+      "id": "19:11188899:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3035,
+      "chromosome": 19,
+      "position": 11189764,
+      "id": "19:11189764:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3036,
+      "chromosome": 19,
+      "position": 11190110,
+      "id": "19:11190110:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3037,
+      "chromosome": 19,
+      "position": 11190534,
+      "id": "19:11190534:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3038,
+      "chromosome": 19,
+      "position": 11190873,
+      "id": "19:11190873:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3039,
+      "chromosome": 19,
+      "position": 11192831,
+      "id": "19:11192831:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3040,
+      "chromosome": 19,
+      "position": 11198187,
+      "id": "19:11198187:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3041,
+      "chromosome": 19,
+      "position": 11199957,
+      "id": "19:11199957:G:T",
+      "ref": "G",
+      "alt": "T"
+    },
+    {
+      "index": 3042,
+      "chromosome": 19,
+      "position": 11200008,
+      "id": "19:11200008:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3043,
+      "chromosome": 19,
+      "position": 11200019,
+      "id": "19:11200019:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3044,
+      "chromosome": 19,
+      "position": 11200213,
+      "id": "19:11200213:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3045,
+      "chromosome": 19,
+      "position": 11200309,
+      "id": "19:11200309:C:A",
+      "ref": "C",
+      "alt": "A"
+    },
+    {
+      "index": 3046,
+      "chromosome": 19,
+      "position": 11201275,
+      "id": "19:11201275:A:T",
+      "ref": "A",
+      "alt": "T"
+    },
+    {
+      "index": 3047,
+      "chromosome": 19,
+      "position": 11202306,
+      "id": "19:11202306:G:T",
+      "ref": "G",
+      "alt": "T"
+    },
+    {
+      "index": 3048,
+      "chromosome": 19,
+      "position": 11206040,
+      "id": "19:11206040:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3049,
+      "chromosome": 19,
+      "position": 11206969,
+      "id": "19:11206969:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3050,
+      "chromosome": 19,
+      "position": 11207102,
+      "id": "19:11207102:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3051,
+      "chromosome": 19,
+      "position": 11207516,
+      "id": "19:11207516:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3052,
+      "chromosome": 19,
+      "position": 11209722,
+      "id": "19:11209722:C:A",
+      "ref": "C",
+      "alt": "A"
+    },
+    {
+      "index": 3053,
+      "chromosome": 19,
+      "position": 11213458,
+      "id": "19:11213458:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3054,
+      "chromosome": 19,
+      "position": 11214475,
+      "id": "19:11214475:T:G",
+      "ref": "T",
+      "alt": "G"
+    },
+    {
+      "index": 3055,
+      "chromosome": 19,
+      "position": 11215846,
+      "id": "19:11215846:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3056,
+      "chromosome": 19,
+      "position": 11216091,
+      "id": "19:11216091:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3057,
+      "chromosome": 19,
+      "position": 11216233,
+      "id": "19:11216233:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3058,
+      "chromosome": 19,
+      "position": 11216301,
+      "id": "19:11216301:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3059,
+      "chromosome": 19,
+      "position": 11218199,
+      "id": "19:11218199:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3060,
+      "chromosome": 19,
+      "position": 11218226,
+      "id": "19:11218226:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3061,
+      "chromosome": 19,
+      "position": 11221289,
+      "id": "19:11221289:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3062,
+      "chromosome": 19,
+      "position": 11221357,
+      "id": "19:11221357:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3063,
+      "chromosome": 19,
+      "position": 11221390,
+      "id": "19:11221390:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3064,
+      "chromosome": 19,
+      "position": 11221429,
+      "id": "19:11221429:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3065,
+      "chromosome": 19,
+      "position": 11221487,
+      "id": "19:11221487:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3066,
+      "chromosome": 19,
+      "position": 11222182,
+      "id": "19:11222182:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3067,
+      "chromosome": 19,
+      "position": 11222300,
+      "id": "19:11222300:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3068,
+      "chromosome": 19,
+      "position": 11223929,
+      "id": "19:11223929:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3069,
+      "chromosome": 19,
+      "position": 11223961,
+      "id": "19:11223961:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3070,
+      "chromosome": 19,
+      "position": 11224156,
+      "id": "19:11224156:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3071,
+      "chromosome": 19,
+      "position": 11224157,
+      "id": "19:11224157:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3072,
+      "chromosome": 19,
+      "position": 11224398,
+      "id": "19:11224398:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3073,
+      "chromosome": 19,
+      "position": 11224454,
+      "id": "19:11224454:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3074,
+      "chromosome": 19,
+      "position": 11226911,
+      "id": "19:11226911:C:A",
+      "ref": "C",
+      "alt": "A"
+    },
+    {
+      "index": 3075,
+      "chromosome": 19,
+      "position": 11226944,
+      "id": "19:11226944:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3076,
+      "chromosome": 19,
+      "position": 11227326,
+      "id": "19:11227326:C:G",
+      "ref": "C",
+      "alt": "G"
+    },
+    {
+      "index": 3077,
+      "chromosome": 19,
+      "position": 11227484,
+      "id": "19:11227484:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3078,
+      "chromosome": 19,
+      "position": 11227549,
+      "id": "19:11227549:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3079,
+      "chromosome": 19,
+      "position": 11227594,
+      "id": "19:11227594:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3080,
+      "chromosome": 19,
+      "position": 11227602,
+      "id": "19:11227602:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3081,
+      "chromosome": 19,
+      "position": 11228965,
+      "id": "19:11228965:C:A",
+      "ref": "C",
+      "alt": "A"
+    },
+    {
+      "index": 3082,
+      "chromosome": 19,
+      "position": 11230720,
+      "id": "19:11230720:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3083,
+      "chromosome": 19,
+      "position": 11230747,
+      "id": "19:11230747:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3084,
+      "chromosome": 19,
+      "position": 11230789,
+      "id": "19:11230789:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3085,
+      "chromosome": 19,
+      "position": 11230881,
+      "id": "19:11230881:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3086,
+      "chromosome": 19,
+      "position": 11230896,
+      "id": "19:11230896:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3087,
+      "chromosome": 19,
+      "position": 11231071,
+      "id": "19:11231071:C:A",
+      "ref": "C",
+      "alt": "A"
+    },
+    {
+      "index": 3088,
+      "chromosome": 19,
+      "position": 11231130,
+      "id": "19:11231130:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3089,
+      "chromosome": 19,
+      "position": 11231335,
+      "id": "19:11231335:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3090,
+      "chromosome": 19,
+      "position": 11233915,
+      "id": "19:11233915:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3091,
+      "chromosome": 19,
+      "position": 11233939,
+      "id": "19:11233939:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3092,
+      "chromosome": 19,
+      "position": 11236804,
+      "id": "19:11236804:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3093,
+      "chromosome": 19,
+      "position": 11238808,
+      "id": "19:11238808:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3094,
+      "chromosome": 19,
+      "position": 11240112,
+      "id": "19:11240112:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3095,
+      "chromosome": 19,
+      "position": 11240240,
+      "id": "19:11240240:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3096,
+      "chromosome": 19,
+      "position": 11241915,
+      "id": "19:11241915:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3097,
+      "chromosome": 19,
+      "position": 11241934,
+      "id": "19:11241934:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3098,
+      "chromosome": 19,
+      "position": 11241938,
+      "id": "19:11241938:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3099,
+      "chromosome": 19,
+      "position": 11241988,
+      "id": "19:11241988:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3100,
+      "chromosome": 19,
+      "position": 11242005,
+      "id": "19:11242005:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3101,
+      "chromosome": 19,
+      "position": 11242010,
+      "id": "19:11242010:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3102,
+      "chromosome": 19,
+      "position": 11242011,
+      "id": "19:11242011:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3103,
+      "chromosome": 19,
+      "position": 11242044,
+      "id": "19:11242044:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3104,
+      "chromosome": 19,
+      "position": 11242215,
+      "id": "19:11242215:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3105,
+      "chromosome": 19,
+      "position": 11242269,
+      "id": "19:11242269:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3106,
+      "chromosome": 19,
+      "position": 11242273,
+      "id": "19:11242273:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3107,
+      "chromosome": 19,
+      "position": 11242330,
+      "id": "19:11242330:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3108,
+      "chromosome": 19,
+      "position": 11242658,
+      "id": "19:11242658:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3109,
+      "chromosome": 19,
+      "position": 11243445,
+      "id": "19:11243445:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3110,
+      "chromosome": 19,
+      "position": 11243735,
+      "id": "19:11243735:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3111,
+      "chromosome": 19,
+      "position": 11244008,
+      "id": "19:11244008:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3112,
+      "chromosome": 19,
+      "position": 11245979,
+      "id": "19:11245979:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3113,
+      "chromosome": 19,
+      "position": 11258867,
+      "id": "19:11258867:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3114,
+      "chromosome": 19,
+      "position": 11262229,
+      "id": "19:11262229:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3115,
+      "chromosome": 19,
+      "position": 11266693,
+      "id": "19:11266693:T:G",
+      "ref": "T",
+      "alt": "G"
+    },
+    {
+      "index": 3116,
+      "chromosome": 19,
+      "position": 11267503,
+      "id": "19:11267503:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3117,
+      "chromosome": 19,
+      "position": 11269726,
+      "id": "19:11269726:G:T",
+      "ref": "G",
+      "alt": "T"
+    },
+    {
+      "index": 3118,
+      "chromosome": 19,
+      "position": 11270867,
+      "id": "19:11270867:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3119,
+      "chromosome": 19,
+      "position": 11276744,
+      "id": "19:11276744:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3120,
+      "chromosome": 19,
+      "position": 11278489,
+      "id": "19:11278489:C:A",
+      "ref": "C",
+      "alt": "A"
+    },
+    {
+      "index": 3121,
+      "chromosome": 19,
+      "position": 11280699,
+      "id": "19:11280699:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3122,
+      "chromosome": 19,
+      "position": 11280884,
+      "id": "19:11280884:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3123,
+      "chromosome": 19,
+      "position": 11284296,
+      "id": "19:11284296:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3124,
+      "chromosome": 19,
+      "position": 11284539,
+      "id": "19:11284539:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3125,
+      "chromosome": 19,
+      "position": 11285616,
+      "id": "19:11285616:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3126,
+      "chromosome": 19,
+      "position": 11286586,
+      "id": "19:11286586:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3127,
+      "chromosome": 19,
+      "position": 11288771,
+      "id": "19:11288771:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3128,
+      "chromosome": 19,
+      "position": 11302807,
+      "id": "19:11302807:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3129,
+      "chromosome": 19,
+      "position": 11303554,
+      "id": "19:11303554:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3130,
+      "chromosome": 19,
+      "position": 11303962,
+      "id": "19:11303962:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3131,
+      "chromosome": 19,
+      "position": 11304155,
+      "id": "19:11304155:G:T",
+      "ref": "G",
+      "alt": "T"
+    },
+    {
+      "index": 3132,
+      "chromosome": 19,
+      "position": 11309871,
+      "id": "19:11309871:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3133,
+      "chromosome": 19,
+      "position": 11311136,
+      "id": "19:11311136:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3134,
+      "chromosome": 19,
+      "position": 11312639,
+      "id": "19:11312639:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3135,
+      "chromosome": 19,
+      "position": 11312678,
+      "id": "19:11312678:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3136,
+      "chromosome": 19,
+      "position": 11319598,
+      "id": "19:11319598:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3137,
+      "chromosome": 19,
+      "position": 11319669,
+      "id": "19:11319669:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3138,
+      "chromosome": 19,
+      "position": 11322772,
+      "id": "19:11322772:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3139,
+      "chromosome": 19,
+      "position": 11323928,
+      "id": "19:11323928:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3140,
+      "chromosome": 19,
+      "position": 11324965,
+      "id": "19:11324965:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3141,
+      "chromosome": 19,
+      "position": 11325084,
+      "id": "19:11325084:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3142,
+      "chromosome": 19,
+      "position": 11327608,
+      "id": "19:11327608:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3143,
+      "chromosome": 19,
+      "position": 11330942,
+      "id": "19:11330942:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3144,
+      "chromosome": 19,
+      "position": 11332560,
+      "id": "19:11332560:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3145,
+      "chromosome": 19,
+      "position": 11332626,
+      "id": "19:11332626:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3146,
+      "chromosome": 19,
+      "position": 11333358,
+      "id": "19:11333358:G:T",
+      "ref": "G",
+      "alt": "T"
+    },
+    {
+      "index": 3147,
+      "chromosome": 19,
+      "position": 11339635,
+      "id": "19:11339635:C:G",
+      "ref": "C",
+      "alt": "G"
+    },
+    {
+      "index": 3148,
+      "chromosome": 19,
+      "position": 11342703,
+      "id": "19:11342703:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3149,
+      "chromosome": 19,
+      "position": 11343795,
+      "id": "19:11343795:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3150,
+      "chromosome": 19,
+      "position": 11346352,
+      "id": "19:11346352:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3151,
+      "chromosome": 19,
+      "position": 11347493,
+      "id": "19:11347493:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3152,
+      "chromosome": 19,
+      "position": 11348212,
+      "id": "19:11348212:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3153,
+      "chromosome": 19,
+      "position": 11348906,
+      "id": "19:11348906:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3154,
+      "chromosome": 19,
+      "position": 11348960,
+      "id": "19:11348960:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3155,
+      "chromosome": 19,
+      "position": 11350488,
+      "id": "19:11350488:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3156,
+      "chromosome": 19,
+      "position": 11352716,
+      "id": "19:11352716:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3157,
+      "chromosome": 19,
+      "position": 11354031,
+      "id": "19:11354031:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3158,
+      "chromosome": 19,
+      "position": 11359484,
+      "id": "19:11359484:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3159,
+      "chromosome": 19,
+      "position": 11361753,
+      "id": "19:11361753:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3160,
+      "chromosome": 19,
+      "position": 11363218,
+      "id": "19:11363218:T:A",
+      "ref": "T",
+      "alt": "A"
+    },
+    {
+      "index": 3161,
+      "chromosome": 19,
+      "position": 11363613,
+      "id": "19:11363613:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3162,
+      "chromosome": 19,
+      "position": 11364495,
+      "id": "19:11364495:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3163,
+      "chromosome": 19,
+      "position": 11374675,
+      "id": "19:11374675:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3164,
+      "chromosome": 19,
+      "position": 11377588,
+      "id": "19:11377588:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3165,
+      "chromosome": 19,
+      "position": 11393079,
+      "id": "19:11393079:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3166,
+      "chromosome": 19,
+      "position": 11394128,
+      "id": "19:11394128:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3167,
+      "chromosome": 19,
+      "position": 11400580,
+      "id": "19:11400580:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3168,
+      "chromosome": 19,
+      "position": 11401105,
+      "id": "19:11401105:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3169,
+      "chromosome": 19,
+      "position": 11403007,
+      "id": "19:11403007:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3170,
+      "chromosome": 19,
+      "position": 11409061,
+      "id": "19:11409061:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3171,
+      "chromosome": 19,
+      "position": 11411868,
+      "id": "19:11411868:C:A",
+      "ref": "C",
+      "alt": "A"
+    },
+    {
+      "index": 3172,
+      "chromosome": 19,
+      "position": 11417200,
+      "id": "19:11417200:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3173,
+      "chromosome": 19,
+      "position": 11423703,
+      "id": "19:11423703:C:G",
+      "ref": "C",
+      "alt": "G"
+    },
+    {
+      "index": 3174,
+      "chromosome": 19,
+      "position": 11425200,
+      "id": "19:11425200:T:G",
+      "ref": "T",
+      "alt": "G"
+    },
+    {
+      "index": 3175,
+      "chromosome": 19,
+      "position": 11426639,
+      "id": "19:11426639:C:A",
+      "ref": "C",
+      "alt": "A"
+    },
+    {
+      "index": 3176,
+      "chromosome": 19,
+      "position": 11432950,
+      "id": "19:11432950:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3177,
+      "chromosome": 19,
+      "position": 11434585,
+      "id": "19:11434585:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3178,
+      "chromosome": 19,
+      "position": 11444131,
+      "id": "19:11444131:C:G",
+      "ref": "C",
+      "alt": "G"
+    },
+    {
+      "index": 3179,
+      "chromosome": 19,
+      "position": 11445776,
+      "id": "19:11445776:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3180,
+      "chromosome": 19,
+      "position": 11446951,
+      "id": "19:11446951:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3181,
+      "chromosome": 19,
+      "position": 11461486,
+      "id": "19:11461486:G:T",
+      "ref": "G",
+      "alt": "T"
+    },
+    {
+      "index": 3182,
+      "chromosome": 19,
+      "position": 11465129,
+      "id": "19:11465129:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3183,
+      "chromosome": 19,
+      "position": 11474335,
+      "id": "19:11474335:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3184,
+      "chromosome": 19,
+      "position": 11489202,
+      "id": "19:11489202:C:G",
+      "ref": "C",
+      "alt": "G"
+    },
+    {
+      "index": 3185,
+      "chromosome": 19,
+      "position": 11490703,
+      "id": "19:11490703:G:T",
+      "ref": "G",
+      "alt": "T"
+    },
+    {
+      "index": 3186,
+      "chromosome": 19,
+      "position": 11492060,
+      "id": "19:11492060:A:C",
+      "ref": "A",
+      "alt": "C"
+    },
+    {
+      "index": 3187,
+      "chromosome": 19,
+      "position": 11498214,
+      "id": "19:11498214:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3188,
+      "chromosome": 19,
+      "position": 11502291,
+      "id": "19:11502291:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3189,
+      "chromosome": 19,
+      "position": 11508177,
+      "id": "19:11508177:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3190,
+      "chromosome": 19,
+      "position": 11508192,
+      "id": "19:11508192:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3191,
+      "chromosome": 19,
+      "position": 11510314,
+      "id": "19:11510314:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3192,
+      "chromosome": 19,
+      "position": 11510998,
+      "id": "19:11510998:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3193,
+      "chromosome": 19,
+      "position": 11524742,
+      "id": "19:11524742:G:T",
+      "ref": "G",
+      "alt": "T"
+    },
+    {
+      "index": 3194,
+      "chromosome": 19,
+      "position": 11525395,
+      "id": "19:11525395:G:T",
+      "ref": "G",
+      "alt": "T"
+    },
+    {
+      "index": 3195,
+      "chromosome": 19,
+      "position": 11525472,
+      "id": "19:11525472:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3196,
+      "chromosome": 19,
+      "position": 11526759,
+      "id": "19:11526759:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3197,
+      "chromosome": 19,
+      "position": 11531272,
+      "id": "19:11531272:T:G",
+      "ref": "T",
+      "alt": "G"
+    },
+    {
+      "index": 3198,
+      "chromosome": 19,
+      "position": 11536649,
+      "id": "19:11536649:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3199,
+      "chromosome": 19,
+      "position": 11537603,
+      "id": "19:11537603:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3200,
+      "chromosome": 19,
+      "position": 11541831,
+      "id": "19:11541831:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3201,
+      "chromosome": 19,
+      "position": 11547212,
+      "id": "19:11547212:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3202,
+      "chromosome": 19,
+      "position": 11552120,
+      "id": "19:11552120:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3203,
+      "chromosome": 19,
+      "position": 11556733,
+      "id": "19:11556733:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3204,
+      "chromosome": 19,
+      "position": 11558275,
+      "id": "19:11558275:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3205,
+      "chromosome": 19,
+      "position": 11559428,
+      "id": "19:11559428:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3206,
+      "chromosome": 19,
+      "position": 11559696,
+      "id": "19:11559696:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3207,
+      "chromosome": 19,
+      "position": 11559907,
+      "id": "19:11559907:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3208,
+      "chromosome": 19,
+      "position": 11561821,
+      "id": "19:11561821:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3209,
+      "chromosome": 19,
+      "position": 11568422,
+      "id": "19:11568422:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3210,
+      "chromosome": 19,
+      "position": 11572652,
+      "id": "19:11572652:G:T",
+      "ref": "G",
+      "alt": "T"
+    },
+    {
+      "index": 3211,
+      "chromosome": 19,
+      "position": 11574443,
+      "id": "19:11574443:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3212,
+      "chromosome": 19,
+      "position": 11576260,
+      "id": "19:11576260:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3213,
+      "chromosome": 19,
+      "position": 11584939,
+      "id": "19:11584939:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3214,
+      "chromosome": 19,
+      "position": 11587418,
+      "id": "19:11587418:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3215,
+      "chromosome": 19,
+      "position": 11588405,
+      "id": "19:11588405:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3216,
+      "chromosome": 19,
+      "position": 11596297,
+      "id": "19:11596297:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3217,
+      "chromosome": 19,
+      "position": 11598077,
+      "id": "19:11598077:T:G",
+      "ref": "T",
+      "alt": "G"
+    },
+    {
+      "index": 3218,
+      "chromosome": 19,
+      "position": 11598224,
+      "id": "19:11598224:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3219,
+      "chromosome": 19,
+      "position": 11606304,
+      "id": "19:11606304:G:T",
+      "ref": "G",
+      "alt": "T"
+    },
+    {
+      "index": 3220,
+      "chromosome": 19,
+      "position": 11607365,
+      "id": "19:11607365:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3221,
+      "chromosome": 19,
+      "position": 11617073,
+      "id": "19:11617073:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3222,
+      "chromosome": 19,
+      "position": 11621431,
+      "id": "19:11621431:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3223,
+      "chromosome": 19,
+      "position": 11624714,
+      "id": "19:11624714:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3224,
+      "chromosome": 19,
+      "position": 11624873,
+      "id": "19:11624873:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3225,
+      "chromosome": 19,
+      "position": 11625280,
+      "id": "19:11625280:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3226,
+      "chromosome": 19,
+      "position": 11638401,
+      "id": "19:11638401:C:A",
+      "ref": "C",
+      "alt": "A"
+    },
+    {
+      "index": 3227,
+      "chromosome": 19,
+      "position": 11646927,
+      "id": "19:11646927:T:C",
+      "ref": "T",
+      "alt": "C"
+    },
+    {
+      "index": 3228,
+      "chromosome": 19,
+      "position": 11649289,
+      "id": "19:11649289:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3229,
+      "chromosome": 19,
+      "position": 11651810,
+      "id": "19:11651810:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3230,
+      "chromosome": 19,
+      "position": 11655170,
+      "id": "19:11655170:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3231,
+      "chromosome": 19,
+      "position": 11656792,
+      "id": "19:11656792:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3232,
+      "chromosome": 19,
+      "position": 11657879,
+      "id": "19:11657879:G:A",
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "index": 3233,
+      "chromosome": 19,
+      "position": 11661890,
+      "id": "19:11661890:A:G",
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "index": 3234,
+      "chromosome": 19,
+      "position": 11662672,
+      "id": "19:11662672:G:T",
+      "ref": "G",
+      "alt": "T"
+    },
+    {
+      "index": 3235,
+      "chromosome": 19,
+      "position": 11662989,
+      "id": "19:11662989:C:T",
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "index": 3236,
+      "chromosome": 19,
+      "position": 11663274,
+      "id": "19:11663274:T:C",
+      "ref": "T",
+      "alt": "C"
+    }
+  ],
+  "means": [
+    0.39348370927318294,
+    0.03007518796992481,
+    0.6165413533834586,
+    0.02506265664160401,
+    0.017543859649122806,
+    0.7042606516290727,
+    1.1879699248120301,
+    0.6867167919799498,
+    0.3634085213032581,
+    0.5087719298245614,
+    1.581453634085213,
+    0.2606516290726817,
+    0.005012531328320802,
+    1.506265664160401,
+    0.0,
+    0.22055137844611528,
+    0.002506265664160401,
+    0.040100250626566414,
+    1.2581453634085213,
+    0.0,
+    0.02756892230576441,
+    1.493734335839599,
+    1.205513784461153,
+    0.005012531328320802,
+    0.002506265664160401,
+    0.005012531328320802,
+    1.4987468671679198,
+    0.23308270676691728,
+    0.23057644110275688,
+    0.23558897243107768,
+    0.0,
+    0.002506265664160401,
+    1.5037593984962405,
+    1.3283208020050126,
+    1.1478696741854637,
+    0.010025062656641603,
+    0.002506265664160401,
+    0.6466165413533834,
+    0.15288220551378445,
+    0.0,
+    0.0,
+    0.042606516290726815,
+    0.017543859649122806,
+    0.007518796992481203,
+    0.0,
+    0.010025062656641603,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.045112781954887216,
+    0.5714285714285714,
+    0.002506265664160401,
+    0.0,
+    0.06766917293233082,
+    0.9398496240601504,
+    0.015037593984962405,
+    0.49122807017543857,
+    0.0,
+    0.005012531328320802,
+    0.005012531328320802,
+    0.005012531328320802,
+    0.06766917293233082,
+    0.7969924812030075,
+    0.20551378446115287,
+    0.047619047619047616,
+    0.002506265664160401,
+    0.0,
+    0.0,
+    0.2531328320802005,
+    0.23809523809523808,
+    1.0,
+    0.15789473684210525,
+    0.24812030075187969,
+    0.9097744360902256,
+    0.0,
+    0.007518796992481203,
+    0.015037593984962405,
+    0.5087719298245614,
+    0.9724310776942355,
+    0.08521303258145363,
+    0.13533834586466165,
+    0.13533834586466165,
+    0.13784461152882205,
+    0.13533834586466165,
+    0.13784461152882205,
+    0.13784461152882205,
+    0.13784461152882205,
+    0.14285714285714285,
+    0.13784461152882205,
+    0.37092731829573933,
+    0.37092731829573933,
+    0.0,
+    0.0,
+    0.002506265664160401,
+    0.002506265664160401,
+    0.0,
+    0.010025062656641603,
+    0.14536340852130325,
+    0.0,
+    0.13533834586466165,
+    0.5263157894736842,
+    0.06265664160401002,
+    0.13533834586466165,
+    0.0,
+    0.03508771929824561,
+    0.16791979949874686,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.17293233082706766,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.002506265664160401,
+    0.0,
+    0.002506265664160401,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.3508771929824561,
+    0.7844611528822055,
+    0.0,
+    0.0,
+    0.0,
+    0.7844611528822055,
+    0.9172932330827067,
+    0.0,
+    0.0,
+    0.0,
+    0.9273182957393483,
+    0.0,
+    0.0,
+    0.0,
+    0.03007518796992481,
+    0.002506265664160401,
+    0.0,
+    0.6616541353383458,
+    0.18045112781954886,
+    0.007518796992481203,
+    0.0,
+    0.9072681704260651,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.002506265664160401,
+    0.3408521303258145,
+    0.010025062656641603,
+    0.0,
+    0.007518796992481203,
+    0.0,
+    1.3759398496240602,
+    0.37343358395989973,
+    0.731829573934837,
+    0.17543859649122806,
+    0.0,
+    0.11779448621553884,
+    0.017543859649122806,
+    0.7543859649122807,
+    1.363408521303258,
+    0.5538847117794486,
+    1.3283208020050126,
+    1.380952380952381,
+    0.3107769423558897,
+    0.07017543859649122,
+    0.0,
+    0.045112781954887216,
+    1.1478696741854637,
+    0.14536340852130325,
+    0.0,
+    0.012531328320802004,
+    1.2406015037593985,
+    0.08020050125313283,
+    0.0,
+    0.002506265664160401,
+    0.9674185463659147,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.007518796992481203,
+    0.0,
+    0.0,
+    0.11027568922305764,
+    0.0,
+    1.1027568922305764,
+    0.20300751879699247,
+    0.002506265664160401,
+    0.0,
+    0.2932330827067669,
+    0.0,
+    0.40852130325814534,
+    0.3182957393483709,
+    0.0,
+    0.3032581453634085,
+    0.0,
+    0.0,
+    0.08771929824561403,
+    0.3032581453634085,
+    0.002506265664160401,
+    0.005012531328320802,
+    1.5513784461152882,
+    0.002506265664160401,
+    0.0,
+    0.0,
+    0.2932330827067669,
+    0.3458646616541353,
+    0.3533834586466165,
+    0.012531328320802004,
+    0.15037593984962405,
+    0.05263157894736842,
+    0.3659147869674185,
+    0.02756892230576441,
+    0.6591478696741855,
+    0.6666666666666666,
+    0.5338345864661654,
+    1.31328320802005,
+    0.7944862155388471,
+    1.3157894736842106,
+    0.3157894736842105,
+    0.017543859649122806,
+    0.6516290726817042,
+    0.02506265664160401,
+    0.5939849624060151,
+    0.017543859649122806,
+    0.6290726817042607,
+    0.16541353383458646,
+    0.0,
+    0.05263157894736842,
+    0.0,
+    0.07017543859649122,
+    0.14536340852130325,
+    0.531328320802005,
+    0.0,
+    0.17543859649122806,
+    0.05764411027568922,
+    0.06015037593984962,
+    0.10025062656641603,
+    0.040100250626566414,
+    1.0827067669172932,
+    1.9197994987468672,
+    1.899749373433584,
+    0.0,
+    0.007518796992481203,
+    0.0,
+    0.0,
+    0.022556390977443608,
+    0.17794486215538846,
+    0.0,
+    0.11027568922305764,
+    0.03508771929824561,
+    0.005012531328320802,
+    0.16290726817042606,
+    0.0,
+    0.042606516290726815,
+    0.44110275689223055,
+    0.0,
+    0.045112781954887216,
+    0.13283208020050125,
+    0.08020050125313283,
+    0.0,
+    0.022556390977443608,
+    0.05012531328320802,
+    0.0,
+    0.007518796992481203,
+    0.07268170426065163,
+    0.007518796992481203,
+    0.0,
+    0.19047619047619047,
+    0.002506265664160401,
+    0.07518796992481203,
+    0.002506265664160401,
+    0.2781954887218045,
+    0.005012531328320802,
+    0.047619047619047616,
+    0.09273182957393483,
+    1.8045112781954886,
+    0.6215538847117794,
+    0.2857142857142857,
+    0.03007518796992481
+  ],
+  "scales": [
+    0.5511961421109273,
+    0.17079423596391746,
+    0.6833699979178993,
+    0.15631544991992638,
+    0.13128622409733112,
+    0.6699843953074297,
+    0.7024879803270689,
+    0.6787863247594453,
+    0.5536521813126434,
+    0.6444661256278248,
+    0.5775732589066824,
+    0.49784556033569877,
+    0.07062156793787161,
+    0.6043583059775113,
+    1.0,
+    0.4604440449589943,
+    0.049999842965563764,
+    0.19619434376722886,
+    0.690811566545821,
+    1.0,
+    0.16373416512341868,
+    0.6043583059775105,
+    0.6848666146668095,
+    0.07062156793787158,
+    0.04999984296556381,
+    0.07062156793787158,
+    0.6043894855219466,
+    0.4678198469493264,
+    0.4663809564483827,
+    0.46924093931211364,
+    1.0,
+    0.04999984296556349,
+    0.596027704740043,
+    0.690047353969393,
+    0.7049337216628865,
+    0.09962208979624984,
+    0.04999984296556376,
+    0.6511469201386763,
+    0.38019314924915026,
+    1.0,
+    1.0,
+    0.20196831697148684,
+    0.13128622409733176,
+    0.08638440069982035,
+    1.0,
+    0.09962208979624984,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.20755148483973282,
+    0.6366309462239002,
+    0.049999842965563826,
+    1.0,
+    0.2609647242354909,
+    0.6837835016556413,
+    0.12170236132510241,
+    0.604327124824404,
+    1.0,
+    0.07062156793787161,
+    0.07062156793787155,
+    0.07062156793787155,
+    0.2609647242354909,
+    0.6460917611711517,
+    0.43971929321731285,
+    0.21295885499997944,
+    0.04999984296556376,
+    1.0,
+    1.0,
+    0.4890622809893099,
+    0.47064439475911884,
+    0.7079923254047886,
+    0.39117018576695156,
+    0.47608493751981257,
+    0.6730618320947029,
+    1.0,
+    0.08638440069982045,
+    0.12170236132510247,
+    0.604327124824404,
+    0.6803668880777312,
+    0.2791984449450344,
+    0.3420846064985657,
+    0.3420846064985657,
+    0.34473681932931277,
+    0.3420846064985657,
+    0.34473681932931277,
+    0.34473681932931277,
+    0.34473681932931277,
+    0.35701752186714647,
+    0.34473681932931277,
+    0.5509225729938488,
+    0.5463544180345226,
+    1.0,
+    1.0,
+    0.04999984296556374,
+    0.04999984296556376,
+    1.0,
+    0.1222173968946028,
+    0.3524668608314425,
+    1.0,
+    0.34208460649856565,
+    0.6282283722864462,
+    0.2423443559625792,
+    0.34208460649856565,
+    1.0,
+    0.18400155231055365,
+    0.4120654418960329,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.39757305462864095,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.04999984296556382,
+    1.0,
+    0.04999984296556369,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.5223745498989161,
+    0.6963270253157894,
+    1.0,
+    1.0,
+    1.0,
+    0.6963270253157894,
+    0.7084712559664302,
+    1.0,
+    1.0,
+    1.0,
+    0.7060288721872565,
+    1.0,
+    1.0,
+    1.0,
+    0.17079423596391746,
+    0.049999842965563694,
+    1.0,
+    0.6741249006161752,
+    0.40980317666104643,
+    0.0863844006998202,
+    1.0,
+    0.7142813173148771,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.04999984296556373,
+    0.54299852133745,
+    0.09962208979624984,
+    1.0,
+    0.08638440069982022,
+    1.0,
+    0.6671846782399703,
+    0.5560295965644051,
+    0.6869820024620994,
+    0.39330008645951087,
+    1.0,
+    0.33004768831348785,
+    0.1491596593119443,
+    0.6971654470460328,
+    0.6494759105799282,
+    0.6538712148856184,
+    0.6565459380464352,
+    0.6490695829777892,
+    0.5332636055951181,
+    0.25544245225545664,
+    1.0,
+    0.2304401907563422,
+    0.7120088585081858,
+    0.35950718951460797,
+    1.0,
+    0.1112398046174047,
+    0.720105561112821,
+    0.28067937612193694,
+    1.0,
+    0.0499998429655639,
+    0.712537984042711,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.08638440069982005,
+    1.0,
+    1.0,
+    0.34375149003709154,
+    1.0,
+    0.7058420155556596,
+    0.4205152317025422,
+    0.04999984296556376,
+    1.0,
+    0.5171052289939662,
+    1.0,
+    0.5673025200856656,
+    0.531174612466761,
+    1.0,
+    0.5161690490969815,
+    1.0,
+    1.0,
+    0.30008279793675785,
+    0.5112904809571183,
+    0.049999842965563764,
+    0.07062156793787161,
+    0.5853190160185073,
+    0.04999984296556385,
+    1.0,
+    1.0,
+    0.5122355771757573,
+    0.5535727582948227,
+    0.5601041174487321,
+    0.11123980461740442,
+    0.3711981670490937,
+    0.2342520590586054,
+    0.5542644906277323,
+    0.16373416512341868,
+    0.6747209769089192,
+    0.6729031604361666,
+    0.6358016136631041,
+    0.6824686117388522,
+    0.6737986983515286,
+    0.6868082554387516,
+    0.5255633719489102,
+    0.13128622409733146,
+    0.6983267525953507,
+    0.17160143126439817,
+    0.6794984954270703,
+    0.13128622409733146,
+    0.6699843953074321,
+    0.3912665212408319,
+    1.0,
+    0.23425205905860577,
+    1.0,
+    0.2650724009447269,
+    0.3731896059234949,
+    0.6476454288255507,
+    1.0,
+    0.41197397004425096,
+    0.23306923183082956,
+    0.24808232412339373,
+    0.316584113777205,
+    0.2085779275344686,
+    0.7190056428955293,
+    0.2716033520630387,
+    0.3085659893244511,
+    1.0,
+    0.08638440069982037,
+    1.0,
+    1.0,
+    0.14848434329422208,
+    0.4016442233779188,
+    1.0,
+    0.34375149003709154,
+    0.1840015523105532,
+    0.0706215679378716,
+    0.3891093472696826,
+    1.0,
+    0.20196831697148696,
+    0.571604422662594,
+    1.0,
+    0.2075514848397327,
+    0.3393931623797237,
+    0.2894709717890917,
+    1.0,
+    0.14848434329422167,
+    0.21820349734013902,
+    1.0,
+    0.08638440069982035,
+    0.2871178644936269,
+    0.08638440069982017,
+    1.0,
+    0.40524076052947783,
+    0.04999984296556349,
+    0.273033460278624,
+    0.04999984296556352,
+    0.48049760326828467,
+    0.0706215679378716,
+    0.22441926221076267,
+    0.29857188194156226,
+    0.4151029696794671,
+    0.6562875702891118,
+    0.47869018090479404,
+    0.18488699891236016
+  ],
+  "targets": [
+    {
+      "score_row": 25,
+      "intercept": 1.4912280701754386,
+      "indices": [
+        38,
+        59,
+        71,
+        74,
+        80,
+        134,
+        164,
+        174,
+        182,
+        245,
+        275
+      ],
+      "coefficients": [
+        0.0002346527320301288,
+        -0.005956071765833316,
+        0.003217890021313424,
+        7.826662527813873e-05,
+        -0.5887680854004484,
+        0.00018589082763955536,
+        -0.0006103148178310601,
+        0.004375317149669783,
+        0.0023109846540051186,
+        0.003655130190572114,
+        0.0016415167970395702
+      ]
+    }
+  ]
+}

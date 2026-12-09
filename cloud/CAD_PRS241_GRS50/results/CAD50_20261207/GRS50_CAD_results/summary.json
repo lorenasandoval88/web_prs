@@ -1,0 +1,318 @@
+{
+  "status": "COMPLETED",
+  "score": "GRS50",
+  "requested_score": "GRS50",
+  "pgs_id": "PGS000011",
+  "role": "PRIMARY",
+  "targets": 50,
+  "score_definition_audit": {
+    "requested_score": "GRS50",
+    "display_name": "GRS50",
+    "source_pgs_id": "PGS000011",
+    "published_target_count": 50,
+    "retained_target_count": 50,
+    "excluded_target_count": 0,
+    "full_published_score_evaluated": true,
+    "excluded_targets": [],
+    "coordinate_corrections": [],
+    "retained_row_mapping": [
+      {
+        "score_row": 0,
+        "published_score_row": 0
+      },
+      {
+        "score_row": 1,
+        "published_score_row": 1
+      },
+      {
+        "score_row": 2,
+        "published_score_row": 2
+      },
+      {
+        "score_row": 3,
+        "published_score_row": 3
+      },
+      {
+        "score_row": 4,
+        "published_score_row": 4
+      },
+      {
+        "score_row": 5,
+        "published_score_row": 5
+      },
+      {
+        "score_row": 6,
+        "published_score_row": 6
+      },
+      {
+        "score_row": 7,
+        "published_score_row": 7
+      },
+      {
+        "score_row": 8,
+        "published_score_row": 8
+      },
+      {
+        "score_row": 9,
+        "published_score_row": 9
+      },
+      {
+        "score_row": 10,
+        "published_score_row": 10
+      },
+      {
+        "score_row": 11,
+        "published_score_row": 11
+      },
+      {
+        "score_row": 12,
+        "published_score_row": 12
+      },
+      {
+        "score_row": 13,
+        "published_score_row": 13
+      },
+      {
+        "score_row": 14,
+        "published_score_row": 14
+      },
+      {
+        "score_row": 15,
+        "published_score_row": 15
+      },
+      {
+        "score_row": 16,
+        "published_score_row": 16
+      },
+      {
+        "score_row": 17,
+        "published_score_row": 17
+      },
+      {
+        "score_row": 18,
+        "published_score_row": 18
+      },
+      {
+        "score_row": 19,
+        "published_score_row": 19
+      },
+      {
+        "score_row": 20,
+        "published_score_row": 20
+      },
+      {
+        "score_row": 21,
+        "published_score_row": 21
+      },
+      {
+        "score_row": 22,
+        "published_score_row": 22
+      },
+      {
+        "score_row": 23,
+        "published_score_row": 23
+      },
+      {
+        "score_row": 24,
+        "published_score_row": 24
+      },
+      {
+        "score_row": 25,
+        "published_score_row": 25
+      },
+      {
+        "score_row": 26,
+        "published_score_row": 26
+      },
+      {
+        "score_row": 27,
+        "published_score_row": 27
+      },
+      {
+        "score_row": 28,
+        "published_score_row": 28
+      },
+      {
+        "score_row": 29,
+        "published_score_row": 29
+      },
+      {
+        "score_row": 30,
+        "published_score_row": 30
+      },
+      {
+        "score_row": 31,
+        "published_score_row": 31
+      },
+      {
+        "score_row": 32,
+        "published_score_row": 32
+      },
+      {
+        "score_row": 33,
+        "published_score_row": 33
+      },
+      {
+        "score_row": 34,
+        "published_score_row": 34
+      },
+      {
+        "score_row": 35,
+        "published_score_row": 35
+      },
+      {
+        "score_row": 36,
+        "published_score_row": 36
+      },
+      {
+        "score_row": 37,
+        "published_score_row": 37
+      },
+      {
+        "score_row": 38,
+        "published_score_row": 38
+      },
+      {
+        "score_row": 39,
+        "published_score_row": 39
+      },
+      {
+        "score_row": 40,
+        "published_score_row": 40
+      },
+      {
+        "score_row": 41,
+        "published_score_row": 41
+      },
+      {
+        "score_row": 42,
+        "published_score_row": 42
+      },
+      {
+        "score_row": 43,
+        "published_score_row": 43
+      },
+      {
+        "score_row": 44,
+        "published_score_row": 44
+      },
+      {
+        "score_row": 45,
+        "published_score_row": 45
+      },
+      {
+        "score_row": 46,
+        "published_score_row": 46
+      },
+      {
+        "score_row": 47,
+        "published_score_row": 47
+      },
+      {
+        "score_row": 48,
+        "published_score_row": 48
+      },
+      {
+        "score_row": 49,
+        "published_score_row": 49
+      }
+    ],
+    "published_weights_unchanged": true,
+    "score_rescaled": false,
+    "scope": "Same retained targets in training, 501 test, PGP72, Michigan63 and browser; omitted targets are not assigned genotypes"
+  },
+  "reference_train_people": 2003,
+  "reference_test_people": 501,
+  "PGP_inference_people": 72,
+  "Michigan_paired_people": 63,
+  "Michigan_complete_primary_pairs": 63,
+  "Michigan_complete_all_target_pairs": 63,
+  "comparator_coverage_scope": "ALL_RETAINED_TARGETS_COMPARED",
+  "complete_primary_score_metrics": [
+    {
+      "score": "GRS50",
+      "cohort": "1000G501",
+      "model_set": "POOLED",
+      "score_mode": "observed_plus_imputed_dosage",
+      "adjustment": "PGS_raw",
+      "group": "ALL",
+      "n": 501,
+      "excluded": 0,
+      "MAE": 0.029252464965157498,
+      "RMSE": 0.03955113131027107,
+      "mean_signed_error": 0.0069651270016973426,
+      "Pearson_r": 0.995940671370172,
+      "correlation_squared": 0.9918978208892688,
+      "coefficient_of_determination_R2": 0.991631526010161
+    },
+    {
+      "score": "GRS50",
+      "cohort": "1000G501",
+      "model_set": "GROUP_INFERRED",
+      "score_mode": "observed_plus_imputed_dosage",
+      "adjustment": "PGS_raw",
+      "group": "ALL",
+      "n": 501,
+      "excluded": 0,
+      "MAE": 0.02588661684911532,
+      "RMSE": 0.03691811738274594,
+      "mean_signed_error": 0.004918753275809816,
+      "Pearson_r": 0.9964126291339579,
+      "correlation_squared": 0.9928381274976463,
+      "coefficient_of_determination_R2": 0.9927086567725933
+    },
+    {
+      "score": "GRS50",
+      "cohort": "PGP63",
+      "model_set": "POOLED",
+      "score_mode": "observed_plus_imputed_dosage",
+      "adjustment": "PGS_raw",
+      "group": "ALL",
+      "n": 63,
+      "excluded": 0,
+      "MAE": 0.022832813772499193,
+      "RMSE": 0.02797141489664192,
+      "mean_signed_error": 0.008866733372071637,
+      "Pearson_r": 0.9980374208926206,
+      "correlation_squared": 0.996078693501994,
+      "coefficient_of_determination_R2": 0.9956382909414473
+    },
+    {
+      "score": "GRS50",
+      "cohort": "PGP63",
+      "model_set": "GROUP_INFERRED",
+      "score_mode": "observed_plus_imputed_dosage",
+      "adjustment": "PGS_raw",
+      "group": "ALL",
+      "n": 63,
+      "excluded": 0,
+      "MAE": 0.02053095269076689,
+      "RMSE": 0.026503487522940707,
+      "mean_signed_error": 0.003153702391892839,
+      "Pearson_r": 0.998067926108239,
+      "correlation_squared": 0.9961395851260013,
+      "coefficient_of_determination_R2": 0.996084079433595
+    }
+  ],
+  "trained_model_sets": [
+    "POOLED",
+    "AFR",
+    "AMR",
+    "EAS",
+    "EUR",
+    "SAS"
+  ],
+  "modes": [
+    "observed_plus_imputed_dosage",
+    "all_target_dosage"
+  ],
+  "ancestry_refitted": false,
+  "CAD_score_adjustments_fitted_on_training_only": true,
+  "matched_WGS_used": false,
+  "browser_parity": "PASSED",
+  "postprocessing_seconds": 1082.5,
+  "observed_call_pairs": 2526,
+  "observed_call_disagreements": 2,
+  "figure_pngs": 20,
+  "score_missingness_policy": "all_retained_targets_required_per_person; fixed_global_exclusions_logged; no rescaling"
+}

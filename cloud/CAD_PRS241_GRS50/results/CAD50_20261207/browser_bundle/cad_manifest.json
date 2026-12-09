@@ -1,0 +1,1234 @@
+{
+  "name": "GRS50",
+  "pgs_id": "PGS000011",
+  "role": "PRIMARY",
+  "definitions": [
+    {
+      "score_row": 0,
+      "chromosome": 1,
+      "position": 109818530,
+      "effect_allele": "T",
+      "other_allele": "C",
+      "effect_weight": 0.10436001532424286,
+      "rsid": "rs646776",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 1,
+      "chromosome": 1,
+      "position": 56962821,
+      "effect_allele": "A",
+      "other_allele": "G",
+      "effect_weight": 0.10436001532424286,
+      "rsid": "rs17114036",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 2,
+      "chromosome": 1,
+      "position": 55496039,
+      "effect_allele": "T",
+      "other_allele": "C",
+      "effect_weight": 0.0769610411361284,
+      "rsid": "rs11206510",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 3,
+      "chromosome": 1,
+      "position": 222823529,
+      "effect_allele": "C",
+      "other_allele": "A",
+      "effect_weight": 0.131028262406404,
+      "rsid": "rs17465637",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 4,
+      "chromosome": 2,
+      "position": 203745885,
+      "effect_allele": "C",
+      "other_allele": "T",
+      "effect_weight": 0.11332868530700327,
+      "rsid": "rs6725887",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": "complement",
+      "published_effect_allele": "G",
+      "published_other_allele": "A"
+    },
+    {
+      "score_row": 5,
+      "chromosome": 3,
+      "position": 138122122,
+      "effect_allele": "T",
+      "other_allele": "C",
+      "effect_weight": 0.06765864847381486,
+      "rsid": "rs9818870",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 6,
+      "chromosome": 6,
+      "position": 35034800,
+      "effect_allele": "G",
+      "other_allele": "C",
+      "effect_weight": 0.06765864847381486,
+      "rsid": "rs17609940",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 7,
+      "chromosome": 6,
+      "position": 12927544,
+      "effect_allele": "G",
+      "other_allele": "C",
+      "effect_weight": 0.09531017980432493,
+      "rsid": "rs12526453",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 8,
+      "chromosome": 6,
+      "position": 134214525,
+      "effect_allele": "C",
+      "other_allele": "G",
+      "effect_weight": 0.06765864847381486,
+      "rsid": "rs12190287",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 9,
+      "chromosome": 6,
+      "position": 160961137,
+      "effect_allele": "C",
+      "other_allele": "T",
+      "effect_weight": 0.412109650826833,
+      "rsid": "rs3798220",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 10,
+      "chromosome": 6,
+      "position": 161010118,
+      "effect_allele": "G",
+      "other_allele": "A",
+      "effect_weight": 0.371563556432483,
+      "rsid": "rs10455872",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": "complement",
+      "published_effect_allele": "C",
+      "published_other_allele": "T"
+    },
+    {
+      "score_row": 11,
+      "chromosome": 7,
+      "position": 129663496,
+      "effect_allele": "C",
+      "other_allele": "T",
+      "effect_weight": 0.08617769624105241,
+      "rsid": "rs11556924",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 12,
+      "chromosome": 9,
+      "position": 22098574,
+      "effect_allele": "G",
+      "other_allele": "A",
+      "effect_weight": 0.25464221837358075,
+      "rsid": "rs4977574",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 13,
+      "chromosome": 9,
+      "position": 136154168,
+      "effect_allele": "C",
+      "other_allele": "T",
+      "effect_weight": 0.06765864847381486,
+      "rsid": "rs579459",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 14,
+      "chromosome": 10,
+      "position": 44775824,
+      "effect_allele": "C",
+      "other_allele": "T",
+      "effect_weight": 0.06765864847381486,
+      "rsid": "rs1746048",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 15,
+      "chromosome": 10,
+      "position": 104719096,
+      "effect_allele": "G",
+      "other_allele": "A",
+      "effect_weight": 0.11332868530700327,
+      "rsid": "rs12413409",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 16,
+      "chromosome": 11,
+      "position": 116648917,
+      "effect_allele": "G",
+      "other_allele": "C",
+      "effect_weight": 0.12221763272424911,
+      "rsid": "rs964184",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 17,
+      "chromosome": 12,
+      "position": 121435587,
+      "effect_allele": "T",
+      "other_allele": "G",
+      "effect_weight": 0.0769610411361284,
+      "rsid": "rs2259816",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 18,
+      "chromosome": 12,
+      "position": 111884608,
+      "effect_allele": "T",
+      "other_allele": "C",
+      "effect_weight": 0.06765864847381486,
+      "rsid": "rs3184504",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 19,
+      "chromosome": 13,
+      "position": 110960712,
+      "effect_allele": "G",
+      "other_allele": "A",
+      "effect_weight": 0.06765864847381486,
+      "rsid": "rs4773144",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 20,
+      "chromosome": 14,
+      "position": 100133942,
+      "effect_allele": "C",
+      "other_allele": "T",
+      "effect_weight": 0.058268908123975824,
+      "rsid": "rs2895811",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 21,
+      "chromosome": 15,
+      "position": 79089111,
+      "effect_allele": "A",
+      "other_allele": "G",
+      "effect_weight": 0.0769610411361284,
+      "rsid": "rs3825807",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 22,
+      "chromosome": 17,
+      "position": 17543722,
+      "effect_allele": "G",
+      "other_allele": "A",
+      "effect_weight": 0.058268908123975824,
+      "rsid": "rs12936587",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 23,
+      "chromosome": 17,
+      "position": 2126504,
+      "effect_allele": "C",
+      "other_allele": "G",
+      "effect_weight": 0.06765864847381486,
+      "rsid": "rs216172",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 24,
+      "chromosome": 17,
+      "position": 46991752,
+      "effect_allele": "A",
+      "other_allele": "G",
+      "effect_weight": 0.058268908123975824,
+      "rsid": "rs318090",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 25,
+      "chromosome": 19,
+      "position": 11163601,
+      "effect_allele": "G",
+      "other_allele": "T",
+      "effect_weight": 0.09531017980432493,
+      "rsid": "rs1122608",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 26,
+      "chromosome": 21,
+      "position": 35599128,
+      "effect_allele": "T",
+      "other_allele": "C",
+      "effect_weight": 0.12221763272424911,
+      "rsid": "rs9982601",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 27,
+      "chromosome": 1,
+      "position": 154422067,
+      "effect_allele": "T",
+      "other_allele": "C",
+      "effect_weight": 0.03922071315328133,
+      "rsid": "rs4845625",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 28,
+      "chromosome": 2,
+      "position": 85767735,
+      "effect_allele": "T",
+      "other_allele": "C",
+      "effect_weight": 0.04879016416943205,
+      "rsid": "rs2028900",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 29,
+      "chromosome": 2,
+      "position": 44072576,
+      "effect_allele": "G",
+      "other_allele": "T",
+      "effect_weight": 0.058268908123975824,
+      "rsid": "rs4299376",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 30,
+      "chromosome": 2,
+      "position": 21286057,
+      "effect_allele": "C",
+      "other_allele": "T",
+      "effect_weight": 0.0769610411361284,
+      "rsid": "rs515135",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 31,
+      "chromosome": 2,
+      "position": 145801461,
+      "effect_allele": "C",
+      "other_allele": "T",
+      "effect_weight": 0.03922071315328133,
+      "rsid": "rs2252641",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 32,
+      "chromosome": 4,
+      "position": 148393664,
+      "effect_allele": "T",
+      "other_allele": "C",
+      "effect_weight": 0.058268908123975824,
+      "rsid": "rs1878406",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 33,
+      "chromosome": 4,
+      "position": 156635309,
+      "effect_allele": "G",
+      "other_allele": "A",
+      "effect_weight": 0.058268908123975824,
+      "rsid": "rs7692387",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 34,
+      "chromosome": 5,
+      "position": 131667353,
+      "effect_allele": "G",
+      "other_allele": "A",
+      "effect_weight": 0.08617769624105241,
+      "rsid": "rs273909",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 35,
+      "chromosome": 6,
+      "position": 39174922,
+      "effect_allele": "T",
+      "other_allele": "C",
+      "effect_weight": 0.058268908123975824,
+      "rsid": "rs10947789",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 36,
+      "chromosome": 6,
+      "position": 160863532,
+      "effect_allele": "C",
+      "other_allele": "T",
+      "effect_weight": 0.058268908123975824,
+      "rsid": "rs2048327",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 37,
+      "chromosome": 6,
+      "position": 161143608,
+      "effect_allele": "T",
+      "other_allele": "C",
+      "effect_weight": 0.058268908123975824,
+      "rsid": "rs4252120",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 38,
+      "chromosome": 7,
+      "position": 19031935,
+      "effect_allele": "T",
+      "other_allele": "C",
+      "effect_weight": 0.06765864847381486,
+      "rsid": "rs11984041",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 39,
+      "chromosome": 7,
+      "position": 107244545,
+      "effect_allele": "C",
+      "other_allele": "T",
+      "effect_weight": 0.0769610411361284,
+      "rsid": "rs10953541",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 40,
+      "chromosome": 8,
+      "position": 126490972,
+      "effect_allele": "A",
+      "other_allele": "T",
+      "effect_weight": 0.03922071315328133,
+      "rsid": "rs2954029",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 41,
+      "chromosome": 9,
+      "position": 22003223,
+      "effect_allele": "T",
+      "other_allele": "C",
+      "effect_weight": 0.14842000511827322,
+      "rsid": "rs3217992",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 42,
+      "chromosome": 10,
+      "position": 30323892,
+      "effect_allele": "A",
+      "other_allele": "G",
+      "effect_weight": 0.058268908123975824,
+      "rsid": "rs2487928",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 43,
+      "chromosome": 10,
+      "position": 44539913,
+      "effect_allele": "G",
+      "other_allele": "T",
+      "effect_weight": 0.04879016416943205,
+      "rsid": "rs2047009",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 44,
+      "chromosome": 10,
+      "position": 91002927,
+      "effect_allele": "T",
+      "other_allele": "C",
+      "effect_weight": 0.058268908123975824,
+      "rsid": "rs1412444",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 45,
+      "chromosome": 11,
+      "position": 103693627,
+      "effect_allele": "G",
+      "other_allele": "A",
+      "effect_weight": 0.06765864847381486,
+      "rsid": "rs11226029",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 46,
+      "chromosome": 13,
+      "position": 28973621,
+      "effect_allele": "A",
+      "other_allele": "G",
+      "effect_weight": 0.04879016416943205,
+      "rsid": "rs9319428",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 47,
+      "chromosome": 13,
+      "position": 111049623,
+      "effect_allele": "T",
+      "other_allele": "C",
+      "effect_weight": 0.0769610411361284,
+      "rsid": "rs9515203",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 48,
+      "chromosome": 15,
+      "position": 79141784,
+      "effect_allele": "T",
+      "other_allele": "C",
+      "effect_weight": 0.06765864847381486,
+      "rsid": "rs7173743",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    },
+    {
+      "score_row": 49,
+      "chromosome": 15,
+      "position": 91416550,
+      "effect_allele": "A",
+      "other_allele": "C",
+      "effect_weight": 0.04879016416943205,
+      "rsid": "rs17514846",
+      "allele_alignment_policy": "literal_or_nonpalindromic_biallelic_SNP_complement",
+      "score_allele_orientation": null,
+      "published_effect_allele": null,
+      "published_other_allele": null
+    }
+  ],
+  "adjustment_reference": {
+    "frozen_ancestry": {
+      "model_uri": "gs://all23_0710/ancestry/my23_v5_ancestry_model/5_fit_pca_and_classifier/results/my23-20261028-154934/model.joblib",
+      "source_run_id": "my23-20261028-154934",
+      "model_name": "my23_v5_ancestry_model",
+      "model_sha256": "907f29d8145ceb34c9fcfeb209dee4b35af8df120a7919a46d31a9f8231ca8fa",
+      "markers_sha256": "772bea50eb7b044afaa09b1895354bb61bbcf2080fa6e4c451d05aa1761dff83",
+      "sklearn_version": "1.7.2",
+      "training_people": 2003,
+      "training_keep_uri": "gs://all23_0710/ancestry/my23_v5_ancestry_model/2_split_the_samples/results/my23-20261028-154934/train2003.keep",
+      "training_ids_sha256": "f6368f31c239e4f00c303825de1eb09337a31035f078ce45acbd984289d33df9",
+      "minimum_called_fraction": 0.9,
+      "marker_count": 335663,
+      "pc_count": 10,
+      "projection": "saved_mean_imputer_then_saved_StandardScaler_then_saved_PCA; chromosome_block_sums",
+      "ancestry_model_refitted": false,
+      "minimum_observed_called_fraction": 1.0,
+      "classifier": {
+        "classes": [
+          "AFR",
+          "AMR",
+          "EAS",
+          "EUR",
+          "SAS"
+        ],
+        "coefficients": [
+          [
+            -0.10927185722491885,
+            -0.052931301237799364,
+            0.21762832697172682,
+            -0.2280752274260313,
+            -0.3514259570580142,
+            0.2635941128752763,
+            -0.04674618159876232,
+            -0.0223417482329733,
+            0.08740663080268518,
+            0.24730556149964653
+          ],
+          [
+            -0.05797676431095153,
+            -0.041554893565639496,
+            0.27852111742603985,
+            -0.22710473677157716,
+            0.41332233373438215,
+            -0.21924581943057148,
+            -0.04214722472600182,
+            0.003122482334400622,
+            0.011227692751523912,
+            -0.25474520469712836
+          ],
+          [
+            0.03990706751141819,
+            0.1163744900156691,
+            -0.06269037508936799,
+            0.10405385236212329,
+            0.005430986915779089,
+            0.0022657152122365063,
+            7.329382559775134e-05,
+            0.001341834435303629,
+            0.0021682351899925552,
+            -0.008656111287783784
+          ],
+          [
+            0.009650170079443424,
+            -0.016326380837299283,
+            -0.3004330164819838,
+            0.4311460007038954,
+            -0.05600472504532191,
+            -0.043198799755127554,
+            0.0871808274738654,
+            0.01582489523367672,
+            -0.07537167928357764,
+            -0.011702777318540454
+          ],
+          [
+            0.1176913839453856,
+            -0.005561914375015696,
+            -0.13302605282634003,
+            -0.08001988886844372,
+            -0.011322638546825492,
+            -0.0034152089018615467,
+            0.0016392850252853908,
+            0.0020525362295666398,
+            -0.025430879460605366,
+            0.027798531803839007
+          ]
+        ],
+        "intercept": [
+          0.03230872336897702,
+          -0.01519992245033939,
+          -0.0024725455792975227,
+          -0.013297720507003648,
+          -0.0013385348323391136
+        ],
+        "C": 1.0
+      }
+    },
+    "projection": "existing_frozen_ancestry_pipeline",
+    "pgs_regression_intercept": 3.6909026764301474,
+    "pgs_regression_coefficients": [
+      0.0016716944915998282,
+      0.00019208068627934096,
+      0.0001775578363574276,
+      0.0008341080941418957,
+      0.0015115234403745605,
+      0.0008116761122358454,
+      0.00020467874792668778,
+      0.0005398803771830097,
+      -0.00019938610870581067,
+      -0.0011233629171228244
+    ],
+    "residual_mean": 1.6406690728359778e-17,
+    "residual_sd": 0.4088662249411789,
+    "group_statistics": {
+      "AFR": {
+        "n": 524,
+        "mean": 3.3090806311783627,
+        "sd": 0.33740765779050585
+      },
+      "AMR": {
+        "n": 272,
+        "mean": 3.7927224965456294,
+        "sd": 0.4902213156615247
+      },
+      "EAS": {
+        "n": 400,
+        "mean": 3.9279454964949547,
+        "sd": 0.4034672556866869
+      },
+      "EUR": {
+        "n": 408,
+        "mean": 3.8262639516225208,
+        "sd": 0.4300382536090582
+      },
+      "SAS": {
+        "n": 399,
+        "mean": 3.746880702435198,
+        "sd": 0.4329482662258496
+      }
+    },
+    "pgs_reference_n": 2003,
+    "excluded_reference_training_rows": [],
+    "classifier": {
+      "classes": [
+        "AFR",
+        "AMR",
+        "EAS",
+        "EUR",
+        "SAS"
+      ],
+      "coefficients": [
+        [
+          -0.10927185722491885,
+          -0.052931301237799364,
+          0.21762832697172682,
+          -0.2280752274260313,
+          -0.3514259570580142,
+          0.2635941128752763,
+          -0.04674618159876232,
+          -0.0223417482329733,
+          0.08740663080268518,
+          0.24730556149964653
+        ],
+        [
+          -0.05797676431095153,
+          -0.041554893565639496,
+          0.27852111742603985,
+          -0.22710473677157716,
+          0.41332233373438215,
+          -0.21924581943057148,
+          -0.04214722472600182,
+          0.003122482334400622,
+          0.011227692751523912,
+          -0.25474520469712836
+        ],
+        [
+          0.03990706751141819,
+          0.1163744900156691,
+          -0.06269037508936799,
+          0.10405385236212329,
+          0.005430986915779089,
+          0.0022657152122365063,
+          7.329382559775134e-05,
+          0.001341834435303629,
+          0.0021682351899925552,
+          -0.008656111287783784
+        ],
+        [
+          0.009650170079443424,
+          -0.016326380837299283,
+          -0.3004330164819838,
+          0.4311460007038954,
+          -0.05600472504532191,
+          -0.043198799755127554,
+          0.0871808274738654,
+          0.01582489523367672,
+          -0.07537167928357764,
+          -0.011702777318540454
+        ],
+        [
+          0.1176913839453856,
+          -0.005561914375015696,
+          -0.13302605282634003,
+          -0.08001988886844372,
+          -0.011322638546825492,
+          -0.0034152089018615467,
+          0.0016392850252853908,
+          0.0020525362295666398,
+          -0.025430879460605366,
+          0.027798531803839007
+        ]
+      ],
+      "intercept": [
+        0.03230872336897702,
+        -0.01519992245033939,
+        -0.0024725455792975227,
+        -0.013297720507003648,
+        -0.0013385348323391136
+      ],
+      "C": 1.0
+    },
+    "weights_definition": "probabilities_from_existing_frozen_my23_v5_ancestry_classifier_on_its_own_saved_PCs",
+    "group_order": [
+      "AFR",
+      "AMR",
+      "EAS",
+      "EUR",
+      "SAS"
+    ],
+    "SD_ddof": 1,
+    "reference_percentile_thresholds": [
+      3.2577463525238413,
+      3.552397265193152,
+      3.8166062796269746,
+      4.103818705763595
+    ]
+  },
+  "model_files": {
+    "POOLED": [
+      "models/POOLED/chr1.json",
+      "models/POOLED/chr2.json",
+      "models/POOLED/chr3.json",
+      "models/POOLED/chr4.json",
+      "models/POOLED/chr5.json",
+      "models/POOLED/chr6.json",
+      "models/POOLED/chr7.json",
+      "models/POOLED/chr8.json",
+      "models/POOLED/chr9.json",
+      "models/POOLED/chr10.json",
+      "models/POOLED/chr11.json",
+      "models/POOLED/chr12.json",
+      "models/POOLED/chr13.json",
+      "models/POOLED/chr14.json",
+      "models/POOLED/chr15.json",
+      "models/POOLED/chr17.json",
+      "models/POOLED/chr19.json",
+      "models/POOLED/chr21.json"
+    ],
+    "AFR": [
+      "models/AFR/chr1.json",
+      "models/AFR/chr2.json",
+      "models/AFR/chr3.json",
+      "models/AFR/chr4.json",
+      "models/AFR/chr5.json",
+      "models/AFR/chr6.json",
+      "models/AFR/chr7.json",
+      "models/AFR/chr8.json",
+      "models/AFR/chr9.json",
+      "models/AFR/chr10.json",
+      "models/AFR/chr11.json",
+      "models/AFR/chr12.json",
+      "models/AFR/chr13.json",
+      "models/AFR/chr14.json",
+      "models/AFR/chr15.json",
+      "models/AFR/chr17.json",
+      "models/AFR/chr19.json",
+      "models/AFR/chr21.json"
+    ],
+    "AMR": [
+      "models/AMR/chr1.json",
+      "models/AMR/chr2.json",
+      "models/AMR/chr3.json",
+      "models/AMR/chr4.json",
+      "models/AMR/chr5.json",
+      "models/AMR/chr6.json",
+      "models/AMR/chr7.json",
+      "models/AMR/chr8.json",
+      "models/AMR/chr9.json",
+      "models/AMR/chr10.json",
+      "models/AMR/chr11.json",
+      "models/AMR/chr12.json",
+      "models/AMR/chr13.json",
+      "models/AMR/chr14.json",
+      "models/AMR/chr15.json",
+      "models/AMR/chr17.json",
+      "models/AMR/chr19.json",
+      "models/AMR/chr21.json"
+    ],
+    "EAS": [
+      "models/EAS/chr1.json",
+      "models/EAS/chr2.json",
+      "models/EAS/chr3.json",
+      "models/EAS/chr4.json",
+      "models/EAS/chr5.json",
+      "models/EAS/chr6.json",
+      "models/EAS/chr7.json",
+      "models/EAS/chr8.json",
+      "models/EAS/chr9.json",
+      "models/EAS/chr10.json",
+      "models/EAS/chr11.json",
+      "models/EAS/chr12.json",
+      "models/EAS/chr13.json",
+      "models/EAS/chr14.json",
+      "models/EAS/chr15.json",
+      "models/EAS/chr17.json",
+      "models/EAS/chr19.json",
+      "models/EAS/chr21.json"
+    ],
+    "EUR": [
+      "models/EUR/chr1.json",
+      "models/EUR/chr2.json",
+      "models/EUR/chr3.json",
+      "models/EUR/chr4.json",
+      "models/EUR/chr5.json",
+      "models/EUR/chr6.json",
+      "models/EUR/chr7.json",
+      "models/EUR/chr8.json",
+      "models/EUR/chr9.json",
+      "models/EUR/chr10.json",
+      "models/EUR/chr11.json",
+      "models/EUR/chr12.json",
+      "models/EUR/chr13.json",
+      "models/EUR/chr14.json",
+      "models/EUR/chr15.json",
+      "models/EUR/chr17.json",
+      "models/EUR/chr19.json",
+      "models/EUR/chr21.json"
+    ],
+    "SAS": [
+      "models/SAS/chr1.json",
+      "models/SAS/chr2.json",
+      "models/SAS/chr3.json",
+      "models/SAS/chr4.json",
+      "models/SAS/chr5.json",
+      "models/SAS/chr6.json",
+      "models/SAS/chr7.json",
+      "models/SAS/chr8.json",
+      "models/SAS/chr9.json",
+      "models/SAS/chr10.json",
+      "models/SAS/chr11.json",
+      "models/SAS/chr12.json",
+      "models/SAS/chr13.json",
+      "models/SAS/chr14.json",
+      "models/SAS/chr15.json",
+      "models/SAS/chr17.json",
+      "models/SAS/chr19.json",
+      "models/SAS/chr21.json"
+    ]
+  },
+  "score_definition_audit": {
+    "requested_score": "GRS50",
+    "display_name": "GRS50",
+    "source_pgs_id": "PGS000011",
+    "published_target_count": 50,
+    "retained_target_count": 50,
+    "excluded_target_count": 0,
+    "full_published_score_evaluated": true,
+    "excluded_targets": [],
+    "coordinate_corrections": [],
+    "retained_row_mapping": [
+      {
+        "score_row": 0,
+        "published_score_row": 0
+      },
+      {
+        "score_row": 1,
+        "published_score_row": 1
+      },
+      {
+        "score_row": 2,
+        "published_score_row": 2
+      },
+      {
+        "score_row": 3,
+        "published_score_row": 3
+      },
+      {
+        "score_row": 4,
+        "published_score_row": 4
+      },
+      {
+        "score_row": 5,
+        "published_score_row": 5
+      },
+      {
+        "score_row": 6,
+        "published_score_row": 6
+      },
+      {
+        "score_row": 7,
+        "published_score_row": 7
+      },
+      {
+        "score_row": 8,
+        "published_score_row": 8
+      },
+      {
+        "score_row": 9,
+        "published_score_row": 9
+      },
+      {
+        "score_row": 10,
+        "published_score_row": 10
+      },
+      {
+        "score_row": 11,
+        "published_score_row": 11
+      },
+      {
+        "score_row": 12,
+        "published_score_row": 12
+      },
+      {
+        "score_row": 13,
+        "published_score_row": 13
+      },
+      {
+        "score_row": 14,
+        "published_score_row": 14
+      },
+      {
+        "score_row": 15,
+        "published_score_row": 15
+      },
+      {
+        "score_row": 16,
+        "published_score_row": 16
+      },
+      {
+        "score_row": 17,
+        "published_score_row": 17
+      },
+      {
+        "score_row": 18,
+        "published_score_row": 18
+      },
+      {
+        "score_row": 19,
+        "published_score_row": 19
+      },
+      {
+        "score_row": 20,
+        "published_score_row": 20
+      },
+      {
+        "score_row": 21,
+        "published_score_row": 21
+      },
+      {
+        "score_row": 22,
+        "published_score_row": 22
+      },
+      {
+        "score_row": 23,
+        "published_score_row": 23
+      },
+      {
+        "score_row": 24,
+        "published_score_row": 24
+      },
+      {
+        "score_row": 25,
+        "published_score_row": 25
+      },
+      {
+        "score_row": 26,
+        "published_score_row": 26
+      },
+      {
+        "score_row": 27,
+        "published_score_row": 27
+      },
+      {
+        "score_row": 28,
+        "published_score_row": 28
+      },
+      {
+        "score_row": 29,
+        "published_score_row": 29
+      },
+      {
+        "score_row": 30,
+        "published_score_row": 30
+      },
+      {
+        "score_row": 31,
+        "published_score_row": 31
+      },
+      {
+        "score_row": 32,
+        "published_score_row": 32
+      },
+      {
+        "score_row": 33,
+        "published_score_row": 33
+      },
+      {
+        "score_row": 34,
+        "published_score_row": 34
+      },
+      {
+        "score_row": 35,
+        "published_score_row": 35
+      },
+      {
+        "score_row": 36,
+        "published_score_row": 36
+      },
+      {
+        "score_row": 37,
+        "published_score_row": 37
+      },
+      {
+        "score_row": 38,
+        "published_score_row": 38
+      },
+      {
+        "score_row": 39,
+        "published_score_row": 39
+      },
+      {
+        "score_row": 40,
+        "published_score_row": 40
+      },
+      {
+        "score_row": 41,
+        "published_score_row": 41
+      },
+      {
+        "score_row": 42,
+        "published_score_row": 42
+      },
+      {
+        "score_row": 43,
+        "published_score_row": 43
+      },
+      {
+        "score_row": 44,
+        "published_score_row": 44
+      },
+      {
+        "score_row": 45,
+        "published_score_row": 45
+      },
+      {
+        "score_row": 46,
+        "published_score_row": 46
+      },
+      {
+        "score_row": 47,
+        "published_score_row": 47
+      },
+      {
+        "score_row": 48,
+        "published_score_row": 48
+      },
+      {
+        "score_row": 49,
+        "published_score_row": 49
+      }
+    ],
+    "published_weights_unchanged": true,
+    "score_rescaled": false,
+    "scope": "Same retained targets in training, 501 test, PGP72, Michigan63 and browser; omitted targets are not assigned genotypes"
+  },
+  "ancestry_model_sha256": "907f29d8145ceb34c9fcfeb209dee4b35af8df120a7919a46d31a9f8231ca8fa",
+  "browser_tolerance": 1e-06
+}

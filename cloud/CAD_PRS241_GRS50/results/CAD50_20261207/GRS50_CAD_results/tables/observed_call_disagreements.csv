@@ -1,0 +1,3 @@
+sample_id,score_row,chromosome,position,observed_effect_allele_count,michigan_GT_effect_allele_count
+hu31FB36,20,14,100133942,2.0,1.0
+hu5E8AF5,46,13,28973621,0.0,1.0

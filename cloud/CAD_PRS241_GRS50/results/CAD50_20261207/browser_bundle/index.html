@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>CAD FastImpute research scores</title>
+<style>body{font:16px system-ui;max-width:850px;margin:36px auto;padding:0 20px;color:#16324a}label{display:block;margin:18px 0}pre{background:#eef3f7;padding:18px;white-space:pre-wrap}button{padding:10px 20px}small{color:#555}</style>
+<h1>CAD FastImpute research scores</h1><p id="identity"></p><p id="scope"></p>
+<p>Select a 23andMe v5 GRCh37 file. Calculations use your frozen ancestry and CAD model exports in this browser. The file stays on this computer.</p>
+<label>Array file <input id="chip" type="file" accept=".txt"></label><button id="run">Calculate scores</button>
+<pre id="output">Ready.</pre><small>These outputs describe score reconstruction. Clinical risk calibration and treatment decisions require separate validation.</small>
+<script type="module">
+import {parse23andMe,projectAncestry,predictCalls,alleleCount,sumScore,adjustScore} from './runtime.mjs';
+const get=async name=>{const r=await fetch(name);if(!r.ok)throw Error(`Could not load ${name}`);return r.json();};
+const manifest=await get('cad_manifest.json');
+document.querySelector('#identity').textContent=`${manifest.name}: ${manifest.pgs_id}, ${manifest.role}; ${manifest.definitions.length} targets.`;
+const scope=manifest.score_definition_audit||{};
+if(scope.excluded_target_count) document.querySelector('#scope').textContent=`Reduced-target research score: ${scope.retained_target_count} of ${scope.published_target_count} published targets retained; ${scope.excluded_target_count} excluded. Published weights are unchanged; the score is not rescaled.`;
+document.querySelector('#run').onclick=async()=>{
+ const out=document.querySelector('#output');
+ try{
+  const file=document.querySelector('#chip').files[0];if(!file)throw Error('Select an array file first.');
+  const calls=parse23andMe(await file.text());out.textContent='Projecting frozen ancestry markers…';
+  const a=await projectAncestry(calls,await get('ancestry/manifest.json'),p=>get('ancestry/'+p));
+  const observed=manifest.definitions.map(r=>alleleCount(calls,{...r,ref:r.other_allele,alt:r.effect_allele},r.effect_allele));
+  const result={score:manifest.name,score_definition_audit:scope,ancestry:a.label,probabilities:a.probabilities,observed_targets:observed.filter(Number.isFinite).length,outputs:{}};
+  for(const route of ['POOLED','GROUP_INFERRED']){
+   const group=route==='POOLED'?'POOLED':a.label, prediction=Array(manifest.definitions.length).fill(NaN);
+   for(const filename of manifest.model_files[group]){
+    out.textContent=`Reading ${route} ${filename}…`;const m=await get(filename), d=predictCalls(m,calls);
+    m.targets.forEach((t,i)=>{prediction[t.score_row]=d[i];});
+   }
+   result.outputs[route]={};
+   for(const mode of ['observed_plus_imputed_dosage','all_target_dosage']){
+    const raw=sumScore(manifest.definitions,prediction,observed,mode);
+    result.outputs[route][mode]=adjustScore(raw,a.pcs,a.label,a.probabilities,manifest.adjustment_reference);
+   }
+  }
+  out.textContent=JSON.stringify(result,null,2);
+ }catch(e){out.textContent=e.message;}
+};
+</script></html>

@@ -1,0 +1,1272 @@
+{
+  "status": "COMPLETED_WITH_EXCLUSIONS",
+  "score": "PRS241_reduced_232of241",
+  "requested_score": "PRS241",
+  "pgs_id": "PGS003438",
+  "role": "SECONDARY_SENSITIVITY",
+  "targets": 232,
+  "score_definition_audit": {
+    "requested_score": "PRS241",
+    "display_name": "PRS241_reduced_232of241",
+    "source_pgs_id": "PGS003438",
+    "published_target_count": 241,
+    "retained_target_count": 232,
+    "excluded_target_count": 9,
+    "full_published_score_evaluated": false,
+    "excluded_targets": [
+      {
+        "score": "PRS241",
+        "pgs_id": "PGS003438",
+        "score_row": 130,
+        "published_score_row": 130,
+        "variant_number_one_based": 131,
+        "chromosome": 4,
+        "position": 82625721,
+        "rsid": "rs36002015",
+        "published_effect_allele": "GT",
+        "published_other_allele": "G",
+        "effect_weight": 0.041,
+        "mapping_status": "SKIPPED",
+        "effect_allele": "GT",
+        "other_allele": "G",
+        "reference_records": [],
+        "source_uri": "gs://ref1000g/phase3/ALL.chr4.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "reason": "position_not_present_in_Phase3",
+        "error_message": "Phase3 cannot supply an allele-matched target; genotype unavailable, not assumed reference",
+        "source": "phase3",
+        "score_allele_orientation": "unavailable",
+        "action": "excluded_from_all_cohorts_and_models"
+      },
+      {
+        "score": "PRS241",
+        "pgs_id": "PGS003438",
+        "score_row": 138,
+        "published_score_row": 138,
+        "variant_number_one_based": 139,
+        "chromosome": 5,
+        "position": 118448279,
+        "rsid": "rs13169691",
+        "published_effect_allele": "T",
+        "published_other_allele": "C",
+        "effect_weight": 0.04,
+        "mapping_status": "SKIPPED",
+        "effect_allele": "T",
+        "other_allele": "C",
+        "reference_records": [],
+        "source_uri": "gs://ref1000g/phase3/ALL.chr5.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "reason": "position_not_present_in_Phase3",
+        "error_message": "Phase3 cannot supply an allele-matched target; genotype unavailable, not assumed reference",
+        "source": "phase3",
+        "score_allele_orientation": "unavailable",
+        "action": "excluded_from_all_cohorts_and_models"
+      },
+      {
+        "score": "PRS241",
+        "pgs_id": "PGS003438",
+        "score_row": 171,
+        "published_score_row": 171,
+        "variant_number_one_based": 172,
+        "chromosome": 7,
+        "position": 139760541,
+        "rsid": "rs756142636",
+        "published_effect_allele": "TCCCTGCTCTC",
+        "published_other_allele": "T",
+        "effect_weight": 0.036,
+        "mapping_status": "SKIPPED",
+        "effect_allele": "TCCCTGCTCTC",
+        "other_allele": "T",
+        "reference_records": [],
+        "source_uri": "gs://ref1000g/phase3/ALL.chr7.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "reason": "position_not_present_in_Phase3",
+        "error_message": "Phase3 cannot supply an allele-matched target; genotype unavailable, not assumed reference",
+        "source": "phase3",
+        "score_allele_orientation": "unavailable",
+        "action": "excluded_from_all_cohorts_and_models"
+      },
+      {
+        "score": "PRS241",
+        "pgs_id": "PGS003438",
+        "score_row": 55,
+        "published_score_row": 55,
+        "variant_number_one_based": 56,
+        "chromosome": 9,
+        "position": 123726750,
+        "rsid": "rs41312891",
+        "published_effect_allele": "GCAAA",
+        "published_other_allele": "G",
+        "effect_weight": 0.062,
+        "mapping_status": "SKIPPED",
+        "effect_allele": "GCAAA",
+        "other_allele": "G",
+        "reference_records": [],
+        "source_uri": "gs://ref1000g/phase3/ALL.chr9.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "reason": "position_not_present_in_Phase3",
+        "error_message": "Phase3 cannot supply an allele-matched target; genotype unavailable, not assumed reference",
+        "source": "phase3",
+        "score_allele_orientation": "unavailable",
+        "action": "excluded_from_all_cohorts_and_models"
+      },
+      {
+        "score": "PRS241",
+        "pgs_id": "PGS003438",
+        "score_row": 22,
+        "published_score_row": 22,
+        "variant_number_one_based": 23,
+        "chromosome": 10,
+        "position": 44740010,
+        "rsid": "rs2457480",
+        "published_effect_allele": "A",
+        "published_other_allele": "G",
+        "effect_weight": 0.104,
+        "mapping_status": "SKIPPED",
+        "effect_allele": "A",
+        "other_allele": "G",
+        "reference_records": [],
+        "source_uri": "gs://ref1000g/phase3/ALL.chr10.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "reason": "position_not_present_in_Phase3",
+        "error_message": "Phase3 cannot supply an allele-matched target; genotype unavailable, not assumed reference",
+        "source": "phase3",
+        "score_allele_orientation": "unavailable",
+        "action": "excluded_from_all_cohorts_and_models"
+      },
+      {
+        "score": "PRS241",
+        "pgs_id": "PGS003438",
+        "score_row": 191,
+        "published_score_row": 191,
+        "variant_number_one_based": 192,
+        "chromosome": 11,
+        "position": 13295752,
+        "rsid": "rs11316597",
+        "published_effect_allele": "A",
+        "published_other_allele": "AT",
+        "effect_weight": 0.034,
+        "mapping_status": "SKIPPED",
+        "effect_allele": "A",
+        "other_allele": "AT",
+        "reference_records": [],
+        "source_uri": "gs://ref1000g/phase3/ALL.chr11.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "reason": "position_not_present_in_Phase3",
+        "error_message": "Phase3 cannot supply an allele-matched target; genotype unavailable, not assumed reference",
+        "source": "phase3",
+        "score_allele_orientation": "unavailable",
+        "action": "excluded_from_all_cohorts_and_models"
+      },
+      {
+        "score": "PRS241",
+        "pgs_id": "PGS003438",
+        "score_row": 72,
+        "published_score_row": 72,
+        "variant_number_one_based": 73,
+        "chromosome": 12,
+        "position": 7178441,
+        "rsid": "rs72447384",
+        "published_effect_allele": "TATTTA",
+        "published_other_allele": "T",
+        "effect_weight": 0.056,
+        "mapping_status": "SKIPPED",
+        "effect_allele": "TATTTA",
+        "other_allele": "T",
+        "reference_records": [],
+        "source_uri": "gs://ref1000g/phase3/ALL.chr12.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "reason": "position_not_present_in_Phase3",
+        "error_message": "Phase3 cannot supply an allele-matched target; genotype unavailable, not assumed reference",
+        "source": "phase3",
+        "score_allele_orientation": "unavailable",
+        "action": "excluded_from_all_cohorts_and_models"
+      },
+      {
+        "score": "PRS241",
+        "pgs_id": "PGS003438",
+        "score_row": 102,
+        "published_score_row": 102,
+        "variant_number_one_based": 103,
+        "chromosome": 17,
+        "position": 47417943,
+        "rsid": "rs5820757",
+        "published_effect_allele": "GA",
+        "published_other_allele": "G",
+        "effect_weight": 0.047,
+        "mapping_status": "SKIPPED",
+        "effect_allele": "GA",
+        "other_allele": "G",
+        "reference_records": [],
+        "source_uri": "gs://ref1000g/phase3/ALL.chr17.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "reason": "position_not_present_in_Phase3",
+        "error_message": "Phase3 cannot supply an allele-matched target; genotype unavailable, not assumed reference",
+        "source": "phase3",
+        "score_allele_orientation": "unavailable",
+        "action": "excluded_from_all_cohorts_and_models"
+      },
+      {
+        "score": "PRS241",
+        "pgs_id": "PGS003438",
+        "score_row": 46,
+        "published_score_row": 46,
+        "variant_number_one_based": 47,
+        "chromosome": 19,
+        "position": 41790087,
+        "rsid": "rs768453105",
+        "published_effect_allele": "G",
+        "published_other_allele": "GTTATGGTA",
+        "effect_weight": 0.068,
+        "mapping_status": "SKIPPED",
+        "effect_allele": "G",
+        "other_allele": "GTTATGGTA",
+        "reference_records": [],
+        "source_uri": "gs://ref1000g/phase3/ALL.chr19.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+        "reason": "position_not_present_in_Phase3",
+        "error_message": "Phase3 cannot supply an allele-matched target; genotype unavailable, not assumed reference",
+        "source": "phase3",
+        "score_allele_orientation": "unavailable",
+        "action": "excluded_from_all_cohorts_and_models"
+      }
+    ],
+    "coordinate_corrections": [
+      {
+        "published_score_row": 192,
+        "reference_mapping_status": "AVAILABLE",
+        "reference_source": "phase3",
+        "rsid": "rs34229028",
+        "chromosome": 3,
+        "harmonized_position": 172117456,
+        "original_position": 172117455,
+        "resolved_position": 172117455,
+        "effect_allele": "AC",
+        "other_allele": "A",
+        "effect_weight": 0.034,
+        "reference_ref": "AC",
+        "reference_alt": "A",
+        "evidence": "User-confirmed GRCh37 Phase3 record: chr3 172117455 REF=AC ALT=A; original score coordinate agrees",
+        "rule": "explicit_reviewed_indel_anchor; reference allele pair must be validated"
+      }
+    ],
+    "retained_row_mapping": [
+      {
+        "score_row": 0,
+        "published_score_row": 0
+      },
+      {
+        "score_row": 1,
+        "published_score_row": 1
+      },
+      {
+        "score_row": 2,
+        "published_score_row": 2
+      },
+      {
+        "score_row": 3,
+        "published_score_row": 3
+      },
+      {
+        "score_row": 4,
+        "published_score_row": 4
+      },
+      {
+        "score_row": 5,
+        "published_score_row": 5
+      },
+      {
+        "score_row": 6,
+        "published_score_row": 6
+      },
+      {
+        "score_row": 7,
+        "published_score_row": 7
+      },
+      {
+        "score_row": 8,
+        "published_score_row": 8
+      },
+      {
+        "score_row": 9,
+        "published_score_row": 9
+      },
+      {
+        "score_row": 10,
+        "published_score_row": 10
+      },
+      {
+        "score_row": 11,
+        "published_score_row": 11
+      },
+      {
+        "score_row": 12,
+        "published_score_row": 12
+      },
+      {
+        "score_row": 13,
+        "published_score_row": 13
+      },
+      {
+        "score_row": 14,
+        "published_score_row": 14
+      },
+      {
+        "score_row": 15,
+        "published_score_row": 15
+      },
+      {
+        "score_row": 16,
+        "published_score_row": 16
+      },
+      {
+        "score_row": 17,
+        "published_score_row": 17
+      },
+      {
+        "score_row": 18,
+        "published_score_row": 18
+      },
+      {
+        "score_row": 19,
+        "published_score_row": 19
+      },
+      {
+        "score_row": 20,
+        "published_score_row": 20
+      },
+      {
+        "score_row": 21,
+        "published_score_row": 21
+      },
+      {
+        "score_row": 22,
+        "published_score_row": 23
+      },
+      {
+        "score_row": 23,
+        "published_score_row": 24
+      },
+      {
+        "score_row": 24,
+        "published_score_row": 25
+      },
+      {
+        "score_row": 25,
+        "published_score_row": 26
+      },
+      {
+        "score_row": 26,
+        "published_score_row": 27
+      },
+      {
+        "score_row": 27,
+        "published_score_row": 28
+      },
+      {
+        "score_row": 28,
+        "published_score_row": 29
+      },
+      {
+        "score_row": 29,
+        "published_score_row": 30
+      },
+      {
+        "score_row": 30,
+        "published_score_row": 31
+      },
+      {
+        "score_row": 31,
+        "published_score_row": 32
+      },
+      {
+        "score_row": 32,
+        "published_score_row": 33
+      },
+      {
+        "score_row": 33,
+        "published_score_row": 34
+      },
+      {
+        "score_row": 34,
+        "published_score_row": 35
+      },
+      {
+        "score_row": 35,
+        "published_score_row": 36
+      },
+      {
+        "score_row": 36,
+        "published_score_row": 37
+      },
+      {
+        "score_row": 37,
+        "published_score_row": 38
+      },
+      {
+        "score_row": 38,
+        "published_score_row": 39
+      },
+      {
+        "score_row": 39,
+        "published_score_row": 40
+      },
+      {
+        "score_row": 40,
+        "published_score_row": 41
+      },
+      {
+        "score_row": 41,
+        "published_score_row": 42
+      },
+      {
+        "score_row": 42,
+        "published_score_row": 43
+      },
+      {
+        "score_row": 43,
+        "published_score_row": 44
+      },
+      {
+        "score_row": 44,
+        "published_score_row": 45
+      },
+      {
+        "score_row": 45,
+        "published_score_row": 47
+      },
+      {
+        "score_row": 46,
+        "published_score_row": 48
+      },
+      {
+        "score_row": 47,
+        "published_score_row": 49
+      },
+      {
+        "score_row": 48,
+        "published_score_row": 50
+      },
+      {
+        "score_row": 49,
+        "published_score_row": 51
+      },
+      {
+        "score_row": 50,
+        "published_score_row": 52
+      },
+      {
+        "score_row": 51,
+        "published_score_row": 53
+      },
+      {
+        "score_row": 52,
+        "published_score_row": 54
+      },
+      {
+        "score_row": 53,
+        "published_score_row": 56
+      },
+      {
+        "score_row": 54,
+        "published_score_row": 57
+      },
+      {
+        "score_row": 55,
+        "published_score_row": 58
+      },
+      {
+        "score_row": 56,
+        "published_score_row": 59
+      },
+      {
+        "score_row": 57,
+        "published_score_row": 60
+      },
+      {
+        "score_row": 58,
+        "published_score_row": 61
+      },
+      {
+        "score_row": 59,
+        "published_score_row": 62
+      },
+      {
+        "score_row": 60,
+        "published_score_row": 63
+      },
+      {
+        "score_row": 61,
+        "published_score_row": 64
+      },
+      {
+        "score_row": 62,
+        "published_score_row": 65
+      },
+      {
+        "score_row": 63,
+        "published_score_row": 66
+      },
+      {
+        "score_row": 64,
+        "published_score_row": 67
+      },
+      {
+        "score_row": 65,
+        "published_score_row": 68
+      },
+      {
+        "score_row": 66,
+        "published_score_row": 69
+      },
+      {
+        "score_row": 67,
+        "published_score_row": 70
+      },
+      {
+        "score_row": 68,
+        "published_score_row": 71
+      },
+      {
+        "score_row": 69,
+        "published_score_row": 73
+      },
+      {
+        "score_row": 70,
+        "published_score_row": 74
+      },
+      {
+        "score_row": 71,
+        "published_score_row": 75
+      },
+      {
+        "score_row": 72,
+        "published_score_row": 76
+      },
+      {
+        "score_row": 73,
+        "published_score_row": 77
+      },
+      {
+        "score_row": 74,
+        "published_score_row": 78
+      },
+      {
+        "score_row": 75,
+        "published_score_row": 79
+      },
+      {
+        "score_row": 76,
+        "published_score_row": 80
+      },
+      {
+        "score_row": 77,
+        "published_score_row": 81
+      },
+      {
+        "score_row": 78,
+        "published_score_row": 82
+      },
+      {
+        "score_row": 79,
+        "published_score_row": 83
+      },
+      {
+        "score_row": 80,
+        "published_score_row": 84
+      },
+      {
+        "score_row": 81,
+        "published_score_row": 85
+      },
+      {
+        "score_row": 82,
+        "published_score_row": 86
+      },
+      {
+        "score_row": 83,
+        "published_score_row": 87
+      },
+      {
+        "score_row": 84,
+        "published_score_row": 88
+      },
+      {
+        "score_row": 85,
+        "published_score_row": 89
+      },
+      {
+        "score_row": 86,
+        "published_score_row": 90
+      },
+      {
+        "score_row": 87,
+        "published_score_row": 91
+      },
+      {
+        "score_row": 88,
+        "published_score_row": 92
+      },
+      {
+        "score_row": 89,
+        "published_score_row": 93
+      },
+      {
+        "score_row": 90,
+        "published_score_row": 94
+      },
+      {
+        "score_row": 91,
+        "published_score_row": 95
+      },
+      {
+        "score_row": 92,
+        "published_score_row": 96
+      },
+      {
+        "score_row": 93,
+        "published_score_row": 97
+      },
+      {
+        "score_row": 94,
+        "published_score_row": 98
+      },
+      {
+        "score_row": 95,
+        "published_score_row": 99
+      },
+      {
+        "score_row": 96,
+        "published_score_row": 100
+      },
+      {
+        "score_row": 97,
+        "published_score_row": 101
+      },
+      {
+        "score_row": 98,
+        "published_score_row": 103
+      },
+      {
+        "score_row": 99,
+        "published_score_row": 104
+      },
+      {
+        "score_row": 100,
+        "published_score_row": 105
+      },
+      {
+        "score_row": 101,
+        "published_score_row": 106
+      },
+      {
+        "score_row": 102,
+        "published_score_row": 107
+      },
+      {
+        "score_row": 103,
+        "published_score_row": 108
+      },
+      {
+        "score_row": 104,
+        "published_score_row": 109
+      },
+      {
+        "score_row": 105,
+        "published_score_row": 110
+      },
+      {
+        "score_row": 106,
+        "published_score_row": 111
+      },
+      {
+        "score_row": 107,
+        "published_score_row": 112
+      },
+      {
+        "score_row": 108,
+        "published_score_row": 113
+      },
+      {
+        "score_row": 109,
+        "published_score_row": 114
+      },
+      {
+        "score_row": 110,
+        "published_score_row": 115
+      },
+      {
+        "score_row": 111,
+        "published_score_row": 116
+      },
+      {
+        "score_row": 112,
+        "published_score_row": 117
+      },
+      {
+        "score_row": 113,
+        "published_score_row": 118
+      },
+      {
+        "score_row": 114,
+        "published_score_row": 119
+      },
+      {
+        "score_row": 115,
+        "published_score_row": 120
+      },
+      {
+        "score_row": 116,
+        "published_score_row": 121
+      },
+      {
+        "score_row": 117,
+        "published_score_row": 122
+      },
+      {
+        "score_row": 118,
+        "published_score_row": 123
+      },
+      {
+        "score_row": 119,
+        "published_score_row": 124
+      },
+      {
+        "score_row": 120,
+        "published_score_row": 125
+      },
+      {
+        "score_row": 121,
+        "published_score_row": 126
+      },
+      {
+        "score_row": 122,
+        "published_score_row": 127
+      },
+      {
+        "score_row": 123,
+        "published_score_row": 128
+      },
+      {
+        "score_row": 124,
+        "published_score_row": 129
+      },
+      {
+        "score_row": 125,
+        "published_score_row": 131
+      },
+      {
+        "score_row": 126,
+        "published_score_row": 132
+      },
+      {
+        "score_row": 127,
+        "published_score_row": 133
+      },
+      {
+        "score_row": 128,
+        "published_score_row": 134
+      },
+      {
+        "score_row": 129,
+        "published_score_row": 135
+      },
+      {
+        "score_row": 130,
+        "published_score_row": 136
+      },
+      {
+        "score_row": 131,
+        "published_score_row": 137
+      },
+      {
+        "score_row": 132,
+        "published_score_row": 139
+      },
+      {
+        "score_row": 133,
+        "published_score_row": 140
+      },
+      {
+        "score_row": 134,
+        "published_score_row": 141
+      },
+      {
+        "score_row": 135,
+        "published_score_row": 142
+      },
+      {
+        "score_row": 136,
+        "published_score_row": 143
+      },
+      {
+        "score_row": 137,
+        "published_score_row": 144
+      },
+      {
+        "score_row": 138,
+        "published_score_row": 145
+      },
+      {
+        "score_row": 139,
+        "published_score_row": 146
+      },
+      {
+        "score_row": 140,
+        "published_score_row": 147
+      },
+      {
+        "score_row": 141,
+        "published_score_row": 148
+      },
+      {
+        "score_row": 142,
+        "published_score_row": 149
+      },
+      {
+        "score_row": 143,
+        "published_score_row": 150
+      },
+      {
+        "score_row": 144,
+        "published_score_row": 151
+      },
+      {
+        "score_row": 145,
+        "published_score_row": 152
+      },
+      {
+        "score_row": 146,
+        "published_score_row": 153
+      },
+      {
+        "score_row": 147,
+        "published_score_row": 154
+      },
+      {
+        "score_row": 148,
+        "published_score_row": 155
+      },
+      {
+        "score_row": 149,
+        "published_score_row": 156
+      },
+      {
+        "score_row": 150,
+        "published_score_row": 157
+      },
+      {
+        "score_row": 151,
+        "published_score_row": 158
+      },
+      {
+        "score_row": 152,
+        "published_score_row": 159
+      },
+      {
+        "score_row": 153,
+        "published_score_row": 160
+      },
+      {
+        "score_row": 154,
+        "published_score_row": 161
+      },
+      {
+        "score_row": 155,
+        "published_score_row": 162
+      },
+      {
+        "score_row": 156,
+        "published_score_row": 163
+      },
+      {
+        "score_row": 157,
+        "published_score_row": 164
+      },
+      {
+        "score_row": 158,
+        "published_score_row": 165
+      },
+      {
+        "score_row": 159,
+        "published_score_row": 166
+      },
+      {
+        "score_row": 160,
+        "published_score_row": 167
+      },
+      {
+        "score_row": 161,
+        "published_score_row": 168
+      },
+      {
+        "score_row": 162,
+        "published_score_row": 169
+      },
+      {
+        "score_row": 163,
+        "published_score_row": 170
+      },
+      {
+        "score_row": 164,
+        "published_score_row": 172
+      },
+      {
+        "score_row": 165,
+        "published_score_row": 173
+      },
+      {
+        "score_row": 166,
+        "published_score_row": 174
+      },
+      {
+        "score_row": 167,
+        "published_score_row": 175
+      },
+      {
+        "score_row": 168,
+        "published_score_row": 176
+      },
+      {
+        "score_row": 169,
+        "published_score_row": 177
+      },
+      {
+        "score_row": 170,
+        "published_score_row": 178
+      },
+      {
+        "score_row": 171,
+        "published_score_row": 179
+      },
+      {
+        "score_row": 172,
+        "published_score_row": 180
+      },
+      {
+        "score_row": 173,
+        "published_score_row": 181
+      },
+      {
+        "score_row": 174,
+        "published_score_row": 182
+      },
+      {
+        "score_row": 175,
+        "published_score_row": 183
+      },
+      {
+        "score_row": 176,
+        "published_score_row": 184
+      },
+      {
+        "score_row": 177,
+        "published_score_row": 185
+      },
+      {
+        "score_row": 178,
+        "published_score_row": 186
+      },
+      {
+        "score_row": 179,
+        "published_score_row": 187
+      },
+      {
+        "score_row": 180,
+        "published_score_row": 188
+      },
+      {
+        "score_row": 181,
+        "published_score_row": 189
+      },
+      {
+        "score_row": 182,
+        "published_score_row": 190
+      },
+      {
+        "score_row": 183,
+        "published_score_row": 192
+      },
+      {
+        "score_row": 184,
+        "published_score_row": 193
+      },
+      {
+        "score_row": 185,
+        "published_score_row": 194
+      },
+      {
+        "score_row": 186,
+        "published_score_row": 195
+      },
+      {
+        "score_row": 187,
+        "published_score_row": 196
+      },
+      {
+        "score_row": 188,
+        "published_score_row": 197
+      },
+      {
+        "score_row": 189,
+        "published_score_row": 198
+      },
+      {
+        "score_row": 190,
+        "published_score_row": 199
+      },
+      {
+        "score_row": 191,
+        "published_score_row": 200
+      },
+      {
+        "score_row": 192,
+        "published_score_row": 201
+      },
+      {
+        "score_row": 193,
+        "published_score_row": 202
+      },
+      {
+        "score_row": 194,
+        "published_score_row": 203
+      },
+      {
+        "score_row": 195,
+        "published_score_row": 204
+      },
+      {
+        "score_row": 196,
+        "published_score_row": 205
+      },
+      {
+        "score_row": 197,
+        "published_score_row": 206
+      },
+      {
+        "score_row": 198,
+        "published_score_row": 207
+      },
+      {
+        "score_row": 199,
+        "published_score_row": 208
+      },
+      {
+        "score_row": 200,
+        "published_score_row": 209
+      },
+      {
+        "score_row": 201,
+        "published_score_row": 210
+      },
+      {
+        "score_row": 202,
+        "published_score_row": 211
+      },
+      {
+        "score_row": 203,
+        "published_score_row": 212
+      },
+      {
+        "score_row": 204,
+        "published_score_row": 213
+      },
+      {
+        "score_row": 205,
+        "published_score_row": 214
+      },
+      {
+        "score_row": 206,
+        "published_score_row": 215
+      },
+      {
+        "score_row": 207,
+        "published_score_row": 216
+      },
+      {
+        "score_row": 208,
+        "published_score_row": 217
+      },
+      {
+        "score_row": 209,
+        "published_score_row": 218
+      },
+      {
+        "score_row": 210,
+        "published_score_row": 219
+      },
+      {
+        "score_row": 211,
+        "published_score_row": 220
+      },
+      {
+        "score_row": 212,
+        "published_score_row": 221
+      },
+      {
+        "score_row": 213,
+        "published_score_row": 222
+      },
+      {
+        "score_row": 214,
+        "published_score_row": 223
+      },
+      {
+        "score_row": 215,
+        "published_score_row": 224
+      },
+      {
+        "score_row": 216,
+        "published_score_row": 225
+      },
+      {
+        "score_row": 217,
+        "published_score_row": 226
+      },
+      {
+        "score_row": 218,
+        "published_score_row": 227
+      },
+      {
+        "score_row": 219,
+        "published_score_row": 228
+      },
+      {
+        "score_row": 220,
+        "published_score_row": 229
+      },
+      {
+        "score_row": 221,
+        "published_score_row": 230
+      },
+      {
+        "score_row": 222,
+        "published_score_row": 231
+      },
+      {
+        "score_row": 223,
+        "published_score_row": 232
+      },
+      {
+        "score_row": 224,
+        "published_score_row": 233
+      },
+      {
+        "score_row": 225,
+        "published_score_row": 234
+      },
+      {
+        "score_row": 226,
+        "published_score_row": 235
+      },
+      {
+        "score_row": 227,
+        "published_score_row": 236
+      },
+      {
+        "score_row": 228,
+        "published_score_row": 237
+      },
+      {
+        "score_row": 229,
+        "published_score_row": 238
+      },
+      {
+        "score_row": 230,
+        "published_score_row": 239
+      },
+      {
+        "score_row": 231,
+        "published_score_row": 240
+      }
+    ],
+    "published_weights_unchanged": true,
+    "score_rescaled": false,
+    "scope": "Same retained targets in training, 501 test, PGP72, Michigan63 and browser; omitted targets are not assigned genotypes"
+  },
+  "reference_train_people": 2003,
+  "reference_test_people": 501,
+  "PGP_inference_people": 72,
+  "Michigan_paired_people": 63,
+  "Michigan_complete_primary_pairs": 63,
+  "Michigan_complete_all_target_pairs": 63,
+  "comparator_coverage_scope": "ALL_RETAINED_TARGETS_COMPARED",
+  "complete_primary_score_metrics": [
+    {
+      "score": "PRS241_reduced_232of241",
+      "cohort": "1000G501",
+      "model_set": "POOLED",
+      "score_mode": "observed_plus_imputed_dosage",
+      "adjustment": "PGS_raw",
+      "group": "ALL",
+      "n": 501,
+      "excluded": 0,
+      "MAE": 0.14443077402348642,
+      "RMSE": 0.1891868754366494,
+      "mean_signed_error": 0.004525599835664289,
+      "Pearson_r": 0.9162624856237693,
+      "correlation_squared": 0.8395369425614481,
+      "coefficient_of_determination_R2": 0.8392939259850946
+    },
+    {
+      "score": "PRS241_reduced_232of241",
+      "cohort": "1000G501",
+      "model_set": "GROUP_INFERRED",
+      "score_mode": "observed_plus_imputed_dosage",
+      "adjustment": "PGS_raw",
+      "group": "ALL",
+      "n": 501,
+      "excluded": 0,
+      "MAE": 0.1350697002659413,
+      "RMSE": 0.17528048774427085,
+      "mean_signed_error": -0.009208404202980013,
+      "Pearson_r": 0.9286840491467455,
+      "correlation_squared": 0.8624540631395948,
+      "coefficient_of_determination_R2": 0.8620513583164167
+    },
+    {
+      "score": "PRS241_reduced_232of241",
+      "cohort": "PGP63",
+      "model_set": "POOLED",
+      "score_mode": "observed_plus_imputed_dosage",
+      "adjustment": "PGS_raw",
+      "group": "ALL",
+      "n": 63,
+      "excluded": 0,
+      "MAE": 0.1134099139921121,
+      "RMSE": 0.15924185159777943,
+      "mean_signed_error": -0.032587258506133254,
+      "Pearson_r": 0.9374318724743839,
+      "correlation_squared": 0.8787785155308295,
+      "coefficient_of_determination_R2": 0.8734525644195412
+    },
+    {
+      "score": "PRS241_reduced_232of241",
+      "cohort": "PGP63",
+      "model_set": "GROUP_INFERRED",
+      "score_mode": "observed_plus_imputed_dosage",
+      "adjustment": "PGS_raw",
+      "group": "ALL",
+      "n": 63,
+      "excluded": 0,
+      "MAE": 0.11107528423734295,
+      "RMSE": 0.14102331341716093,
+      "mean_signed_error": 0.05365256604669694,
+      "Pearson_r": 0.9573433442871829,
+      "correlation_squared": 0.9165062788509677,
+      "coefficient_of_determination_R2": 0.9007522339175441
+    }
+  ],
+  "trained_model_sets": [
+    "POOLED",
+    "AFR",
+    "AMR",
+    "EAS",
+    "EUR",
+    "SAS"
+  ],
+  "modes": [
+    "observed_plus_imputed_dosage",
+    "all_target_dosage"
+  ],
+  "ancestry_refitted": false,
+  "CAD_score_adjustments_fitted_on_training_only": true,
+  "matched_WGS_used": false,
+  "browser_parity": "PASSED",
+  "postprocessing_seconds": 1231.4,
+  "observed_call_pairs": 2958,
+  "observed_call_disagreements": 2,
+  "figure_pngs": 20,
+  "score_missingness_policy": "all_retained_targets_required_per_person; fixed_global_exclusions_logged; no rescaling"
+}
